@@ -22,6 +22,12 @@ Convert a legacy OCR `PAGE` XML file to TEI:
 uv run python main.py data/AK-01/AK-01-01_n0001.xml --convert --output output.xml
 ```
 
+Merge all matching `_a`, `_n`, and `_i` OCR pages by magazine issue:
+
+```bash
+uv run python main.py data --batch --output output
+```
+
 Python API:
 
 ```python
