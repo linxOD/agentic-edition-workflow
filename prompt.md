@@ -9,7 +9,6 @@ As a prequsite, the current schema  `./schema/Insel.rng` should be available and
 The AI Schema Text Annotation Workflow is intended to streamline the process of annotating OCR transcripts with structured information following TEI P5 guidelines.
 The focus is currently on historical magazines containing articles, performances and other content. 
 
-
 ## Setup
 
 - Use uv as python environment manager
@@ -18,14 +17,13 @@ The focus is currently on historical magazines containing articles, performances
 - Use pydantic for data validation and modeling
 - Use pytest for testing
 - use git for version control and managing the project repository
-    - Initialize a git repository and commit the initial project structure
-    - Create a `.gitignore` file to exclude unnecessary files from the repository (e.g., `__pycache__`, `.venv`, etc.)
-    - Commit changes regularly with meaningful commit messages
-    - Use branches to manage different features or tasks within the project
-        - The branch name must contain "agent" to indicate that it is related to the AI Schema Text Annotation Workflow
-        - Merge branches back into the main branch after completing the feature or task
-        - Delete the branch after it has been merged to keep the repository clean
-    
+- Initialize a git repository and commit the initial project structure
+- Create a `.gitignore` file to exclude unnecessary files from the repository (e.g., `__pycache__`, `.venv`, etc.)
+- Commit changes regularly with meaningful commit messages
+- Use branches to manage different features or tasks within the project
+- The branch name must contain "agent" to indicate that it is related to the AI Schema Text Annotation Workflow
+- Merge branches back into the main branch after completing the feature or task
+- Delete the branch after it has been merged to keep the repository clean    
 
 ## Tasks
 
@@ -33,8 +31,8 @@ The focus is currently on historical magazines containing articles, performances
 - Parse the XML using lxml and validate it against the TEI P5 schema `./schema/Insel.rng`
 - Based on the previous task, create a ODD (One Document Does-it-all) customization for the TEI P5 schema to define the specific elements and attributes needed for the annotation workflow
 - Implement the annotation workflow using the customized ODD schema
-- The input data with OCR transcripts to be annoated is found in `./data/`
-- Only files with filenaming structure `PREFIX-XX-XX_aXXXX.xml` will be processed
+- The input data with OCR transcripts to be annotated is found in `./data/`
+- Only files with filenaming structure `PREFIX-XX-XX_aXXXX.xml` will be annotated
 - Validate the annotated XML against the customized ODD schema
 - Ensure that the workflow is robust and handles various OCR transcript scenarios
 - Write tests using pytest to verify the correctness and reliability of the annotation workflow
@@ -49,7 +47,6 @@ When a step is completed, ask the user for feedback or confirmation before proce
 3. Implement the annotation workflow according to the plan, ensuring that the OCR transcripts are processed and annotated correctly.
 4. Validate the annotated XML against the customized ODD schema.
 5. Write and run tests using pytest to verify the correctness and reliability of the annotation workflow.
-
 
 ## References
 
