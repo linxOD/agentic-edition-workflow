@@ -42,6 +42,8 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
   - Preserve continuations marked by `HYPH1`/`HYPH2` without inventing source text.
 3. Convert text and emphasis:
    - `<P>` becomes `<p>`.
+   - If the first child of `<P>` is a self-closing `<TAB/>`, set `p/@rend="indent"` and remove the `<TAB/>` element from visible text. Use the schema value `indent` (the requested spelling `ident` is not an Insel schema value).
+   - Apply indentation only when `<TAB/>` occurs at the beginning of `<P>` (allowing XML whitespace to be ignored). A `<TAB/>` later in a paragraph is layout metadata, not a paragraph indentation, and should be handled as a warning or separate inline layout signal rather than setting `p/@rend`.
    - `<B>` becomes `<hi rend="bold">`.
    - `<I>` becomes `<hi rend="italic">`.
    - Known inline classes use TEI `<hi>` with a documented `rend` value where appropriate.
@@ -93,7 +95,8 @@ Create a small, explicit model layer for:
 - `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
 - `EntityMention`: entity text, TEI `type`, optional role `subtype`, source element or offset, confidence, and evidence source (`explicit`, `context`, or `ner/gazetteer`).
 - `WordBreak`: whether the OCR line break continues a word, indicator (`-`, `=`, or `--`), normalized TEI `lb` attributes (`break="no"` and `type="s"`/`type="d"`), and optional reconstructed continuation.
-- `ConversionWarning`:     source element or location, warning code, and message.
+- `ParagraphIndent`: whether the paragraph begins with `<TAB/>` and the normalized TEI `p/@rend="indent"` value.
+- `ConversionWarning`:      source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
 - `ConversionResult`: TEI document, warnings, source path, and success state.
 
@@ -110,6 +113,7 @@ Models should validate path values and constrain enums where the controlled voca
    - Permit article `div/@type` values from the base Insel enum plus workflow classifications observed in OCR, such as `speech`, `epigraph`, `persList`, `form`, and `titlepage`, only if represented explicitly in the ODD.
    - Preserve `div/@ana` using `mixed`, `performance`, `prose`, or `verse`, matching the base schema.
    - Permit `lb/@break="no"` and `lb/@type="s"` or `lb/@type="d"` for line-final word breaks, matching `schema/Insel.rng`.
+   - Permit `p/@rend="indent"` for paragraphs beginning with OCR `<TAB/>`; do not permit the misspelled `ident` value.
    - Metadata elements required for source identity and publication data.
    - Attributes for page identity, source file reference, content type, date normalization, text rendering, and division classification.
 3. Keep a separate generated validation copy at `schema/Insel-custom.rng`.
@@ -155,6 +159,7 @@ Models should validate path values and constrain enums where the controlled voca
    - end-of-line `=` or `--` markers mapped to `<lb break="no" type="d"/>`;
    - `<HYPH1>`/`<HYPH2>` continuations that preserve the split word without duplicating or emitting the OCR separator;
    - bold and italic text;
+   - paragraphs beginning with `<TAB/>` mapped to `p rend="indent"` and `<TAB/>` removed from visible text;
    - nested divisions and unbalanced division diagnostics;
    - tables and table cells;
    - dates and date ranges;
@@ -171,7 +176,7 @@ Models should validate path values and constrain enums where the controlled voca
    - fallback classification and warnings for uncategorized or unknown OCR categories;
    - unknown elements and malformed XML.
 3. Add model tests for source metadata and invalid source paths.
-4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, merged issue grouping, and `rs` entity type/subtype mappings including person roles and place classifications.
+4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, merged issue grouping, and `rs` entity type/subtype mappings including person roles and place classifications; include a beginning-`<TAB/>` paragraph asserting `p/@rend="indent"`.
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
@@ -179,6 +184,7 @@ Models should validate path values and constrain enums where the controlled voca
    - articles missing `div/@type` or using a category not declared by the custom ODD;
    - missing or incorrect `<pb facs>` page filenames in a merged issue;
    - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
+   - beginning `<TAB/>` producing `p/@rend="indent"` and later/mid-paragraph `<TAB/>` handled as layout rather than indentation;
    - batch continuation after one malformed source.
 6. Test the direct example against `Insel.rng` and the customized validation copy only after the customized copy is actually generated and verified.
 
@@ -193,8 +199,9 @@ Before implementation is considered complete:
 5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
 6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
 7. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
-8. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-9. Confirm no OCR source files are added to Git; `data/` remains ignored.
+8. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
+9. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+10. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 
@@ -202,7 +209,8 @@ Before implementation is considered complete:
 2. Implement resilient PAGE parsing and issue grouping helpers.
 3. Implement merged issue conversion and page `<pb facs="...">` boundaries.
 4. Implement article entity identification and `rs/@type` plus evidence-backed `rs/@subtype` tagging.
-5. Create the TEI ODD customization and validation copy.
-6. Implement public API and CLI batch orchestration.
-7. Add pytest coverage and run targeted tests.
-8. Run full tests and lint, correct failures, and summarize residual risks.
+5. Implement paragraph indentation from beginning `<TAB/>` elements using `p/@rend="indent"`.
+6. Create the TEI ODD customization and validation copy.
+7. Implement public API and CLI batch orchestration.
+8. Add pytest coverage and run targeted tests.
+9. Run full tests and lint, correct failures, and summarize residual risks.
