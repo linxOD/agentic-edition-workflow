@@ -7,11 +7,12 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
 ## 1. Input Discovery
 
 1. Search `data/` recursively for XML files.
-2. Match source names exactly against both filename forms:
+2. Match source names exactly against the accepted numbered-page filename forms:
    - `PREFIX-XX-XX_aXXXX.xml`
    - `PREFIX-XX-XX_nXXXX.xml`
+  - `PREFIX-XX-XX_iXXXX.xml`
 3. Use a Pydantic model for each discovered source, including its path, prefix, section, page number style, and numeric page identifier.
-4. Group the matched sources into magazine issues using `PREFIX-XX-XX`, excluding only the `_aXXXX` or `_nXXXX` page suffix.
+4. Group the matched sources into magazine issues using `PREFIX-XX-XX`, excluding only the `_aXXXX`, `_nXXXX`, or `_iXXXX` page suffix.
 5. Sort each issue's matched files deterministically by the source page identifier and path.
 6. Ignore unmatched XML files and do not treat filename matching as XML validity.
 
@@ -146,7 +147,7 @@ Models should validate path values and constrain enums where the controlled voca
 1. Implement `main.py` with subcommands or arguments for:
    - validating an existing TEI example;
    - converting one matching OCR source for inspection;
-   - merging all matched `a` and `n` files by magazine issue into one TEI XML file per issue;
+   - merging all matched `a`, `n`, and `i` files by magazine issue into one TEI XML file per issue;
    - writing batch issue output to a configurable directory.
 2. Expose reusable functions from `ai_schema_txtannotation_workflow`:
    - filename discovery;
@@ -162,10 +163,10 @@ Models should validate path values and constrain enums where the controlled voca
 ## 8. Testing
 
 1. Add unit tests for discovery:
-   - accepts both `_a` and `_n` filename forms;
-   - rejects `_n`/`_a` variants with malformed suffixes or prefixes;
+   - accepts `_a`, `_n`, and `_i` filename forms;
+   - rejects variants with malformed suffixes or prefixes;
    - handles nested directories deterministically.
-   - groups `_a` and `_n` source files by `PREFIX-XX-XX` into one magazine issue.
+   - groups `_a`, `_n`, and `_i` source files by `PREFIX-XX-XX` into one magazine issue.
 2. Add parser tests using small fixtures:
    - `<LE/>` line breaks, including ordinary line breaks without word-break attributes;
    - end-of-line `-` markers mapped to `<lb break="no" type="s"/>`;
@@ -211,8 +212,8 @@ Before implementation is considered complete:
 
 1. Run targeted pytest tests, then the full pytest suite.
 2. Run `flake8` using `.flake8`.
-3. Verify at least one representative `_a` file and one representative `_n` file convert successfully.
-4. Verify all 740 matched files merge into 46 issue XML documents, with 5 unmatched XML files excluded, and without changing data files.
+3. Verify representative `_a`, `_n`, and `_i` files convert successfully when present in the dataset.
+4. Verify all matched files merge into one issue XML document per `PREFIX-XX-XX` group, with unmatched support/non-page XML excluded, and without changing data files.
 5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
 6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
 7. Verify representative `WR-03-02` elements use their selected TEI mappings and every source attribute name/value is preserved in a valid TEI attribute or source metadata.
