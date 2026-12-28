@@ -11,8 +11,9 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - `PREFIX-XX-XX_aXXXX.xml`
    - `PREFIX-XX-XX_nXXXX.xml`
 3. Use a Pydantic model for each discovered source, including its path, prefix, section, page number style, and numeric page identifier.
-4. Sort matched files deterministically by the source page identifier and path.
-5. Ignore unmatched XML files and do not treat filename matching as XML validity.
+4. Group the matched sources into magazine issues using `PREFIX-XX-XX`, excluding only the `_aXXXX` or `_nXXXX` page suffix.
+5. Sort each issue's matched files deterministically by the source page identifier and path.
+6. Ignore unmatched XML files and do not treat filename matching as XML validity.
 
 ## 2. XML Parsing and Fault Handling
 
@@ -24,10 +25,13 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
 
 ## 3. Legacy OCR to TEI Conversion
 
-1. Create a TEI P5 document containing:
-   - `teiHeader` for source identity, publication metadata, and conversion metadata.
-   - `text/front` or `text/body` as appropriate for the source's recognized division structure.
-   - `pb` elements carrying source page identity and filename.
+1. Create one TEI P5 document for each magazine issue, merging all matched PAGE sources in that issue (`PREFIX-XX-XX`) into the same `TEI` document.
+   - Name the merged output `PREFIX-XX-XX.xml`, for example `AK-01-01.xml`.
+   - `teiHeader` contains the issue-level source identity, publication metadata, conversion metadata, and a list of merged source page filenames.
+   - `text/front` or `text/body` contain the converted issue content in deterministic page order.
+   - Insert a TEI `<pb/>` at the start of each source PAGE document.
+   - Set `pb/@facs` to the filename of the source XML page as it is included in the merged issue, for example `facs="AK-01-01_n0001.xml"` or `facs="AK-01-00_a0003.xml"`.
+   - Do not use the merged issue output filename in every `pb/@facs`; `facs` identifies the page source filename that begins the new page.
 2. Convert line separators:
    - `<LE/>` becomes a TEI `<lb/>` element.
    - Preserve continuations marked by `HYPH1`/`HYPH2` without inventing source text.
@@ -68,7 +72,8 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
 Create a small, explicit model layer for:
 
 - `SourceDocument`: path and parsed filename components.
-- `PublicationData`: day, month, year, issue number, and source description.
+- `MagazineIssue`: issue key `PREFIX-XX-XX`, ordered source PAGE documents, merged output filename, and issue-level publication metadata.
+- `PublicationData`:  day, month, year, issue number, and source description.
 - `AuctorName`: extracted person name and optional source `type`, normalized to TEI `subtype`.
 - `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
 - `ConversionWarning`:   source element or location, warning code, and message.
@@ -103,14 +108,16 @@ Models should validate path values and constrain enums where the controlled voca
 
 1. Implement `main.py` with subcommands or arguments for:
    - validating an existing TEI example;
-   - converting a matching OCR file;
-   - batch-processing all matched `a` and `n` files;
-   - writing batch output to a configurable directory.
+   - converting one matching OCR source for inspection;
+   - merging all matched `a` and `n` files by magazine issue into one TEI XML file per issue;
+   - writing batch issue output to a configurable directory.
 2. Expose reusable functions from `ai_schema_txtannotation_workflow`:
    - filename discovery;
    - PAGE parsing;
    - OCR conversion;
    - TEI creation;
+   - issue grouping and merge processing;
+   - page boundary insertion with `pb/@facs` source filenames;
    - Relax NG validation;
    - batch processing.
 3. Use exit status codes to distinguish successful processing, partial batch failures, and fatal setup errors.
@@ -121,6 +128,7 @@ Models should validate path values and constrain enums where the controlled voca
    - accepts both `_a` and `_n` filename forms;
    - rejects `_n`/`_a` variants with malformed suffixes or prefixes;
    - handles nested directories deterministically.
+   - groups `_a` and `_n` source files by `PREFIX-XX-XX` into one magazine issue.
 2. Add parser tests using small fixtures:
    - `<LE/>` line breaks;
    - bold and italic text;
@@ -130,17 +138,20 @@ Models should validate path values and constrain enums where the controlled voca
    - hyphenation pairs;
    - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
    - article wrapping for every OCR article and required `div/@type` classification;
+   - merged issue output containing all pages in deterministic source order;
+   - one `<pb>` at the start of each source page, with `facs` equal to that source XML filename;
    - exact schema-native mappings for categories such as `letter`, `review`, `song`, `advertisement`, and `editorialStatement`;
    - performance classification with `ana="performance"` and act/scene `type` where available;
    - fallback classification and warnings for uncategorized or unknown OCR categories;
    - unknown elements and malformed XML.
 3. Add model tests for source metadata and invalid source paths.
-4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, and `rs type="person"` author/editor mappings.
+4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, merged issue grouping, and `rs type="person"` author/editor mappings.
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
    - a missing customized schema;
    - articles missing `div/@type` or using a category not declared by the custom ODD;
+   - missing or incorrect `<pb facs>` page filenames in a merged issue;
    - batch continuation after one malformed source.
 6. Test the direct example against `Insel.rng` and the customized validation copy only after the customized copy is actually generated and verified.
 
@@ -151,15 +162,17 @@ Before implementation is considered complete:
 1. Run targeted pytest tests, then the full pytest suite.
 2. Run `flake8` using `.flake8`.
 3. Verify at least one representative `_a` file and one representative `_n` file convert successfully.
-4. Verify batch discovery reports 740 matched files and 5 unmatched XML files for the current dataset, without changing data files.
-5. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-6. Confirm no OCR source files are added to Git; `data/` remains ignored.
+4. Verify all 740 matched files merge into 46 issue XML documents, with 5 unmatched XML files excluded, and without changing data files.
+5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
+6. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+7. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 
 1. Create Pydantic models and filename discovery.
-2. Implement resilient PAGE parsing and conversion helpers.
-3. Create the TEI ODD customization and validation copy.
-4. Implement public API and CLI batch orchestration.
-5. Add pytest coverage and run targeted tests.
-6. Run full tests and lint, correct failures, and summarize residual risks.
+2. Implement resilient PAGE parsing and issue grouping helpers.
+3. Implement merged issue conversion and page `<pb facs="...">` boundaries.
+4. Create the TEI ODD customization and validation copy.
+5. Implement public API and CLI batch orchestration.
+6. Add pytest coverage and run targeted tests.
+7. Run full tests and lint, correct failures, and summarize residual risks.
