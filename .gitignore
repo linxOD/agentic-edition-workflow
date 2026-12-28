@@ -11,3 +11,6 @@ wheels/
 
 # OCR input data
 /data/
+
+# Generated TEI output
+/output/
