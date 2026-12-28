@@ -30,13 +30,11 @@ The supplied example is `example/Insel-03-01-01.xml`.
 ## OCR Input Data
 
 - There are 745 XML files under `data/`.
-- The workflow filename rule is interpreted as `PREFIX-XX-XX_<a|n>XXXX.xml`, where `PREFIX` and the suffix portions are non-empty as appropriate to the concrete name pattern.
-- Under a strict filename match, 128 files qualify.
-- The remaining 617 XML files do not match and should be skipped.
-  - 612 of those files are `n`-numbered page files, such as `AK-01-26_n0815.xml`; this is the largest excluded group.
-  - The other 5 XML files do not fit the `n` pattern or the required `a` pattern and should also remain excluded.
-  - In total, the 128 `a`-numbered files and 612 `n`-numbered files account for 740 of the 745 XML inputs; no unclassified file was added to the annotation queue.
-- All 128 qualified files were parsed successfully and have `<PAGE>` as the root element.
+- The workflow filename rule accepts both `PREFIX-XX-XX_aXXXX.xml` and `PREFIX-XX-XX_nXXXX.xml`, where `PREFIX` and the numeric suffix portions are non-empty as appropriate to the concrete name pattern.
+- Under this corrected filename match, 740 files qualify: 128 `a`-numbered files and 612 `n`-numbered files.
+- The remaining 5 XML files do not match either accepted pattern and should be skipped.
+- All 740 qualified files were parsed successfully and have `<PAGE>` as the root element.
+- Both page-number styles belong to the processing queue. The `a`/`n` distinction should be preserved in source metadata but must not be used to exclude files.
 - The qualified files are legacy OCR/PAGE XML, not TEI XML. They use elements such as `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `DATE`, `DATERANGE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `TITLE`, `TITLEPART`, `I`, `LANG`, `SPC`, `HD`, and `CTEXT`.
 - Each qualified file contains navigation metadata and publication date fields in `NAV_HEADER`.
 
