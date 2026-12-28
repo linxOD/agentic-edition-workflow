@@ -82,6 +82,9 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
   - For a `DIV_START` with no category, infer a temporary classification from title/byline/layout context; if classification remains unknown, use `type="chapter"` with `ana="mixed"` and record a warning. This fallback is not evidence that the article type is a chapter; it keeps output schema-valid while preserving uncertainty.
   - Raise a source-specific warning for unbalanced or missing article boundaries rather than emitting unclassified article text silently.
 8. Convert known title and layout elements (`TITLE`, `TITLEPART`, `AUCTOR`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
+   - Add the magazine-specific mappings identified from `WR-03-02`: `<ADD>` → `add`, `<CAPTION>` → `figDesc`, `<CTEXT>` → `head`, `<ERR>` → `sic`, `<FT>` → `fw`, `<FORMULA>` → `formula`, `<IMG>` → `figure`, `<L>` → `l`, `<LG>` → `lg`, `<SD>` → `stage`, `<SEPARATOR>` → `milestone`, `<SIGNATURE>` → `signed`, `<SPAN>` → `seg`, `<SPK>` → `sp`, `<SUP>` → `hi rend="sup"`, `<HR/>` → `milestone`, and `<FN>` → `note`.
+   - Preserve source attributes as data when converting every mapped element. Copy an attribute to the corresponding TEI attribute when it is valid on the target element. For attributes without a direct TEI equivalent, retain their original name and value in source metadata (`LegacyAttribute`) and/or TEI `@ana`/`@source` references; never silently discard attribute values.
+   - Apply the same attribute-preservation rule to nested and fallback mappings, including `<CTEXT>`, `<ERR>`, `<IMG>`, and all newly mapped tags.
 9. Apply the fallback for every other OCR element that has not already been mapped by the plan:
    - Wrap the element's complete textual and nested inline content in TEI `<rs>`.
    - Set `rs/@type` to the normalized source tag name, for example `<SPC>` → `rs type="SPC"`, unless the element is already handled by a more specific rule.
@@ -102,7 +105,8 @@ Create a small, explicit model layer for:
 - `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
 - `EntityMention`: entity text, TEI `type`, optional role `subtype`, source element or offset, confidence, and evidence source (`explicit`, `context`, or `ner/gazetteer`).
 - `GenericElementMention`: source tag name normalized for `rs/@type`, nested text/content, and fallback evidence source (`tag-name`).
-- `WordBreak`:  whether the OCR line break continues a word, indicator (`-`, `=`, or `--`), normalized TEI `lb` attributes (`break="no"` and `type="s"`/`type="d"`), and optional reconstructed continuation.
+- `LegacyAttribute`: source OCR tag name, original attribute name and value, target TEI element and/or TEI attribute where copied, and whether the value is retained only as source metadata.
+- `WordBreak`:   whether the OCR line break continues a word, indicator (`-`, `=`, or `--`), normalized TEI `lb` attributes (`break="no"` and `type="s"`/`type="d"`), and optional reconstructed continuation.
 - `ParagraphIndent`: whether the paragraph begins with `<TAB/>` and the normalized TEI `p/@rend="indent"` value.
 - `ConversionWarning`:      source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
@@ -175,6 +179,7 @@ Models should validate path values and constrain enums where the controlled voca
    - hyphenation pairs and line-final separators that do not match `-`, `=`, or `--` (recorded as warnings when ambiguous);
    - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
    - `<PERS>` and `<SOURCE>` entity mappings and nested inline formatting;
+   - all `WR-03-02` mappings (`ADD`, `CAPTION`, `CTEXT`, `ERR`, `FT`, `FORMULA`, `IMG`, `L`, `LG`, `SD`, `SEPARATOR`, `SIGNATURE`, `SPAN`, `SPK`, `SUP`, `HR`, and `FN`) with source attribute-value preservation assertions;
    - unmapped OCR elements wrapped in `<rs type="TAGNAME">`, including representative `<SPC>` and `<AQ>` fallback cases;
    - person/place/organization/work/event entities tagged with `<rs type="...">` and only evidence-backed `<rs subtype="...">` roles;
    - ambiguous or unsupported entity guesses that emit warnings instead of tags;
@@ -194,6 +199,7 @@ Models should validate path values and constrain enums where the controlled voca
    - articles missing `div/@type` or using a category not declared by the custom ODD;
    - missing or incorrect `<pb facs>` page filenames in a merged issue;
    - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
+   - each `WR-03-02`-specific mapping and lossless source attribute-value preservation;
    - unmapped OCR elements producing `<rs type="TAGNAME">` while preserving nested text and formatting;
    - beginning `<TAB/>` producing `p/@rend="indent"` and later/mid-paragraph `<TAB/>` handled as layout rather than indentation;
    - batch continuation after one malformed source.
@@ -209,11 +215,12 @@ Before implementation is considered complete:
 4. Verify all 740 matched files merge into 46 issue XML documents, with 5 unmatched XML files excluded, and without changing data files.
 5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
 6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
-7. Verify representative unmapped OCR elements are preserved as `<rs type="TAGNAME">` and that fallback mappings do not discard text or nesting.
-8. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
-9. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
-10. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-11. Confirm no OCR source files are added to Git; `data/` remains ignored.
+7. Verify representative `WR-03-02` elements use their selected TEI mappings and every source attribute name/value is preserved in a valid TEI attribute or source metadata.
+8. Verify representative unmapped OCR elements are preserved as `<rs type="TAGNAME">` and that fallback mappings do not discard text or nesting.
+9. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
+10. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
+11. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+12. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 
@@ -221,6 +228,7 @@ Before implementation is considered complete:
 2. Implement resilient PAGE parsing and issue grouping helpers.
 3. Implement merged issue conversion and page `<pb facs="...">` boundaries.
 4. Implement article entity identification and `rs/@type` plus evidence-backed `rs/@subtype` tagging.
+   - Add the `WR-03-02` element mappings identified during planning and retain source attributes.
    - Add the generic fallback that maps unmapped OCR tag names to `rs/@type="TAGNAME"`.
 5. Implement paragraph indentation from beginning `<TAB/>` elements using `p/@rend="indent"`.
 6. Create the TEI ODD customization and validation copy.
