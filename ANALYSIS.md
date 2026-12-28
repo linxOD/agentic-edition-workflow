@@ -29,10 +29,11 @@ The supplied example is `example/Insel-03-01-01.xml`.
 
 ## OCR Input Data
 
-- There are 745 XML files under `data/`.
-- The workflow filename rule accepts both `PREFIX-XX-XX_aXXXX.xml` and `PREFIX-XX-XX_nXXXX.xml`, where `PREFIX` and the numeric suffix portions are non-empty as appropriate to the concrete name pattern.
-- Under this corrected filename match, 740 files qualify: 128 `a`-numbered files and 612 `n`-numbered files.
-- The remaining 5 XML files do not match either accepted pattern and should be skipped.
+- OCR data currently includes `AK-01` and `WR-03-02`.
+- The workflow filename rule accepts `PREFIX-XX-XX_aXXXX.xml`, `PREFIX-XX-XX_nXXXX.xml`, and `PREFIX-XX-XX_iXXXX.xml`, where `PREFIX` and numeric suffix portions are non-empty.
+- `AK-01` has 745 XML files; 128 `a`-numbered and 612 `n`-numbered files qualify, while 5 are unmatched support files.
+- `WR-03-02` has 336 numbered `n`-numbered PAGE XML files and 336 qualify under the `n` pattern.
+- Unknown OCR tags in `WR-03-02` were reviewed and mapped where an appropriate TEI element was specified; remaining unmapped inline elements use the generic `<rs type="TAGNAME">` fallback.
 - All 740 qualified files were parsed successfully and have `<PAGE>` as the root element.
 - Both page-number styles belong to the processing queue. The `a`/`n` distinction should be preserved in source metadata but must not be used to exclude files.
 - The qualified files are legacy OCR/PAGE XML, not TEI XML. They use elements such as `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `DATE`, `DATERANGE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `TITLE`, `TITLEPART`, `I`, `LANG`, `SPC`, `HD`, and `CTEXT`.
