@@ -32,9 +32,14 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - Insert a TEI `<pb/>` at the start of each source PAGE document.
    - Set `pb/@facs` to the filename of the source XML page as it is included in the merged issue, for example `facs="AK-01-01_n0001.xml"` or `facs="AK-01-00_a0003.xml"`.
    - Do not use the merged issue output filename in every `pb/@facs`; `facs` identifies the page source filename that begins the new page.
-2. Convert line separators:
+2. Convert line separators and word breaks:
    - `<LE/>` becomes a TEI `<lb/>` element.
-   - Preserve continuations marked by `HYPH1`/`HYPH2` without inventing source text.
+  - Inspect each OCR line before `<LE/>` for a word-break indicator. If the line ends in `-`, `=`, or a `<HYPH1>` contains one of these indicators at the line-end, set the following `<lb>` to `break="no"`.
+  - Classify the indicator from `schema/Insel.rng`'s `<lb>` vocabulary: a single dash `-` is `type="s"`; a double dash `--` or a single `=` used as the OCR double-dash indicator is `type="d"`.
+  - Remove the OCR separator character from the normalized TEI text instead of emitting it as visible prose; retain the complete continuation from `HYPH1/@cont` and `HYPH2` only for word reconstruction or metadata, without duplicating source text.
+  - A normal `<LE/>` without an end-of-line word-break indicator becomes `<lb/>` with neither `break` nor `type`.
+  - When a `HYPH1`/`HYPH2` pair is present, the following `lb` is the boundary between the split halves; keep `break="no"` and `type` on that `lb`, and close or reopen inline entities safely across the boundary.
+  - Preserve continuations marked by `HYPH1`/`HYPH2` without inventing source text.
 3. Convert text and emphasis:
    - `<P>` becomes `<p>`.
    - `<B>` becomes `<hi rend="bold">`.
@@ -87,7 +92,8 @@ Create a small, explicit model layer for:
 - `AuctorName`: extracted person name and optional source `type`, normalized to TEI `subtype`.
 - `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
 - `EntityMention`: entity text, TEI `type`, optional role `subtype`, source element or offset, confidence, and evidence source (`explicit`, `context`, or `ner/gazetteer`).
-- `ConversionWarning`:    source element or location, warning code, and message.
+- `WordBreak`: whether the OCR line break continues a word, indicator (`-`, `=`, or `--`), normalized TEI `lb` attributes (`break="no"` and `type="s"`/`type="d"`), and optional reconstructed continuation.
+- `ConversionWarning`:     source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
 - `ConversionResult`: TEI document, warnings, source path, and success state.
 
@@ -103,6 +109,7 @@ Models should validate path values and constrain enums where the controlled voca
    - Permit `rs/@type="person"` and `rs/@subtype="author"` or a preserved `AUCTOR/@type` value such as `editor`.
    - Permit article `div/@type` values from the base Insel enum plus workflow classifications observed in OCR, such as `speech`, `epigraph`, `persList`, `form`, and `titlepage`, only if represented explicitly in the ODD.
    - Preserve `div/@ana` using `mixed`, `performance`, `prose`, or `verse`, matching the base schema.
+   - Permit `lb/@break="no"` and `lb/@type="s"` or `lb/@type="d"` for line-final word breaks, matching `schema/Insel.rng`.
    - Metadata elements required for source identity and publication data.
    - Attributes for page identity, source file reference, content type, date normalization, text rendering, and division classification.
 3. Keep a separate generated validation copy at `schema/Insel-custom.rng`.
@@ -143,12 +150,15 @@ Models should validate path values and constrain enums where the controlled voca
    - handles nested directories deterministically.
    - groups `_a` and `_n` source files by `PREFIX-XX-XX` into one magazine issue.
 2. Add parser tests using small fixtures:
-   - `<LE/>` line breaks;
+   - `<LE/>` line breaks, including ordinary line breaks without word-break attributes;
+   - end-of-line `-` markers mapped to `<lb break="no" type="s"/>`;
+   - end-of-line `=` or `--` markers mapped to `<lb break="no" type="d"/>`;
+   - `<HYPH1>`/`<HYPH2>` continuations that preserve the split word without duplicating or emitting the OCR separator;
    - bold and italic text;
    - nested divisions and unbalanced division diagnostics;
    - tables and table cells;
    - dates and date ranges;
-   - hyphenation pairs;
+   - hyphenation pairs and line-final separators that do not match `-`, `=`, or `--` (recorded as warnings when ambiguous);
    - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
    - `<PERS>` and `<SOURCE>` entity mappings and nested inline formatting;
    - person/place/organization/work/event entities tagged with `<rs type="...">` and only evidence-backed `<rs subtype="...">` roles;
@@ -182,8 +192,9 @@ Before implementation is considered complete:
 4. Verify all 740 matched files merge into 46 issue XML documents, with 5 unmatched XML files excluded, and without changing data files.
 5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
 6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
-7. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-8. Confirm no OCR source files are added to Git; `data/` remains ignored.
+7. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
+8. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+9. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 
