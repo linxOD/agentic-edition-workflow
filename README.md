@@ -28,6 +28,14 @@ Merge all matching `_a`, `_n`, and `_i` OCR pages by magazine issue:
 uv run python main.py data --batch --output output
 ```
 
+Batch output is grouped by magazine:
+
+```text
+output/AK-01/AK-01-00.xml
+output/AK-01/AK-01-01.xml
+output/WR-03-02/WR-03-02-14.xml
+```
+
 Python API:
 
 ```python

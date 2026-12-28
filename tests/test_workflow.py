@@ -104,6 +104,20 @@ def test_wr_element_mappings_and_attribute_preservation(tmp_path: Path):
     assert fw.get("place") == "top"
 
 
+def test_batch_output_is_grouped_by_magazine(tmp_path: Path):
+    from main import write_issue_outputs
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    write_page(data_dir / "AK-01-00_a0001.xml", "<P>AK text</P>")
+    write_page(data_dir / "WR-03-02-14_n0321.xml", "<P>WR text</P>")
+    output_dir = tmp_path / "output"
+
+    assert write_issue_outputs(data_dir, output_dir) == 0
+    assert (output_dir / "AK-01" / "AK-01-00.xml").is_file()
+    assert (output_dir / "WR-03-02" / "WR-03-02-14.xml").is_file()
+
+
 def test_create_tei_document_is_valid_against_custom_schema():
     from ai_schema_txtannotation_workflow.workflow import AnnotationRequest, create_tei_document
 

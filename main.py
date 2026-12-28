@@ -21,7 +21,10 @@ def write_issue_outputs(data_dir: Path, output_dir: Path) -> int:
         if result.tei is None:
             failures += 1
             continue
-        output = output_dir / issue.output_name
+        magazine_key = issue.issue_key.rsplit("-", 1)[0]
+        magazine_dir = output_dir / magazine_key
+        magazine_dir.mkdir(parents=True, exist_ok=True)
+        output = magazine_dir / issue.output_name
         result.tei.write(str(output), encoding="utf-8", xml_declaration=True, pretty_print=True)
         validation = validate_xml(output)
         if not validation.valid:

@@ -148,7 +148,7 @@ Models should validate path values and constrain enums where the controlled voca
    - validating an existing TEI example;
    - converting one matching OCR source for inspection;
    - merging all matched `a`, `n`, and `i` files by magazine issue into one TEI XML file per issue;
-   - writing batch issue output to a configurable directory.
+   - writing batch issue output to a configurable directory, grouped into one subdirectory per magazine (`PREFIX-XX`), for example `output/AK-01/` or `output/WR-03-02/`.  
 2. Expose reusable functions from `ai_schema_txtannotation_workflow`:
    - filename discovery;
    - PAGE parsing;
@@ -166,7 +166,8 @@ Models should validate path values and constrain enums where the controlled voca
    - accepts `_a`, `_n`, and `_i` filename forms;
    - rejects variants with malformed suffixes or prefixes;
    - handles nested directories deterministically.
-   - groups `_a`, `_n`, and `_i` source files by `PREFIX-XX-XX` into one magazine issue.
+   - groups `_a`, `_n`, and `_i` source files by `PREFIX-XX-XX` into one magazine issue;
+   - writes issue files beneath `PREFIX-XX` magazine subdirectories.
 2. Add parser tests using small fixtures:
    - `<LE/>` line breaks, including ordinary line breaks without word-break attributes;
    - end-of-line `-` markers mapped to `<lb break="no" type="s"/>`;
