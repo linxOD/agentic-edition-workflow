@@ -73,6 +73,8 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
 7. Classify and convert article divisions:
   - Every OCR article must be wrapped in a TEI `<div>` and must receive an article classification in `div/@type`; no article may remain in an unwrapped paragraph stream.
   - Track nested `DIV_START`/`DIV_END` pairs with a stack and use an explicit article boundary when `DIV_START` introduces content such as an article, title, poem, review, letter, or performance.
+  - `DIV_START` and `DIV_END` are structural article delimiters, not OCR entities and never candidates for generic `<rs>` fallback mapping.
+  - Create exactly one TEI `<div>` for each `DIV_START` and close it at the corresponding `DIV_END`; do not create an `<rs>` element for either delimiter or wrap the article in `<rs>`.
   - Derive the article classification primarily from `DIV_START/@cat` and, when present, from `DIV_START/@type` or recognized title metadata.
   - Use the schema-approved `div/@type` values from `schema/Insel.rng` whenever the OCR category matches exactly, including `act`, `scene`, `chapter`, `contents`, `dedication`, `masthead`, `advertisement`, `editorialStatement`, `halftitle`, `head`, `imprint`, `index`, `issue`, `letter`, `preface`, `review`, `compTitle`, and `song`.
   - Map OCR categories to the closest schema category or TEI analytic category rather than silently dropping classification. Examples:
@@ -91,6 +93,7 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - Set `rs/@type` to the normalized source tag name, for example `<SPC>` → `rs type="SPC"`, unless the element is already handled by a more specific rule.
    - Do not add `rs/@subtype` unless the element or surrounding context supplies an explicit, evidence-backed role; otherwise leave `subtype` absent.
    - Exclude structural and already-mapped elements from this fallback, including `PAGE`, `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `DATE`, `DATERANGE`, `TITLE`, `TITLEPART`, `AUCTOR`, `TAB`, and all TEI article/page/container elements.
+   - In particular, never apply the generic fallback to `DIV_START` or `DIV_END`: article boundaries must always become TEI `<div>` elements with a classification; no corresponding `<rs>` is created.
    - Preserve nested formatting and nested entity tags rather than flattening the content; convert or retain `<rs>` fallback tags only around textual spans.
    - Normalize uppercase source tag names consistently in `rs/@type` (for example, `PERS` → `PERS`) or document a lower-case convention; the chosen convention must be applied uniformly and allowed by the customized ODD.
    - Record a conversion warning for fallback mapping because the element is not a fully modeled entity, but never discard its text or replace it with diagnostic-only output.
@@ -203,6 +206,7 @@ Models should validate path values and constrain enums where the controlled voca
    - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
    - each `WR-03-02`-specific mapping and lossless source attribute-value preservation;
    - unmapped OCR elements producing `<rs type="TAGNAME">` while preserving nested text and formatting;
+   - `DIV_START`/`DIV_END` pair tests asserting TEI `<div type="...">` wrappers and no `<rs>` tags representing the delimiters;
    - beginning `<TAB/>` producing `p/@rend="indent"` and later/mid-paragraph `<TAB/>` handled as layout rather than indentation;
    - batch continuation after one malformed source.
 6. Test the direct example against `Insel.rng` and the customized validation copy only after the customized copy is actually generated and verified.
@@ -215,14 +219,15 @@ Before implementation is considered complete:
 2. Run `flake8` using `.flake8`.
 3. Verify representative `_a`, `_n`, and `_i` files convert successfully when present in the dataset.
 4. Verify all matched files merge into one issue XML document per `PREFIX-XX-XX` group, with unmatched support/non-page XML excluded, and without changing data files.
-5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
-6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
-7. Verify representative `WR-03-02` elements use their selected TEI mappings and every source attribute name/value is preserved in a valid TEI attribute or source metadata.
-8. Verify representative unmapped OCR elements are preserved as `<rs type="TAGNAME">` and that fallback mappings do not discard text or nesting.
-9. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
-10. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
-11. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-12. Confirm no OCR source files are added to Git; `data/` remains ignored.
+5. Verify every `DIV_START`/`DIV_END` pair produces a classified TEI `<div>` and creates no `<rs>` fallback for the delimiters.
+6. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
+7. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
+8. Verify representative `WR-03-02` elements use their selected TEI mappings and every source attribute name/value is preserved in a valid TEI attribute or source metadata.
+9. Verify representative unmapped OCR elements are preserved as `<rs type="TAGNAME">` and that fallback mappings do not discard text or nesting.
+10. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
+11. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
+12. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+13. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 

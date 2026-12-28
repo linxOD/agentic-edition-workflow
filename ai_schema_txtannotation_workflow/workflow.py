@@ -364,15 +364,28 @@ def _convert_inline(source: etree._Element, target: etree._Element) -> None:
 
 def _article_type(div_start: etree._Element) -> tuple[str, str]:
     cat = div_start.get("cat")
+    source_type = div_start.get("type")
+
     if cat:
         if cat in SCHEMA_TYPES:
-            ana = "performance" if cat in {"act", "scene", "song"} else "mixed"
-            return cat, ana
-        if cat == "speech":
-            return "chapter", "prose"
-        normalized = re.sub(r"[^A-Za-z0-9_-]+", "-", cat).strip("-")
-        return normalized or "chapter", "mixed"
-    return "chapter", "mixed"
+            div_type = cat
+        elif cat == "speech":
+            div_type = "chapter"
+        else:
+            div_type = re.sub(r"[^A-Za-z0-9_-]+", "-", cat).strip("-") or "chapter"
+    else:
+        div_type = "chapter"
+
+    if source_type in {"mixed", "performance", "prose", "verse"}:
+        ana = source_type
+    elif cat in {"act", "scene", "song"}:
+        ana = "performance"
+    elif cat == "speech":
+        ana = "prose"
+    else:
+        ana = "mixed"
+
+    return div_type, ana
 
 
 def merge_issue(issue: MagazineIssue, schema_path: Path | None = None) -> ConversionResult:
@@ -412,6 +425,17 @@ def merge_issue(issue: MagazineIssue, schema_path: Path | None = None) -> Conver
                 div = etree.SubElement(parent, QN("div"), type=div_type, ana=ana)
                 if child.get("author"):
                     div.set("resp", child.get("author"))
+                if child.get("divStartID"):
+                    div.set("{http://www.w3.org/XML/1998/namespace}id", child.get("divStartID"))
+                if child.get("endPtr"):
+                    div.set("source", child.get("endPtr"))
+                legacy: list[str] = []
+                if child.get("cat"):
+                    legacy.append(f"DIV_START:cat={child.get('cat')}")
+                if child.get("type"):
+                    legacy.append(f"DIV_START:type={child.get('type')}")
+                if legacy:
+                    div.set("ana", " ".join([ana] + legacy))
                 div_stack.append(div)
             elif child.tag == "DIV_END":
                 if div_stack:

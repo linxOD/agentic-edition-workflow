@@ -55,6 +55,12 @@ def test_issue_merges_pages_with_pb_facs(tmp_path: Path):
     page_boundaries = root.xpath("//tei:pb", namespaces=NS)
 
     assert [pb.get("facs") for pb in page_boundaries] == [first.name, second.name]
+    divisions = root.xpath("//tei:div", namespaces=NS)
+    assert [division.get("type") for division in divisions] == ["prose", "letter"]
+    assert not root.xpath(
+        "//tei:rs[@type='DIV_START' or @type='DIV_END']",
+        namespaces=NS,
+    )
 
 
 def test_tab_indents_paragraph_and_is_removed(tmp_path: Path):
@@ -67,6 +73,26 @@ def test_tab_indents_paragraph_and_is_removed(tmp_path: Path):
 
     assert p.get("rend") == "indent"
     assert "Indented text" in "".join(p.itertext())
+
+
+def test_div_start_type_is_wrapped_as_div_without_rs(tmp_path: Path):
+    write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        '<DIV_START type="verse" divStartID="ds1" endPtr="page.xml#end"/>'
+        '<P>Verse line</P><DIV_END/>',
+    )
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    root = result.tei.getroot()
+    division = root.xpath("//tei:div", namespaces=NS)[0]
+
+    assert division.get("ana").startswith("verse")
+    assert "DIV_START:type=verse" in division.get("ana")
+    assert "ds1" in str(division.get("{%s}id" % "http://www.w3.org/XML/1998/namespace"))
+    assert division.get("source") == "page.xml#end"
+    assert not root.xpath("//tei:rs[@type='DIV_START' or @type='DIV_END']", namespaces=NS)
 
 
 def test_word_break_maps_to_lb_attributes(tmp_path: Path):
