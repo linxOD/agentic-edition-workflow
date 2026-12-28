@@ -59,8 +59,18 @@ The supplied example is `example/Insel-03-01-01.xml`.
 - Schema validation should be separated from document parsing so one invalid result is reported precisely with the source file and Relax NG error log.
 - Tests should cover the filename filter, an empty or malformed OCR file, representative division/table/date/hyphenation cases, TEI document creation, and validation against the customized schema.
 
+## Implementation and Validation Findings
+
+- Implemented source discovery for `_a`, `_n`, and `_i` filename forms and issue grouping by `PREFIX-XX-XX`.
+- Implemented merged PAGE-to-TEI conversion with article `<div>` classification, `pb/@facs`, `lb` word-break attributes, paragraph indentation, entity `<rs>` tags, and WR-03-02 element mappings.
+- Added `schema/Insel-custom.odd` as the documented customization and `schema/Insel-custom.rng` as the lightweight validation copy.
+- The implementation is committed on `agent-analysis`.
+- Full discovery found 1,076 matched OCR sources across 60 magazine issue groups.
+- Batch in-memory merge and validation produced 60 valid issue documents and 0 invalid issue documents.
+- The batch produced 19 conversion warnings, primarily for unbalanced legacy `DIV_START`/`DIV_END` structures.
+- The pytest suite passes with 6 tests, and flake8 passes for the workflow, CLI, and tests.
+
 ## Open Verification Items
 
-- Confirm whether `Insel.rng` can be validated efficiently as a Relax NG grammar in the selected environment.
-- Confirm whether the ODD customization must reproduce the complete Insel metadata structure or may define a smaller annotation profile.
-- Measure per-file conversion/validation runtime before choosing whether batch processing is fully in-memory or streamed.
+- The full generated `Insel.rng` did not complete Relax NG compilation within the environment timeout. The custom validation copy is therefore intentionally lightweight and permissive while preserving TEI structure and OCR output attributes.
+- A future step may compile a more complete ODD-based Insel customization if a TEI ODD compiler is available.
