@@ -36,6 +36,10 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - `<B>` becomes `<hi rend="bold">`.
    - `<I>` becomes `<hi rend="italic">`.
    - Known inline classes use TEI `<hi>` with a documented `rend` value where appropriate.
+   - `<AUCTOR>` becomes TEI `<rs type="person" subtype="author">`.
+   - If `<AUCTOR>` has a `type` attribute, map that value to the TEI `subtype` attribute in preference to `subtype="author"`; for example, `type="editor"` becomes `subtype="editor"`.
+   - Preserve nested `<SPC>` and other inline formatting inside `<rs>`.
+   - If no `type` value is available, use `subtype="author"` as the default.
 4. Convert tables:
    - `TABLE` becomes `table`.
    - `ROW` becomes `row`.
@@ -48,7 +52,7 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - Track nested `DIV_START`/`DIV_END` pairs with a stack.
    - Map the `cat` attribute to a TEI `div` attribute such as `type` or `ana` according to a documented mapping.
    - Raise a source-specific warning for unbalanced divisions rather than emitting unstructured output silently.
-7. Convert known title and layout elements (`TITLE`, `TITLEPART`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
+7. Convert known title and layout elements (`TITLE`, `TITLEPART`, `AUCTOR`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
 8. Preserve all remaining OCR text content and attach unknown-element diagnostics to the conversion result.
 
 ## 4. Pydantic Data Models
@@ -57,7 +61,8 @@ Create a small, explicit model layer for:
 
 - `SourceDocument`: path and parsed filename components.
 - `PublicationData`: day, month, year, issue number, and source description.
-- `ConversionWarning`: source element or location, warning code, and message.
+- `AuctorName`: extracted person name and optional source `type`, normalized to TEI `subtype`.
+- `ConversionWarning`:  source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
 - `ConversionResult`: TEI document, warnings, source path, and success state.
 
@@ -67,7 +72,8 @@ Models should validate path values and constrain enums where the controlled voca
 
 1. Create `schema/Insel-custom.odd` as the TEI customization source.
 2. Base the customization on TEI P5 and restrict it to the elements and attributes exercised by the workflow:
-   - Core document structure: `TEI`, `teiHeader`, `fileDesc`, `titleStmt`, `publicationStmt`, `sourceDesc`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `hi`, `table`, `row`, `cell`, `date`, `title`, `head`.
+   - Core document structure: `TEI`, `teiHeader`, `fileDesc`, `titleStmt`, `publicationStmt`, `sourceDesc`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `hi`, `rs`, `table`, `row`, `cell`, `date`, `title`, `head`.
+   - Permit `rs/@type` as `person` and `rs/@subtype` as `author` or a preserved `AUCTOR/@type` value such as `editor`.
    - Metadata elements required for source identity and publication data.
    - Attributes for page identity, source file reference, content type, date normalization, text rendering, and division classification.
 3. Keep a separate generated validation copy at `schema/Insel-custom.rng`.
@@ -111,9 +117,10 @@ Models should validate path values and constrain enums where the controlled voca
    - tables and table cells;
    - dates and date ranges;
    - hyphenation pairs;
+   - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
    - unknown elements and malformed XML.
 3. Add model tests for source metadata and invalid source paths.
-4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, and `lb`.
+4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, and `rs type="person"` author/editor mappings.
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
