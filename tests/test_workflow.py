@@ -1,0 +1,113 @@
+from pathlib import Path
+
+from ai_schema_txtannotation_workflow.workflow import (
+    discover_sources,
+    group_by_issue,
+    merge_issue,
+    validate_xml,
+)
+
+
+TEI_NS = "http://www.tei-c.org/ns/1.0"
+NS = {"tei": TEI_NS}
+
+
+def write_page(path: Path, body: str) -> Path:
+    path.write_text(
+        '<?xml version="1.0"?><PAGE>'
+        '<NAV_HEADER><PUBL_DATE><PUBL_DAY>1</PUBL_DAY><PUBL_MONTH>2</PUBL_MONTH>'
+        '<PUBL_YEAR>1911</PUBL_YEAR></PUBL_DATE></NAV_HEADER>'
+        f"{body}</PAGE>",
+        encoding="utf-8",
+    )
+    return path
+
+
+def test_discovery_accepts_a_n_and_i(tmp_path: Path):
+    write_page(tmp_path / "WR-03-02-14_n0321.xml", "<P>text</P>")
+    write_page(tmp_path / "WR-03-02-14_a0322.xml", "<P>text</P>")
+    write_page(tmp_path / "WR-03-02-14_i0323.xml", "<P>text</P>")
+    write_page(tmp_path / "WR-03-02-14_support.xml", "<P>text</P>")
+
+    sources = discover_sources(tmp_path)
+
+    assert len(sources) == 3
+    assert {source.page_style for source in sources} == {"n", "a", "i"}
+
+
+def test_issue_merges_pages_with_pb_facs(tmp_path: Path):
+    first = write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        '<DIV_START cat="prose"/><P>First</P><DIV_END/>',
+    )
+    second = write_page(
+        tmp_path / "WR-03-02-14_n0322.xml",
+        '<DIV_START cat="letter"/><P>Second</P><DIV_END/>',
+    )
+
+    sources = discover_sources(tmp_path)
+    issues = group_by_issue(sources)
+
+    assert len(issues) == 1
+    result = merge_issue(issues[0])
+    assert result.tei is not None
+    root = result.tei.getroot()
+    page_boundaries = root.xpath("//tei:pb", namespaces=NS)
+
+    assert [pb.get("facs") for pb in page_boundaries] == [first.name, second.name]
+
+
+def test_tab_indents_paragraph_and_is_removed(tmp_path: Path):
+    write_page(tmp_path / "WR-03-02-14_n0321.xml", "<P><TAB/>Indented text</P>")
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    p = result.tei.xpath("//tei:p", namespaces=NS)[0]
+
+    assert p.get("rend") == "indent"
+    assert "Indented text" in "".join(p.itertext())
+
+
+def test_word_break_maps_to_lb_attributes(tmp_path: Path):
+    write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        "<P><HYPH1 cont=\"wordbreak\">word=</HYPH1><LE/>"
+        "<HYPH2>break</HYPH2></P>",
+    )
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    lb = result.tei.xpath("//tei:lb", namespaces=NS)[0]
+
+    assert lb.get("break") == "no"
+    assert lb.get("type") == "d"
+
+
+def test_wr_element_mappings_and_attribute_preservation(tmp_path: Path):
+    write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        '<DIV_START cat="prose"/><P><ERR code="ocr1">wrong</ERR>'
+        '<FT place="top">footer</FT></P><DIV_END/>',
+    )
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    sic = result.tei.xpath("//tei:sic", namespaces=NS)[0]
+    fw = result.tei.xpath("//tei:fw", namespaces=NS)[0]
+
+    assert sic.text == "wrong"
+    assert "ERR:code=ocr1" in (sic.get("ana") or "")
+    assert fw.text == "footer"
+    assert fw.get("place") == "top"
+
+
+def test_create_tei_document_is_valid_against_custom_schema():
+    from ai_schema_txtannotation_workflow.workflow import AnnotationRequest, create_tei_document
+
+    tree = create_tei_document(AnnotationRequest(text="OCR paragraph", title="Example"))
+    validation = validate_xml(tree)
+
+    assert validation.valid, validation.errors[:5]

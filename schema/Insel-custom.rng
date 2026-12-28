@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" ns="http://www.tei-c.org/ns/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start><ref name="tei"/></start>
+  <define name="tei">
+    <element name="TEI">
+      <ref name="teiHeader"/><ref name="text"/><ref name="globalAttrs"/>
+    </element>
+  </define>
+  <define name="teiHeader">
+    <element name="teiHeader"><ref name="looseContent"/></element>
+  </define>
+  <define name="text">
+    <element name="text"><ref name="body"/></element>
+  </define>
+  <define name="body">
+    <element name="body"><zeroOrMore><choice><ref name="div"/><ref name="p"/><ref name="pb"/><ref name="lb"/></choice></zeroOrMore></element>
+  </define>
+  <define name="div">
+    <element name="div"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><optional><attribute name="resp"><text/></attribute></optional><zeroOrMore><choice><ref name="div"/><ref name="p"/><ref name="head"/><ref name="pb"/><ref name="lb"/><ref name="table"/><ref name="inline"/><ref name="note"/><ref name="formula"/><ref name="figure"/></choice></zeroOrMore></element>
+  </define>
+  <define name="p">
+    <element name="p"><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="part"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element>
+  </define>
+  <define name="mixedInline"><zeroOrMore><choice><text/><ref name="inline"/></choice></zeroOrMore></define>
+  <define name="inline">
+    <choice>
+      <ref name="lb"/><ref name="pb"/><ref name="p"/><ref name="hi"/><ref name="rs"/><ref name="date"/><ref name="sic"/><ref name="add"/><ref name="formula"/><ref name="figure"/><ref name="fw"/><ref name="note"/><ref name="signed"/><ref name="sp"/><ref name="stage"/><ref name="l"/><ref name="lg"/><ref name="seg"/><ref name="milestone"/><ref name="title"/><ref name="titlePart"/><ref name="figDesc"/><ref name="head"/>
+    </choice>
+  </define>
+  <define name="lb"><element name="lb"><optional><attribute name="break"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><empty/></element></define>
+  <define name="pb"><element name="pb"><optional><attribute name="facs"><text/></attribute></optional><optional><attribute name="n"><text/></attribute></optional><empty/></element></define>
+  <define name="hi"><element name="hi"><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="xml:lang"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="rs"><element name="rs"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="subtype"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="date"><element name="date"><optional><attribute name="when"><text/></attribute></optional><optional><attribute name="from"><text/></attribute></optional><optional><attribute name="to"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="sic"><element name="sic"><optional><attribute name="ana"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="add"><element name="add"><optional><attribute name="place"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="formula"><element name="formula"><optional><attribute name="notation"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="figure"><element name="figure"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><zeroOrMore><choice><text/><ref name="figDesc"/><ref name="graphic"/></choice></zeroOrMore></element></define>
+  <define name="graphic"><element name="graphic"><optional><attribute name="url"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><empty/></element></define>
+  <define name="fw"><element name="fw"><optional><attribute name="place"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="note"><element name="note"><optional><attribute name="place"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="n"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="signed"><element name="signed"><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="sp"><element name="sp"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="stage"><element name="stage"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="l"><element name="l"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="part"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="lg"><element name="lg"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><zeroOrMore><choice><ref name="l"/><ref name="lb"/><text/></choice></zeroOrMore></element></define>
+  <define name="seg"><element name="seg"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="milestone"><element name="milestone"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="unit"><text/></attribute></optional><optional><attribute name="n"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><empty/></element></define>
+  <define name="title"><element name="title"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><zeroOrMore><choice><text/><ref name="inline"/></choice></zeroOrMore></element></define>
+  <define name="titlePart"><element name="titlePart"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="style"><text/></attribute></optional><optional><attribute name="subtype"><text/></attribute></optional><zeroOrMore><choice><text/><ref name="inline"/></choice></zeroOrMore></element></define>
+  <define name="figDesc"><element name="figDesc"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="head"><element name="head"><optional><attribute name="type"><text/></attribute></optional><optional><attribute name="rend"><text/></attribute></optional><optional><attribute name="ana"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="table"><element name="table"><optional><attribute name="cols"><text/></attribute></optional><optional><attribute name="rows"><text/></attribute></optional><zeroOrMore><ref name="row"/></zeroOrMore></element></define>
+  <define name="row"><element name="row"><zeroOrMore><ref name="cell"/></zeroOrMore></element></define>
+  <define name="cell"><element name="cell"><optional><attribute name="role"><text/></attribute></optional><ref name="mixedInline"/></element></define>
+  <define name="looseContent"><zeroOrMore><choice><text/><element><anyName/><zeroOrMore><attribute><anyName/></attribute></zeroOrMore><ref name="looseContent"/></element></choice></zeroOrMore></define>
+  <define name="globalAttrs"><optional><attribute name="xml:id"><text/></attribute></optional></define>
+</grammar>

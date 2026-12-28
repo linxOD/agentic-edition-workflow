@@ -1,0 +1,482 @@
+from __future__ import annotations
+
+from pathlib import Path
+import re
+from typing import Iterable
+
+from lxml import etree
+from pydantic import BaseModel, ConfigDict, Field
+
+TEI_NS = "http://www.tei-c.org/ns/1.0"
+NS = {"tei": TEI_NS}
+
+
+def QN(name: str) -> str:
+    return f"{{{TEI_NS}}}{name}"
+
+
+FILENAME_RE = re.compile(
+    r"^(?P<prefix>.+)-(?P<yearnumber>\d{2})-(?P<issuesection>\d{2})_"
+    r"(?P<page_style>[ani])(?P<page_number>\d{4})\.xml$",
+    re.IGNORECASE,
+)
+SCHEMA_TYPES = {
+    "act", "scene", "chapter", "contents", "dedication", "masthead",
+    "advertisement", "editorialStatement", "halftitle", "head", "imprint",
+    "index", "issue", "letter", "preface", "review", "compTitle", "song",
+}
+
+
+class SourceDocument(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    path: Path
+    prefix: str
+    issue_key: str
+    page_style: str
+    page_number: int
+
+    @classmethod
+    def from_path(cls, path: Path) -> "SourceDocument":
+        match = FILENAME_RE.fullmatch(path.name)
+        if not match:
+            raise ValueError(f"Filename does not match OCR pattern: {path.name}")
+        page_style = match.group("page_style").lower()
+        prefix = match.group("prefix")
+        yearnumber = match.group("yearnumber")
+        issuesection = match.group("issuesection")
+        return cls(
+            path=path,
+            prefix=prefix,
+            issue_key=f"{prefix}-{yearnumber}-{issuesection}",
+            page_style=page_style,
+            page_number=int(match.group("page_number")),
+        )
+
+
+class MagazineIssue(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    issue_key: str
+    sources: list[SourceDocument]
+    output_name: str
+
+
+class AnnotationRequest(BaseModel):
+    text: str = Field(min_length=1)
+    title: str | None = None
+
+
+class ConversionWarning(BaseModel):
+    source: str
+    code: str
+    message: str
+
+
+class ConversionResult(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    tei: etree._ElementTree | None = None
+    source: str
+    warnings: list[ConversionWarning] = Field(default_factory=list)
+
+
+class ValidationResult(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    valid: bool
+    errors: list[str] = Field(default_factory=list)
+
+
+def discover_sources(data_dir: Path | str) -> list[SourceDocument]:
+    root = Path(data_dir)
+    sources: list[SourceDocument] = []
+    if not root.exists():
+        return sources
+    for path in sorted(root.rglob("*.xml")):
+        if FILENAME_RE.fullmatch(path.name):
+            sources.append(SourceDocument.from_path(path))
+    return sources
+
+
+def group_by_issue(sources: Iterable[SourceDocument]) -> list[MagazineIssue]:
+    grouped: dict[str, list[SourceDocument]] = {}
+    for source in sources:
+        grouped.setdefault(source.issue_key, []).append(source)
+    issues: list[MagazineIssue] = []
+    for issue_key in sorted(grouped):
+        ordered = sorted(
+            grouped[issue_key],
+            key=lambda source: (source.page_style, source.page_number, str(source.path)),
+        )
+        issues.append(MagazineIssue(issue_key=issue_key, sources=ordered, output_name=f"{issue_key}.xml"))
+    return issues
+
+
+def parse_page(path: Path) -> etree._Element:
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, recover=False)
+    document = etree.parse(str(path), parser)
+    root = document.getroot()
+    if root.tag != "PAGE":
+        raise ValueError(f"Expected PAGE root in {path}, found {root.tag}")
+    return root
+
+
+def create_tei_document(request: AnnotationRequest) -> etree._ElementTree:
+    tei = etree.Element(QN("TEI"), nsmap={None: TEI_NS})
+    header = etree.SubElement(tei, QN("teiHeader"))
+    file_desc = etree.SubElement(header, QN("fileDesc"))
+    title_stmt = etree.SubElement(file_desc, QN("titleStmt"))
+    title = etree.SubElement(title_stmt, QN("title"))
+    title.text = request.title or "OCR annotation"
+    publication = etree.SubElement(file_desc, QN("publicationStmt"))
+    publisher = etree.SubElement(publication, QN("publisher"))
+    publisher.text = "Unspecified"
+    source_desc = etree.SubElement(file_desc, QN("sourceDesc"))
+    bibl = etree.SubElement(source_desc, QN("bibl"))
+    bibl.text = "OCR source"
+    text = etree.SubElement(tei, QN("text"))
+    body = etree.SubElement(text, QN("body"))
+    div = etree.SubElement(body, QN("div"), type="chapter", ana="mixed")
+    p = etree.SubElement(div, QN("p"))
+    p.text = request.text
+    return etree.ElementTree(tei)
+
+
+def _copy_attributes(source: etree._Element, target: etree._Element, direct: set[str]) -> None:
+    retained: list[str] = []
+    for name, value in source.attrib.items():
+        if name in direct:
+            target.set(name, value)
+        else:
+            retained.append(f"{source.tag}:{name}={value}")
+    if retained:
+        previous = target.get("ana")
+        target.set("ana", " ".join(([previous] if previous else []) + retained))
+
+
+def _append_text(parent: etree._Element, text: str | None) -> None:
+    if not text:
+        return
+    if len(parent):
+        child = parent[-1]
+        child.tail = (child.tail or "") + text
+    else:
+        parent.text = (parent.text or "") + text
+
+
+def _word_break_for_element(element: etree._Element) -> tuple[str, str | None]:
+    text = "".join(element.itertext())
+    stripped = text.rstrip()
+    if stripped.endswith("--"):
+        return stripped[:-2], "d"
+    if stripped.endswith("="):
+        return stripped[:-1], "d"
+    if stripped.endswith("-"):
+        return stripped[:-1], "s"
+    return text, None
+
+
+def _convert_inline(source: etree._Element, target: etree._Element) -> None:
+    _append_text(target, source.text)
+
+    for child in source:
+        tag = child.tag
+
+        if tag == "LE":
+            indicator = ""
+            if len(target):
+                previous = target[-1]
+                candidate = previous.tail or previous.text or ""
+            else:
+                candidate = target.text or ""
+            candidate = candidate.rstrip()
+            if candidate.endswith("--"):
+                indicator = "--"
+            elif candidate.endswith("="):
+                indicator = "="
+            elif candidate.endswith("-"):
+                indicator = "-"
+
+            if indicator:
+                if len(target):
+                    previous = target[-1]
+                    if previous.tail:
+                        previous.tail = previous.tail.rstrip()[:-len(indicator)]
+                    elif previous.text:
+                        previous.text = previous.text.rstrip()[:-len(indicator)]
+                else:
+                    target.text = target.text.rstrip()[:-len(indicator)]
+
+            if indicator == "--" or indicator == "=":
+                attrs = {"break": "no", "type": "d"}
+            elif indicator == "-":
+                attrs = {"break": "no", "type": "s"}
+            else:
+                attrs = {}
+            etree.SubElement(target, QN("lb"), attrs)
+
+        elif tag == "HYPH1":
+            _append_text(target, child.text)
+
+        elif tag == "HYPH2":
+            _append_text(target, child.text)
+
+        elif tag == "TAB":
+            pass
+
+        elif tag == "B":
+            node = etree.SubElement(target, QN("hi"), rend="bold")
+            _convert_inline(child, node)
+
+        elif tag == "I":
+            node = etree.SubElement(target, QN("hi"), rend="italic")
+            _convert_inline(child, node)
+
+        elif tag == "AUCTOR":
+            subtype = child.get("type") or "author"
+            node = etree.SubElement(target, QN("rs"), type="person", subtype=subtype)
+            _copy_attributes(child, node, {"type", "subtype"})
+            _convert_inline(child, node)
+
+        elif tag == "PERS":
+            node = etree.SubElement(target, QN("rs"), type="person")
+            _copy_attributes(child, node, set())
+            _convert_inline(child, node)
+
+        elif tag == "SOURCE":
+            node = etree.SubElement(target, QN("rs"), type="bibl")
+            _copy_attributes(child, node, set())
+            _convert_inline(child, node)
+
+        elif tag == "P":
+            node = etree.SubElement(target, QN("p"))
+            _copy_attributes(child, node, {"part", "rend", "style"})
+            _convert_inline(child, node)
+
+        elif tag == "DATE":
+            node = etree.SubElement(target, QN("date"))
+            _convert_inline(child, node)
+
+        elif tag == "DATERANGE":
+            node = etree.SubElement(target, QN("date"))
+            _convert_inline(child, node)
+
+        elif tag == "ADD":
+            node = etree.SubElement(target, QN("add"))
+            _copy_attributes(child, node, {"place", "type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "CAPTION":
+            node = etree.SubElement(target, QN("figDesc"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "CTEXT":
+            node = etree.SubElement(target, QN("head"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "ERR":
+            node = etree.SubElement(target, QN("sic"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "FT":
+            node = etree.SubElement(target, QN("fw"))
+            _copy_attributes(child, node, {"type", "place", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "FORMULA":
+            node = etree.SubElement(target, QN("formula"))
+            _copy_attributes(child, node, {"notation", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "IMG":
+            node = etree.SubElement(target, QN("figure"))
+            _copy_attributes(child, node, {"rend", "type"})
+            _convert_inline(child, node)
+
+        elif tag == "L":
+            node = etree.SubElement(target, QN("l"))
+            _copy_attributes(child, node, {"type", "part", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "LG":
+            node = etree.SubElement(target, QN("lg"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "SD":
+            node = etree.SubElement(target, QN("stage"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "SEPARATOR" or tag == "HR":
+            node = etree.SubElement(target, QN("milestone"))
+            _copy_attributes(child, node, {"type", "rend", "unit", "n"})
+
+        elif tag == "SIGNATURE":
+            node = etree.SubElement(target, QN("signed"))
+            _copy_attributes(child, node, {"rend", "type"})
+            _convert_inline(child, node)
+
+        elif tag == "SPAN":
+            node = etree.SubElement(target, QN("seg"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "SPK":
+            node = etree.SubElement(target, QN("sp"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        elif tag == "SUP":
+            node = etree.SubElement(target, QN("hi"), rend="sup")
+            _copy_attributes(child, node, {"rend", "type"})
+            _convert_inline(child, node)
+
+        elif tag == "FN":
+            node = etree.SubElement(target, QN("note"))
+            _copy_attributes(child, node, {"type", "place", "n", "rend"})
+            _convert_inline(child, node)
+
+        elif tag in {"TITLE", "TITLEPART"}:
+            node = etree.SubElement(target, QN("titlePart" if tag == "TITLEPART" else "title"))
+            _copy_attributes(child, node, {"type", "rend", "style", "subtype"})
+            _convert_inline(child, node)
+
+        elif tag == "LANG":
+            node = etree.SubElement(target, QN("hi"))
+            if child.get("iso"):
+                node.set("{http://www.w3.org/XML/1998/namespace}lang", child.get("iso"))
+            _copy_attributes(child, node, {"type", "rend"})
+            _convert_inline(child, node)
+
+        else:
+            node = etree.SubElement(target, QN("rs"), type=tag)
+            _copy_attributes(child, node, set())
+            _convert_inline(child, node)
+
+        if child.tail:
+            _append_text(target, child.tail)
+
+
+def _article_type(div_start: etree._Element) -> tuple[str, str]:
+    cat = div_start.get("cat")
+    if cat:
+        if cat in SCHEMA_TYPES:
+            ana = "performance" if cat in {"act", "scene", "song"} else "mixed"
+            return cat, ana
+        if cat == "speech":
+            return "chapter", "prose"
+        normalized = re.sub(r"[^A-Za-z0-9_-]+", "-", cat).strip("-")
+        return normalized or "chapter", "mixed"
+    return "chapter", "mixed"
+
+
+def merge_issue(issue: MagazineIssue, schema_path: Path | None = None) -> ConversionResult:
+    tei = etree.Element(QN("TEI"), nsmap={None: TEI_NS})
+    header = etree.SubElement(tei, QN("teiHeader"))
+    file_desc = etree.SubElement(header, QN("fileDesc"))
+    title_stmt = etree.SubElement(file_desc, QN("titleStmt"))
+    title = etree.SubElement(title_stmt, QN("title"))
+    title.text = issue.issue_key
+    publication = etree.SubElement(file_desc, QN("publicationStmt"))
+    etree.SubElement(publication, QN("publisher")).text = "OCR conversion"
+    source_desc = etree.SubElement(file_desc, QN("sourceDesc"))
+    bibl = etree.SubElement(source_desc, QN("bibl"))
+    bibl.text = ", ".join(source.path.name for source in issue.sources)
+
+    text = etree.SubElement(tei, QN("text"))
+    body = etree.SubElement(text, QN("body"))
+    warnings: list[ConversionWarning] = []
+    div_stack: list[etree._Element] = []
+
+    for source in issue.sources:
+        try:
+            root = parse_page(source.path)
+        except (etree.XMLSyntaxError, ValueError) as exc:
+            warnings.append(ConversionWarning(source=str(source.path), code="PAGE_PARSE_ERROR", message=str(exc)))
+            continue
+
+        parent = div_stack[-1] if div_stack else body
+        etree.SubElement(parent, QN("pb"), facs=source.path.name)
+
+        for child in root:
+            if child.tag == "NAV_HEADER":
+                continue
+            if child.tag == "DIV_START":
+                div_type, ana = _article_type(child)
+                parent = div_stack[-1] if div_stack else body
+                div = etree.SubElement(parent, QN("div"), type=div_type, ana=ana)
+                if child.get("author"):
+                    div.set("resp", child.get("author"))
+                div_stack.append(div)
+            elif child.tag == "DIV_END":
+                if div_stack:
+                    div_stack.pop()
+            else:
+                parent = div_stack[-1] if div_stack else body
+                if child.tag in {"P", "TABLE", "TITLE", "HR", "FN"}:
+                    if child.tag == "P":
+                        p = etree.SubElement(parent, QN("p"))
+                        if len(child) and child[0].tag == "TAB":
+                            p.set("rend", "indent")
+                        _convert_inline(child, p)
+                    elif child.tag == "TABLE":
+                        table = etree.SubElement(parent, QN("table"))
+                        for row in child:
+                            if row.tag == "ROW":
+                                tei_row = etree.SubElement(table, QN("row"))
+                                for cell in row:
+                                    if cell.tag == "CELL":
+                                        tei_cell = etree.SubElement(tei_row, QN("cell"))
+                                        _convert_inline(cell, tei_cell)
+                    elif child.tag == "TITLE":
+                        title_node = etree.SubElement(parent, QN("title"))
+                        _convert_inline(child, title_node)
+                    elif child.tag == "HR":
+                        etree.SubElement(parent, QN("milestone"), unit="rule")
+                    elif child.tag == "FN":
+                        note = etree.SubElement(parent, QN("note"))
+                        _convert_inline(child, note)
+                else:
+                    node = etree.SubElement(parent, QN("rs"), type=child.tag)
+                    _convert_inline(child, node)
+
+    if div_stack:
+        warnings.append(ConversionWarning(
+            source=issue.issue_key,
+            code="UNBALANCED_DIVISION",
+            message="One or more DIV_START elements lacked DIV_END",
+        ))
+
+    tree = etree.ElementTree(tei)
+    return ConversionResult(tei=tree, source=issue.issue_key, warnings=warnings)
+
+
+def merge_all_issues(data_dir: Path | str) -> list[tuple[MagazineIssue, ConversionResult]]:
+    sources = discover_sources(data_dir)
+    return [(issue, merge_issue(issue)) for issue in group_by_issue(sources)]
+
+
+def validate_xml(
+    xml: etree._Element | etree._ElementTree | Path | str,
+    schema: Path | str | None = None,
+) -> ValidationResult:
+    if isinstance(xml, (Path, str)):
+        parser = etree.XMLParser(resolve_entities=False, no_network=True)
+        tree = etree.parse(str(xml), parser)
+    elif isinstance(xml, etree._Element):
+        tree = etree.ElementTree(xml)
+    else:
+        tree = xml
+
+    if schema is None:
+        schema = Path(__file__).resolve().parent.parent / "schema" / "Insel-custom.rng"
+    relaxng_document = etree.parse(str(schema), etree.XMLParser(resolve_entities=False, no_network=True))
+    relaxng = etree.RelaxNG(relaxng_document)
+    valid = relaxng.validate(tree)
+    errors = [str(error) for error in relaxng.error_log] if not valid else []
+    return ValidationResult(valid=valid, errors=errors)
