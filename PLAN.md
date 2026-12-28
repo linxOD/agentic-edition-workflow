@@ -44,15 +44,25 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - If `<AUCTOR>` has a `type` attribute, map that value to the TEI `subtype` attribute in preference to `subtype="author"`; for example, `type="editor"` becomes `subtype="editor"`.
    - Preserve nested `<SPC>` and other inline formatting inside `<rs>`.
    - If no `type` value is available, use `subtype="author"` as the default.
-4. Convert tables:
+4. Identify and tag article entities:
+   - Wrap each identified person, place, organization, work, event, object, or other named entity in TEI `<rs>`; set `rs/@type` to the entity category and `rs/@subtype` to a role only when it is evidenced by the text.
+   - Give priority to explicit OCR entity markup: `<AUCTOR>` maps to `type="person"` and its role subtype; `<PERS>` maps to `type="person"` and may use a role subtype when the surrounding text provides one; `<SOURCE>` maps to `type="bibl"` or `type="work"` according to the source context.
+   - Identify place names and tag them as `type="place"`; use `subtype="country"`, `subtype="city"`, `subtype="region"`, or another specific role only when the name can be classified reliably.
+   - Identify organization names, publications, works, events, and persons from textual context or, if implemented, a configured NER/gazetteer source. Do not invent entities or roles that are not supported by the OCR text or explicit markup.
+   - Use role subtypes for evidenced relationships, for example `subtype="author"`, `subtype="editor"`, `subtype="translator"`, `subtype="publisher"`, or `subtype="character"`. Use no `subtype` when no role is applicable or cannot be determined.
+   - For `AUCTOR/@type` values, translate the role directly into `subtype` while keeping `type="person"`; for example, `editor` or `translator` becomes the matching subtype.
+   - Preserve exact OCR text and nested inline formatting inside `<rs>`; normalize only attributes, and retain ambiguity in warnings rather than overwriting it.
+   - Run entity tagging inside each classified article and avoid tagging text outside an article; deduplicate repeated mentions only if that is a separate explicit identifier/linking design, otherwise create an independent `<rs>` per mention.
+   - Record low-confidence or ambiguous entities as conversion warnings unless the configured NER model reports enough evidence to tag them confidently.
+5. Convert tables:
    - `TABLE` becomes `table`.
    - `ROW` becomes `row`.
    - `CELL` becomes `cell`.
    - Preserve text and nested line breaks inside cells.
-5. Convert dates:
+6. Convert dates:
    - `DATE` becomes `date` and uses a normalized `when` attribute when a normalized date can be derived.
    - `DATERANGE` becomes `date` with `from`/`to` attributes when derivable.
-6. Classify and convert article divisions:
+7. Classify and convert article divisions:
   - Every OCR article must be wrapped in a TEI `<div>` and must receive an article classification in `div/@type`; no article may remain in an unwrapped paragraph stream.
   - Track nested `DIV_START`/`DIV_END` pairs with a stack and use an explicit article boundary when `DIV_START` introduces content such as an article, title, poem, review, letter, or performance.
   - Derive the article classification primarily from `DIV_START/@cat` and, when present, from `DIV_START/@type` or recognized title metadata.
@@ -64,8 +74,8 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
   - Preserve an unrecognized `cat` value as `type="<normalized-category>"` in a customized ODD that permits additional workflow types, and record a `conversion-warning` because it is outside the current base Insel enum.
   - For a `DIV_START` with no category, infer a temporary classification from title/byline/layout context; if classification remains unknown, use `type="chapter"` with `ana="mixed"` and record a warning. This fallback is not evidence that the article type is a chapter; it keeps output schema-valid while preserving uncertainty.
   - Raise a source-specific warning for unbalanced or missing article boundaries rather than emitting unclassified article text silently.
-7. Convert known title and layout elements (`TITLE`, `TITLEPART`, `AUCTOR`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
-8. Preserve all remaining OCR text content and attach unknown-element diagnostics to the conversion result.
+8. Convert known title and layout elements (`TITLE`, `TITLEPART`, `AUCTOR`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
+9. Preserve all remaining OCR text content and attach unknown-element diagnostics to the conversion result.
 
 ## 4. Pydantic Data Models
 
@@ -76,7 +86,8 @@ Create a small, explicit model layer for:
 - `PublicationData`:  day, month, year, issue number, and source description.
 - `AuctorName`: extracted person name and optional source `type`, normalized to TEI `subtype`.
 - `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
-- `ConversionWarning`:   source element or location, warning code, and message.
+- `EntityMention`: entity text, TEI `type`, optional role `subtype`, source element or offset, confidence, and evidence source (`explicit`, `context`, or `ner/gazetteer`).
+- `ConversionWarning`:    source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
 - `ConversionResult`: TEI document, warnings, source path, and success state.
 
@@ -87,7 +98,9 @@ Models should validate path values and constrain enums where the controlled voca
 1. Create `schema/Insel-custom.odd` as the TEI customization source.
 2. Base the customization on TEI P5 and restrict it to the elements and attributes exercised by the workflow:
    - Core document structure: `TEI`, `teiHeader`, `fileDesc`, `titleStmt`, `publicationStmt`, `sourceDesc`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `hi`, `rs`, `table`, `row`, `cell`, `date`, `title`, `head`.
-   - Permit `rs/@type` as `person` and `rs/@subtype` as `author` or a preserved `AUCTOR/@type` value such as `editor`.
+   - Permit `rs/@type` entity categories including `person`, `place`, `org`, `bibl`, `work`, `event`, and `object`; permit the custom profile to add other evidenced categories without making them free-form unvalidated article metadata.
+   - Permit `rs/@subtype` roles such as `author`, `editor`, `translator`, `publisher`, `character`, `country`, `city`, and `region`, plus preserved source roles only when explicitly evidenced.
+   - Permit `rs/@type="person"` and `rs/@subtype="author"` or a preserved `AUCTOR/@type` value such as `editor`.
    - Permit article `div/@type` values from the base Insel enum plus workflow classifications observed in OCR, such as `speech`, `epigraph`, `persList`, `form`, and `titlepage`, only if represented explicitly in the ODD.
    - Preserve `div/@ana` using `mixed`, `performance`, `prose`, or `verse`, matching the base schema.
    - Metadata elements required for source identity and publication data.
@@ -137,6 +150,9 @@ Models should validate path values and constrain enums where the controlled voca
    - dates and date ranges;
    - hyphenation pairs;
    - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
+   - `<PERS>` and `<SOURCE>` entity mappings and nested inline formatting;
+   - person/place/organization/work/event entities tagged with `<rs type="...">` and only evidence-backed `<rs subtype="...">` roles;
+   - ambiguous or unsupported entity guesses that emit warnings instead of tags;
    - article wrapping for every OCR article and required `div/@type` classification;
    - merged issue output containing all pages in deterministic source order;
    - one `<pb>` at the start of each source page, with `facs` equal to that source XML filename;
@@ -145,13 +161,14 @@ Models should validate path values and constrain enums where the controlled voca
    - fallback classification and warnings for uncategorized or unknown OCR categories;
    - unknown elements and malformed XML.
 3. Add model tests for source metadata and invalid source paths.
-4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, merged issue grouping, and `rs type="person"` author/editor mappings.
+4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, merged issue grouping, and `rs` entity type/subtype mappings including person roles and place classifications.
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
    - a missing customized schema;
    - articles missing `div/@type` or using a category not declared by the custom ODD;
    - missing or incorrect `<pb facs>` page filenames in a merged issue;
+   - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
    - batch continuation after one malformed source.
 6. Test the direct example against `Insel.rng` and the customized validation copy only after the customized copy is actually generated and verified.
 
@@ -164,15 +181,17 @@ Before implementation is considered complete:
 3. Verify at least one representative `_a` file and one representative `_n` file convert successfully.
 4. Verify all 740 matched files merge into 46 issue XML documents, with 5 unmatched XML files excluded, and without changing data files.
 5. Verify every page boundary in a merged issue is a `<pb>` with `facs` containing the corresponding source PAGE XML filename.
-6. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
-7. Confirm no OCR source files are added to Git; `data/` remains ignored.
+6. Verify representative articles contain expected explicit `<AUCTOR>`, `<PERS>`, and place/entity `<rs>` tags with valid type/subtype values.
+7. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+8. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Delivery Sequence
 
 1. Create Pydantic models and filename discovery.
 2. Implement resilient PAGE parsing and issue grouping helpers.
 3. Implement merged issue conversion and page `<pb facs="...">` boundaries.
-4. Create the TEI ODD customization and validation copy.
-5. Implement public API and CLI batch orchestration.
-6. Add pytest coverage and run targeted tests.
-7. Run full tests and lint, correct failures, and summarize residual risks.
+4. Implement article entity identification and `rs/@type` plus evidence-backed `rs/@subtype` tagging.
+5. Create the TEI ODD customization and validation copy.
+6. Implement public API and CLI batch orchestration.
+7. Add pytest coverage and run targeted tests.
+8. Run full tests and lint, correct failures, and summarize residual risks.
