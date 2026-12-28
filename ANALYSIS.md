@@ -1,0 +1,64 @@
+# Analysis
+
+## Repository and Environment
+
+- The project uses `uv` and a Python 3.13 virtual environment.
+- Installed and configured dependencies include `lxml`, `pydantic`, `pytest`, and `flake8`.
+- The repository root contains `data/`, `example/`, `schema/`, `pyproject.toml`, and `.flake8`.
+- `.venv` and Python cache/build artifacts are excluded by `.gitignore`.
+- The initial project structure is committed on the `main` branch in commit `7b9c8a4`.
+- Analysis work is being performed on a branch named `agent-analysis`.
+
+## TEI Example
+
+The supplied example is `example/Insel-03-01-01.xml`.
+
+- It is well-formed XML and uses the TEI P5 namespace `http://www.tei-c.org/ns/1.0`.
+- Its document root is `<TEI>`.
+- A structural inspection found 3,241 TEI-namespaced elements.
+- Important structural elements include `teiHeader`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `head`, `table`, `row`, `cell`, `hi`, `name`, `rs`, `date`, `metamark`, `milestone`, `titlePage`, and `titlePart`.
+- The example combines metadata in `teiHeader` with front matter and body content in `text`.
+- Repeated page boundaries and line breaks indicate that page/layout fidelity is represented as TEI milestones and text structure.
+
+## Insel Schema
+
+- The base validation schema is `schema/Insel.rng`.
+- A Relax NG compilation was attempted with `lxml.etree.RelaxNG`; validation did not complete within a 10-minute timeout.
+- This prevents a definitive conclusion from this analysis pass about the sample's current validation status. The timeout is most likely caused by the size or complexity of the generated schema, but that hypothesis has not yet been measured or proved.
+- `schema/tei_all.rng` is also present and may provide a broader TEI P5 reference, while `Insel.rng` is the project-specific prerequisite named in the workflow.
+
+## OCR Input Data
+
+- There are 745 XML files under `data/`.
+- The workflow filename rule is interpreted as `PREFIX-XX-XX_aXXXX.xml`, where `PREFIX` and the suffix portions are non-empty as appropriate to the concrete name pattern.
+- Under a strict filename match, 128 files qualify.
+- The remaining 617 XML files do not match and should be skipped, including the `n`-numbered page files such as `AK-01-26_n0815.xml`.
+- All 128 qualified files were parsed successfully and have `<PAGE>` as the root element.
+- The qualified files are legacy OCR/PAGE XML, not TEI XML. They use elements such as `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `DATE`, `DATERANGE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `TITLE`, `TITLEPART`, `I`, `LANG`, `SPC`, `HD`, and `CTEXT`.
+- Each qualified file contains navigation metadata and publication date fields in `NAV_HEADER`.
+
+### Common OCR Patterns
+
+- Lines are separated by `<LE/>` elements.
+- Bold or emphasized text appears through `<B>`, `<I>`, and similar wrappers.
+- Tables and table rows are encoded with `TABLE`, `ROW`, and `CELL`.
+- Divisions are opened and closed with `DIV_START` and `DIV_END`, with category attributes such as `cat` and prose/issue attributes on `DIV_START`.
+- Hyphenation is represented by paired `<HYPH1>` and `<HYPH2>` elements.
+- Dates and date ranges use `DATE` and `DATERANGE`.
+- Inline layout or text classes include `LANG`, `SPC`, `HD`, `CTEXT`, `AQ`, `TAB`, and `SYMBOL`.
+
+## Robustness and Validation Requirements
+
+- Input discovery must use exact filename matching, not merely XML extension matching.
+- XML parsing should disable network access and external entity resolution.
+- The workflow should reject or report malformed XML while continuing to process other files.
+- Legacy OCR text must be normalized into TEI text plus `lb`, `hi`, `table`, `date`, and division structures without losing navigation or publication metadata.
+- A customized ODD should retain only the TEI structures needed for this workflow and should produce a usable Relax NG validation copy.
+- Schema validation should be separated from document parsing so one invalid result is reported precisely with the source file and Relax NG error log.
+- Tests should cover the filename filter, an empty or malformed OCR file, representative division/table/date/hyphenation cases, TEI document creation, and validation against the customized schema.
+
+## Open Verification Items
+
+- Confirm whether `Insel.rng` can be validated efficiently as a Relax NG grammar in the selected environment.
+- Confirm whether the ODD customization must reproduce the complete Insel metadata structure or may define a smaller annotation profile.
+- Measure per-file conversion/validation runtime before choosing whether batch processing is fully in-memory or streamed.
