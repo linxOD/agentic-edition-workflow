@@ -1,0 +1,2477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="../schema/Insel.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">Die Insel</title>
+        <title type="sub" >Monatsschrift mit Buchschmuck und Illustrationen</title>
+        <author />
+        <respStmt>
+          <name>Kodierung</name>
+          <resp>Barbara Tumfart</resp>
+          <resp>Silvia Waltl</resp>
+        </respStmt>
+        <respStmt>
+          <name>Image Creation</name>
+          <resp>Mehmet Emir</resp>
+        </respStmt>
+        <respStmt>
+          <name>Image Editing</name>
+          <resp>Felix Granadia</resp>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition />
+        <editor />
+      </editionStmt>
+      <publicationStmt>
+        <publisher>LP, ACDH, Österreichische Akademie der Wissenschaften</publisher>
+      </publicationStmt>
+      
+      <notesStmt>
+        <note>
+          <p>Gerätetyp: Phase One Mittelformatkamera mit einem Digitalrückteil IQ3/100MP. Digitalisierung mit 80mm Objektiv</p>
+          <p>Belichtungszeit/Blende: 10MS/6,3 unter Verwendung von Dedo-Lichtern</p>
+          <p>Dateiformat: Tagged Image File Format (TIFF)</p>
+          <p>Aufnahme: 600 dpi/Bildspeicherung 300 dpi</p> 
+          <p><date type="image_creation">16.06.2026</date></p><!-- Änderungen möglich -->
+        </note>
+      </notesStmt>
+      
+      
+      <sourceDesc>
+        <bibl>
+          <title type="main">Die Insel</title>
+          <title type="sub" >Ästhetisch-belletristische Monatsschrift mit Bilderbeigaben</title>
+          <biblScope unit="jg">3</biblScope>
+          <biblScope unit="volume">1</biblScope>
+          <biblScope unit="issue">1</biblScope>
+          <biblScope unit="publ-month">Oktober</biblScope>
+          <biblScope unit="publ-year">1901</biblScope>
+          <editor ref="pmb_7855"><forename>Otto Julius</forename><surname>Bierbaum</surname></editor>
+          <publisher>Insel Verlag</publisher>
+          <pubPlace>Leipzig</pubPlace>
+        </bibl>
+        <msDesc>
+          <msIdentifier><repository>Bibliothek ACDH (Abteilung Literaturwissenschaft und Printkulturforschung)</repository>
+            <msName/><!-- Nach Aufnahme in den Bibliothekskatalog ergänzen -->
+          </msIdentifier>
+          
+          <physDesc>
+            <objectDesc>
+              <p>Umfang: 88 Seiten mit Umschlägen, davon einer färbig (vorderer Umschlag recto)</p><!-- Änderungen möglich -->
+              <p>Drucktype: Antiqua</p><!-- Änderungen möglich -->
+              <p>Papiersorte: Werkdruckpapier</p><!-- Änderungen möglich -->
+              <p>Papiergröße: DIN A5 Format (148 mm × 210 mm)</p><!-- Änderungen möglich -->
+              <p>Besonderheiten: Vergilbt, teilweise fleckig</p><!-- Änderungen möglich -->
+            </objectDesc>
+            
+            
+            <bindingDesc>
+              <p>Gemeinsam mit den Heften 2, 3, 4, 5 und 6 in einem eigens für die Insel angefertigen, färbigen Schuber aufbewahrt</p><!-- Änderungen möglich -->
+            </bindingDesc>
+          </physDesc>
+          
+          
+        </msDesc>
+        
+        
+      </sourceDesc>
+      
+    </fileDesc>
+  </teiHeader>
+  
+  <text>
+     <front>
+       
+<pb n="a0001" facs="Insel-03-01-01_a0001.jpg" />
+
+       <titlePage>
+         <docTitle>
+           <titlePart type="main" style="centered"><hi rend="bold">DIE INSEL</hi></titlePart>
+          <titlePart type="desc">AESTHETISCH-BELLETRISTISCHE
+    <lb/> MONATSSCHRIFT MIT BILDERBEI
+     <lb type="s" break="no"/>GABEN</titlePart> <metamark rend="star" function="decoration" n="1" place="inline"/> </docTitle><byline>HERAUSGEGEBEN VON
+   <lb /><metamark rend="flower" function="decoration" n="1" place="inline"/> <name type="editor"><rs type="pers" key="Bierbaum, Otto Julius">OTTO JULIUS BIERBAUM</rs></name> <metamark rend="flower" function="decoration" n="1" place="inline"/></byline>
+         <milestone type="separator" unit="line" rend="double_line" />
+ <lb /><titlePart type="dateIssue">DRITTER JAHRGANG  <date when="1901-10">OKTOBER 1901</date>
+   <lb/>ERSTES HEFT</titlePart> <metamark rend="circle" function="decoration" n="3" place="inline"/> <titlePart>PREIS 1 MARK</titlePart>
+         <milestone type="separator" unit="line" rend="double_line" />
+ <lb /><titlePart type="imprint"><hi rend="spaced">INSEL-VERLAG</hi> G. m. b. H. LEIPZIG</titlePart>
+       </titlePage>
+<pb n="a0002" facs="Insel-03-01-01_a0002.jpg" />
+<div ana="prose" type="contents">
+<head style="centered">INHALTS-VERZEICHNIS</head>
+<table cols="2" rows="15">
+<row><cell>Einleitung zum dritten Jahrgang <formula notation="dots" /></cell>
+<cell>3</cell></row>
+<row><cell>Aus Friedrich Nietzsches „Umwertung aller Werte“ <formula notation="dots" /></cell>
+<cell>6</cell></row>
+<row><cell>Holzschnitt von E. R. Weiss <formula notation="dots" /></cell>
+<cell>21</cell></row>
+<row><cell>Die singende Engelsstimme in der Klosterkirche. Dreiund
+<lb break="no" type="s" />zwanzigster Poggfred-Cantus von Detlev Freiherrn von
+<lb />Liliencron <formula notation="dots" /></cell>
+<cell><lb /><lb/>25</cell></row>
+<row><cell>Holzschnitt von E. R. Weiss <formula notation="dots" /></cell>
+<cell>33</cell></row>
+<row><cell>Aphorismen von Wilhelm Heinse (aus Tagebüchern von
+<lb /><date type="range" from="1788">1788—90</date>), mitgeteilt von Carl Schüddekopf <formula notation="dots" />
+</cell>
+<cell><lb />37</cell></row>
+<row><cell>Tuschezeichnung von Kunisada. (Verkleinerte Wieder
+<lb break="no" type="s" />gabe eines einfarbigen Probedruckes zu einem mehr
+<lb break="no" type="s" />farbigen Holzschnitte.) <formula notation="dots" /></cell>
+<cell><lb /><lb/>52</cell></row>
+<row><cell>Drei Bräutigams-Gedichte von Otto Julius Bierbaum <formula notation="dots" /></cell>
+<cell>55</cell></row>
+<row><cell>Vier Grotesken von Franz Blei. III. Prinz Hypolit <formula notation="dots" /></cell>
+<cell>57</cell></row>
+<row><cell>Zeichnung von Markus Behmer <formula notation="dots" /></cell>
+<cell>64</cell></row>
+<row><cell>An Belinde. Gedicht von Rudolf Alexander Schröder <formula notation="dots" /></cell>
+<cell>67</cell></row>
+<row><cell>Stendhal, von Wilhelm Weigand <formula notation="dots" /></cell>
+<cell>68</cell></row>
+<row><cell>Holzschnitt von Felix Vallotton. (Aus einer Reihe von
+<lb />Scenen aus der Pariser Weltausstellung.) <formula notation="dots" /></cell>
+<cell><lb />80</cell></row>
+<row><cell>Zwei kleine Geschichten, aus dem Französischen des Jules
+<lb />Rénard <formula notation="dots" /></cell>
+<cell><lb />83</cell></row>
+<row><cell>Anmerkungen <formula notation="dots" /></cell>
+<cell>86</cell></row>
+</table>
+</div>
+<pb n="3064" facs="Insel-03-01-01_n0001.jpg" />
+<div ana="prose" type="halftitle">
+<head type="main" subtype="no_block">DIE INSEL.</head> <head type="dateIssue" subtype="no_block"><hi rend="smallCaps">Nr.</hi> 1.
+<lb /><date when="1901-10">OKTOBER. 1901</date>.</head>
+</div>
+<pb n="3065" facs="Insel-03-01-01_n0002.jpg" />
+<pb n="3066" facs="Insel-03-01-01_n0003.jpg" />
+</front>
+<body>
+<div ana="mixed" type="issue">
+<div ana="prose" type="preface" resp="Bierbaum, Otto Julius">
+<head><hi rend="bold">ZUM DRITTEN JAHRGANG.</hi></head>
+<p xml:id="parInsel0301_1"><hi rend="initialCapital">DIE</hi> Insel beginnt ihren dritten Jahrgang in
+<lb />veränderter Gestalt. Sie hat ein handlicheres
+<lb />Format angenommen, will sich künftig mit
+<lb /><hi rend="spaced">einem</hi> Herausgeber begnügen und ist bil
+<lb break="no" type="s" />liger geworden. Der Verlag hofft, dass
+<lb />diese Umstände ihrem Fortkommen nicht
+<lb />hinderlich sein werden.</p>
+<p xml:id="parInsel0301_2">Das kleinere Format und der geringere Preis sprechen für sich
+<lb />selbst, und der Herausgeber möchte gern, dass auch er es nicht
+<lb />nötig hätte, erst Worte zu machen, um für sich selbst zu sprechen.
+<lb />Einige, so hofft er, werden in seinem Namen die Gewährleistung
+<lb />eines Programmes erblicken, dessen Art ihnen vertraut ist, und
+<lb />von dessen künstlerischer Durchführung sie überzeugt sind.
+<lb />Andere dagegen werden immerhin wünschen, dass er ihnen mit
+<lb />ein paar Worten wenigstens andeute, was er mit der <hi rend="spaced">Insel</hi> unter
+<lb />seiner selbständigen Leitung vorhat.</p>
+<p xml:id="parInsel0301_3">Wenn ich diesem Wunsche entgegenkomme, so muss ich zu
+<lb break="no" type="s" />nächst aussprechen, dass die allgemeinen ästhetischen Absichten,
+<lb />die mich seinerzeit mit meinen Freunden Heymel und Schröder
+<lb />zur Gründung der <hi rend="spaced">Insel</hi> verbunden haben, auch bei der Weiter
+<lb break="no" type="s" />führung der Zeitschrift massgebend bleiben werden. Die Insel
+<lb />wird auch künftighin ein Organ des künstlerischen Schrifttums
+<lb />sein und sich vornehmlich die Pflege des dichterischen Schaffens
+<lb />derjenigen Talente angelegen sein lassen, die in ihren Aeusse
+<lb break="no" type="s" />rungen durch keine Rücksichten auf irgend welche Doktrinen
+<lb />oder Moden, sondern nur durch den Antrieb ihres persönlichen
+<lb />künstlerischen Wesens bestimmt werden. Diesen Talenten, die
+<lb />der Herausgeber für die wertvollsten hält, weil sie die künst
+<fw place="bottom_right" type="pageNum" n="3">3</fw>
+<pb n="3067" facs="Insel-03-01-01_n0004.jpg" />
+<lb break="no" type="s" />lerisch reinsten sind, will die Insel Gelegenheit bieten, sich in
+<lb />aller Unbefangenheit und Freiheit vorzustellen, und damit hofft
+<lb />sie gleichzeitig den wahrhaft ästhetischen Bedürfnissen der
+<lb />Kreise des deutschen Publikums entgegenzukommen, denen es
+<lb />angelegen ist, kennen zu lernen, was sich heute unter uns an
+<lb />rein künstlerischer Gestaltungskraft regt. Alles Echte und
+<lb />Eigentliche wird willkommen sein, selbst wenn es dem persön
+<lb break="no" type="s" />lichen Geschmack des Herausgebers nicht entspricht, aber er
+<lb />wird die Toleranz nicht so weit treiben, um des Talentes willen
+<lb />unfertige Experimente, Erzeugnisse blosser Originalitätssucht,
+<lb />leere Spielereien oder gar Aeusserungen künstlerisch destruktiver
+<lb />Tendenzen aufzunehmen, wie er die Insel auch dem lediglich
+<lb />Niedlichen, gefällig Platten verschlossen halten wird.</p>
+<p xml:id="parInsel0301_5">Häufiger als es bisher in der Insel geschehen ist, hofft der Heraus
+<lb break="no" type="s" />geber, wertvolle Aeusserungen einer zusammenfassenden Kritik
+<lb />zu bieten, da gerade das bessere Publikum Deutschlands auf
+<lb />diesem Gebiete wenig geboten erhält, das geeignet wäre, ihm
+<lb />wirklich Anregung zu geben. Damit hängt die Absicht einer
+<lb />intensiven Pflege des künstlerischen Essays zusammen, wofür
+<lb />gerade der Insel die vornehmsten vaterländischen und fremden
+<lb />Kräfte zur Verfügung stehen. Alles Gehässige und Rohe des
+<lb />litterarischen Zankes bleibt nach wie vor ausgeschlossen, sei es
+<lb />in Angriff oder Abwehr, doch soll deshalb nicht versäumt werden,
+<lb />wo es nötig erscheint, gegen schädliche und widerwärtige Er
+<lb break="no" type="s" />scheinungen des Kunstlebens offen Stellung zu nehmen.</p>
+<p xml:id="parInsel0301_6">Mit dem Abdruck wertvoller, wenig bekannter alter Werke
+<lb />wird fortgefahren werden, denn es liegt im Sinne der Zeitschrift,
+<lb />die Pflege der guten Tradition nicht vergessen zu lassen, ohne
+<lb />die wir notwendig ins Wilde und Verworrene geraten müssen,
+<lb />während es doch gerade der bestimmende Zug unserer gegen
+<fw place="bottom_left" type="pageNum" n="4">4</fw>
+<pb n="3068" facs="Insel-03-01-01_n0005.jpg" />
+<lb break="no" type="s" />wärtigen Entwickelungsphase ist, endlich wieder ins Klare,
+<lb />Ruhige zu gelangen.</p>
+<p xml:id="parInsel0301_8">Wenn die <hi rend="spaced">Insel</hi> mit den Mitteln der Kunst des Wortes über
+<lb break="no" type="s" />haupt einer Tendenz dienen will, so ist es diese, und nur in
+<lb />diesem Sinne nimmt sie das allzu platt missbrauchte Wort
+<lb /><hi rend="spaced">Modern</hi> an.</p>
+<p xml:id="parInsel0301_9">Dem äusseren Schmuck der Hefte werden wie bisher Bilder
+<lb break="no" type="s" />beigaben heutiger und früherer, deutscher und fremder Künstler
+<lb />dienen, während auf ornamentale Ausschmückung Verzicht ge
+<lb break="no" type="s" />leistet werden soll. Dafür wird wie bisher die Drucklegung
+<lb />der Zeitschrift mit aller Sorgfalt weiter in der Art geschehen,
+<lb />wie es unsere Freunde vom vorigen Jahrgang her gewohnt sind.</p>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<p xml:id="parInsel0301_10">Der Herausgeber geht mit der vollen Zuversicht ans Werk, dass
+<lb />die an Umfang kleiner gewordene <hi rend="spaced">Insel</hi> an Ausbreitung und
+<lb />Wirkung zunehmen wird. Die Art ihrer Anlage und Ziele
+<lb />schliesst eine Massenanhängerschaft von selbst aus, denn so weit
+<lb />sind wir heute noch nicht, dass die Menge für rein ästhetische
+<lb />Interessen gewonnen werden könnte, aber ein genügend grosser
+<lb />Kreis zur Erhaltung eines derartigen Unternehmens muss sich
+<lb />in einem Lande wie Deutschland immerhin schon zusammen
+<lb break="no" type="s" />finden. Wenn aber nicht, so wird es immerhin kein schlechtes
+<lb />Zeichen für uns gewesen sein, die wir, Schaffende und Em
+<lb break="no" type="s" />pfangende, uns zu diesem Werke der Sammlung zusammen
+<lb break="no" type="s" />gefunden haben.</p>
+<p rend="indent" xml:id="parInsel0301_11"><hi rend="spaced">München,</hi> im <date when="1901-09">September 1901</date>.</p>
+<p xml:id="parInsel0301_12" style="float-right"><rs type="pers" key="Bierbaum, Otto Julius"><name type="editor">OTTO JULIUS BIERBAUM</name></rs>.</p>
+</div>
+<fw place="bottom_right" type="pageNum" n="5">5</fw>
+<pb n="3069" facs="Insel-03-01-01_n0006.jpg" />
+<div ana="prose" resp="Nietzsche, Friedrich">
+<head type="main">AUS <bibl><rs type="pers" key="Nietzsche, Friedrich"><name type="author">FRIEDRICH NIETZSCHES</name></rs> „UMWER
+<lb break="no" type="s" />TUNG ALLER WERTE“</bibl>.</head>
+<lb /><head type="desc">FRAGMENTE AUS DEM KAPITEL <bibl>„DIE PHILO
+<lb break="no" type="s" />SOPHIE ALS <foreign xml:lang="fr">DECADENCE</foreign>“</bibl>.</head>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">1.</head>
+<lb /><head type="main">ZUR KRITIK DER GRIECHISCHEN PHILOSOPHIE.</head>
+<p xml:id="parInsel0301_13"><hi rend="initialCapital">DAS</hi> Erscheinen der griechischen Philosophen
+<lb />von Sokrates an ist ein Symptom der <foreign xml:lang="fr"><hi rend="italicised">déca
+<lb break="no" type="s" />dence</hi></foreign>; die antihellenischen Instinkte kommen
+<lb />obenauf ...</p>
+<p xml:id="parInsel0301_14">Noch ganz hellenisch ist der „<hi rend="spaced">Sophist</hi>“.
+<lb />— eingerechnet Anaxagoras, Demokrit, die
+<lb />grossen Jonier; — aber als Uebergangsform. Die Polis ver
+<lb break="no" type="s" />liert ihren Glauben an ihre Einzigkeit der Kultur, an ihr
+<lb />Herren-Recht über jede andere Polis ... Man tauscht die
+<lb />Kultur, d. h. „die Götter“ aus — man verliert dabei den
+<lb />Glauben an das Allein-Vorrecht des <foreign xml:lang="la"><hi rend="italicised">deus autochthonus</hi></foreign>. Das
+<lb />Gut und Böse verschiedener Abkunft mischt sich: die Grenze
+<lb />zwischen Gut und Böse <hi rend="spaced">verwischt</hi> sich ... Das ist der
+<lb />„Sophist“ ...</p>
+<p xml:id="parInsel0301_15">Der „Philosoph“ dagegen ist der <hi rend="spaced">Reaktionär</hi>: er will die <hi rend="spaced">alte</hi>
+<lb />Tugend. Er sieht die Gründe des Verfalls im Verfall der In
+<lb break="no" type="s" />stitutionen, er will <hi rend="spaced">alte</hi> Institutionen; — er sieht den Verfall
+<lb />im Verfall der Autorität: er sucht nach <hi rend="spaced">neuen</hi> Autoritäten
+<lb />(Reise ins Ausland, in fremde Litteraturen, in exotische Reli
+<lb break="no" type="s" />gionen); — er will die <hi rend="spaced">ideale <foreign xml:lang="grc" style="latin">Polis</foreign></hi>, nachdem der Begriff
+<lb /><foreign xml:lang="grc" style="latin">„Polis“</foreign> sich überlebt hatte, ungefähr wie die Juden sich als
+<lb />Volk festhielten, nachdem sie in Knechtschaft gefallen waren.
+<fw place="bottom_left" type="pageNum" n="6">6</fw>
+<pb n="3070" facs="Insel-03-01-01_n0007.jpg" />
+<lb />Sie interessieren sich für alle Tyrannen: sie wollen die Tugend
+<lb />mit <foreign xml:lang="fr"><hi rend="italicised">force majeure</hi></foreign> wieder herstellen.</p>
+<p xml:id="parInsel0301_17">Allmählich wird alles <hi rend="spaced">Aechthellenische</hi> verantwortlich ge
+<lb break="no" type="s" />macht für den <hi rend="spaced">Verfall,</hi> und Plato ist genau so undankbar gegen
+<lb />Perikles, Homer, Tragödie, Rhetorik, wie die Propheten gegen
+<lb />David und Saul. <hi rend="spaced">Der Niedergang in Griechenland wird
+<lb />als Einwand gegen die Grundlage der hellenischen
+<lb />Kultur verstanden</hi>: <hi rend="spaced">Grundirrtum der Philosophen</hi> —
+<lb /><hi rend="spaced">Schluss</hi>: die griechische Welt geht zu Grunde; Ursache:
+<lb />Homer, der Mythus, die antike Sittlichkeit u. s. w.</p>
+<p xml:id="parInsel0301_18">Die <hi rend="spaced">antih</hi>ellenische Entwicklung des Philosophen-Werturteils:
+<lb />— das Aegyptische („Leben nach dem Tode“ als Gericht ...);
+<lb />— das Semitische (die „Würde des Weisen“); — die Pytha
+<lb break="no" type="s" />goreer, die unterirdischen Kulte, das Schweigen, die Jenseits
+<lb type="s"/>Furchtmittel; die <hi rend="spaced">Mathematik</hi>: religiöse Schätzung, eine Art
+<lb />Verkehr mit dem kosmischen All; — das Priesterliche, Aske
+<lb break="no" type="s" />tische, Transcendente; — die <hi rend="spaced">Dialektik,</hi> — ich denke, es
+<lb />ist eine abscheuliche und pedantische Begriffsklauberei schon in
+<lb />Plato. — Niedergang des guten geistigen Geschmacks: man
+<lb />empfindet das Hässliche und Klappernde aller direkten Dialektik
+<lb />bereits nicht mehr.</p>
+<p xml:id="parInsel0301_19">Nebeneinander gehen die <hi rend="spaced">beiden</hi> <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign>-Bewegungen und
+<lb />Extreme: a) die üppige, liebenswürdig-boshafte, prunk- und
+<lb />kunstliebende <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign>, und b) die Verdüsterung als religiös
+<lb break="no" type="s" />moralisches Pathos, die stoische Selbst-Verhärtung, die plato
+<lb break="no" type="s" />nische Sinnen-Verleumdung, die Vorbereitung des Bodens für
+<lb />das Christentum.</p>
+</div>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">2.</head>
+<p xml:id="parInsel0301_20"><hi rend="initialCapital">WIE</hi> weit die Verderbnis der Philosophen durch die
+<lb />Moral-Idiosynkrasie geht: — Niemand unter den alten
+<fw place="bottom_right" type="pageNum" n="7">7</fw>
+<pb n="3071" facs="Insel-03-01-01_n0008.jpg" />
+<lb />Philosophen hat den Mut zur Theorie des „unfreien Willens“,
+<lb />gehabt (d. h. zu einer die Moral negierenden Theorie); —
+<lb />Niemand hat den Mut gehabt, das Typische der Lust, jeder Art
+<lb />Lust („Glück“) zu definieren als Gefühl der Macht: denn die Lust
+<lb />an der Macht galt als unmoralisch; — Niemand hat den Mut
+<lb />gehabt, die Tugend als eine Folge der <hi rend="spaced">Unmoralität</hi> (eines
+<lb />Machtwillens) im Dienste der Gattung (oder der Rasse oder
+<lb />der Polis) zu begreifen, denn der Machtwille galt als Un
+<lb break="no" type="s" />moralität.</p>
+<p xml:id="parInsel0301_22">Es kommt in der ganzen Entwicklung der Moral keine Wahr
+<lb break="no" type="s" />heit vor: alle Begriffs-Elemente, mit denen gearbeitet wird, sind
+<lb />Fiktionen; alle Psychologica, an die man sich hält, sind Fäl
+<lb break="no" type="s" />schungen; alle Formen der Logik, welche man in dies Reich
+<lb />der Lüge einschleppt, sind Sophismen. Was die Moral-Philo
+<lb break="no" type="s" />sophen selbst auszeichnet, das ist die vollkommene Absenz jeder
+<lb />Sauberkeit, jeder Selbstsucht des Intellekts: sie halten „schöne
+<lb />Gefühle“ für Argumente: ihr „geschwellter Busen“ dünkt ihnen
+<lb />der Blasebalg der Gottheit ... Die Moral-Philosophie ist die
+<lb />skabröse Periode in der Geschichte des Geistes, das erste grosse
+<lb />Beispiel, dass unter dem Namen der Moral, als Patronat der
+<lb />Moral ein unerhörter Unfug ausgeübt wird, <choice><reg>tatsächlich</reg> <orig>thatsächlich</orig></choice> eine
+<lb /><foreign xml:lang="fr"><hi rend="italicised"><hi rend="spaced">décadence</hi></hi></foreign> in jeder Hinsicht. Man kann nicht streng genug
+<lb />darauf insistieren, dass die grossen griechischen Philosophen die
+<lb /><hi rend="spaced"><foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign> jedweder griechischen Tüchtigkeit</hi> repräsen
+<lb break="no" type="s" />tieren und <hi rend="spaced">kontagiös</hi> machen ... Diese gänzlich abstrakt
+<lb />gemachte „Tugend“; war die grösste Verführung, sich selbst
+<lb />abstrakt zu machen: d. h. <hi rend="spaced">herauszulösen</hi> ...</p>
+<p xml:id="parInsel0301_23">Der Augenblick ist sehr merkwürdig: die Sophisten streifen an
+<lb />die erste <hi rend="spaced">Kritik der Moral,</hi> die erste <hi rend="spaced">Einsicht</hi> über die
+<lb /><hi rend="spaced">Moral</hi>: — sie stellen die <hi rend="spaced">Mehrheit</hi> der moralischen Wert
+<fw place="bottom_left" type="pageNum" n="8">8</fw>
+<pb n="3072" facs="Insel-03-01-01_n0009.jpg" />
+<lb break="no" type="s" />urteile neben einander (die lokale Bedingtheit); — sie geben
+<lb />zu verstehen, dass jede Moral sich dialektisch rechtfertigen lasse:
+<lb />d. h. sie verraten, wie alle Begründung einer Moral notwendig
+<lb /><hi rend="spaced">sophistisch</hi> sein muss, — ein Satz, der hinterdrein im aller
+<lb break="no" type="s" />grössten Stil durch die antiken Philosophen von Plato an (bis
+<lb />Kant) bewiesen worden ist; — sie stellen die erste Wahrheit
+<lb />hin, dass eine „Moral an sich“, ein „Gutes an sich“ nicht existiert,
+<lb />dass es Schwindel ist, von „Wahrheit“ auf diesem Gebiete zu
+<lb />reden. — Wo war nur die <hi rend="spaced">intellektuelle Rechtschaffen
+<lb break="no" type="s" />heit</hi> damals?</p>
+<p xml:id="parInsel0301_25">— Die griechische Kultur der Sophisten war aus allen grie
+<lb break="no" type="s" />chischen Instinkten herausgewachsen; sie gehört zur Kultur der
+<lb />Perikleischen Zeit, so notwendig wie Plato <hi rend="spaced">nicht</hi> zu ihr ge
+<lb break="no" type="s" />hört: sie hat ihre Vorgänger in Heraklit, in Demokrit, in den
+<lb />wissenschaftlichen Typen der alten Philosophie; sie hat in der
+<lb />hohen Kultur des Thukydides z. B. ihren Ausdruck. Und —
+<lb />sie hat schliesslich Recht bekommen: jeder Fortschritt der er
+<lb break="no" type="s" />kenntnistheoretischen und moralistischen Erkenntnis hat die So
+<lb break="no" type="s" />phisten <hi rend="spaced">restituiert</hi> ... Unsere heutige Denkweise ist in einem
+<lb />hohen Grade heraklitisch, demokritisch und protagoreisch ...
+<lb />es genügt zu sagen, dass sie <hi rend="spaced">protagoreisch,</hi> weil Protagoras
+<lb />die beiden Männer, Heraklit und Demokrit, in sich zusammen
+<lb break="no" type="s" />nahm.</p>
+</div>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">3.</head>
+<p xml:id="parInsel0301_26"><hi rend="initialCapital">DIE</hi> Sophisten sind nichts weiter als Realisten: sie formu
+<lb break="no" type="s" />lieren die Allen gang und gäben Werte und Praktiken
+<lb />zum Siege der Werte, — sie haben den Mut, den alle starken
+<lb />Geister haben, um ihre Unmoralität zu <hi rend="spaced">wissen</hi> ... Glaubt
+<lb />man vielleicht, dass diese kleinen griechischen Freistädte, welche
+<lb />sich vor Wut und Eifersucht gern aufgefressen hätten, von
+<fw place="bottom_right" type="pageNum" n="9">9</fw>
+<pb n="3073" facs="Insel-03-01-01_n0010.jpg" />
+<lb />menschenfreundlichen und rechtschaffenen Prinzipien geleitet
+<lb />wurden? Macht man vielleicht dem Thukydides einen Vor
+<lb break="no" type="s" />wurf aus seiner Rede, die er den athenischen Gesandten in den
+<lb />Mund legt, als sie mit den Meliern über Untergang oder Unter
+<lb break="no" type="s" />werfung verhandeln?</p>
+<p xml:id="parInsel0301_28">Inmitten dieser entsetzlichen Spannung von Tugend zu reden
+<lb />war nur vollendeten Tartüffs möglich — oder <hi rend="spaced">Abseits-Ge
+<lb break="no" type="s" />stellten,</hi> Einsiedlern, Flüchtlingen und Auswanderern aus der
+<lb />Realität ... Alles Leute, die negierten, um selber leben zu
+<lb />können. —</p>
+<p xml:id="parInsel0301_29">Die Sophisten waren Griechen: als Sokrates und Plato die Partei
+<lb />der Tugend und Gerechtigkeit nahmen, waren sie <hi rend="spaced">Juden</hi> oder
+<lb />ich weiss nicht was —. Die Taktik <hi rend="spaced">Grote’s</hi> zur Verteidigung
+<lb />der Sophisten ist falsch: er will sie zu Ehrenmännern und Moral
+<lb type="s" />Standarten erheben, — aber ihre Ehre war, keinen Schwindel
+<lb />mit grossen Worten und Tugenden zu treiben ...</p>
+</div>
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">4.</head>
+<p xml:id="parInsel0301_30"><hi rend="initialCapital">DIE</hi> grosse Vernunft in aller Erziehung zur Moral war immer,
+<lb />dass man hier die <hi rend="spaced">Sicherheit eines Instinkts</hi> zu er
+<lb break="no" type="s" />reichen suchte: sodass weder die gute Absicht noch die guten
+<lb />Mittel als solche erst ins Bewusstsein traten. So wie der Soldat
+<lb />exerziert, so sollte der Mensch handeln lernen. In der <choice><reg>Tat</reg> <orig>That</orig></choice> ge
+<lb break="no" type="s" />hört dieses Unbewusstsein zu jeder Art Vollkommenheit: selbst
+<lb />noch der Mathematiker handhabt seine Kombinationen unbe
+<lb break="no" type="s" />wusst ...</p>
+<p xml:id="parInsel0301_31">Was bedeutet nun die <hi rend="spaced">Reaktion</hi> des Sokrates, welcher die
+<lb />Dialektik als Weg zur Tugend anempfahl und sich darüber
+<lb />lustig machte, wenn die Moral sich nicht logisch zu rechtfertigen
+<lb />wusste? ... Aber eben das Letztere gehört zu ihrer <hi rend="spaced">Güte,</hi> —
+<fw place="bottom_left" type="pageNum" n="10">10</fw>
+<pb n="3074" facs="Insel-03-01-01_n0011.jpg" />
+<lb />ohne sie <hi rend="spaced">taugt sie nichts</hi>! ... Es bedeutet exakt die <hi rend="spaced">Auf
+<lb break="no" type="s" />lösung der griechischen Instinkte,</hi> als man die <hi rend="spaced">Be
+<lb break="no" type="s" />weisbarkeit</hi> als Voraussetzung der persönlichen Tüchtigkeit
+<lb />in der Tugend voranstellte. Es sind selbst Typen der Auflösung,
+<lb />alle diese grossen „Tugendhaften“ und Wortemacher ...</p>
+<p xml:id="parInsel0301_33"><foreign xml:lang="la"><hi rend="italicised">In praxi</hi></foreign> bedeutet es, dass die moralischen Urteile aus ihrer Be
+<lb break="no" type="s" />dingtheit, aus der sie gewachsen sind und in der allein sie Sinn
+<lb />haben, aus ihrem griechischen und griechisch-politischen Grund
+<lb />und Boden ausgerissen werden und, unter dem Anschein von
+<lb /><hi rend="spaced">Sublimierung, entnatürlicht</hi> werden. Die grossen Begriffe
+<lb />„gut“, „gerecht“, werden losgemacht von den Voraussetzungen,
+<lb />zu denen sie gehören, und als <hi rend="spaced">frei</hi> gewordene „Ideen“ Gegen
+<lb break="no" type="s" />stände der Dialektik. Man sucht hinter ihnen eine Wahrheit,
+<lb />man nimmt sie als Entitäten oder als Zeichen von Entitäten:
+<lb />man <hi rend="spaced">erdichtet</hi> eine Welt, wo sie zu Hause sind, wo sie her
+<lb break="no" type="s" />kommen ...</p>
+<p xml:id="parInsel0301_34"><foreign xml:lang="la"><hi rend="italicised">In summa:</hi></foreign> der Unfug ist auf einer Spitze bereits bei Plato ...
+<lb />Und nun hatte man nötig, auch den <hi rend="spaced">abstrakt-vollkom
+<lb break="no" type="s" />menen</hi> Menschen hinzu zu erfinden: — gut, gerecht, weise,
+<lb />Dialektiker — kurz, die <hi rend="spaced">Vogelscheuche</hi> des antiken Philo
+<lb break="no" type="s" />sophen; eine Pflanze, aus jedem Boden losgelöst; eine Mensch
+<lb break="no" type="s" />lichkeit ohne alle bestimmten regulierenden Instinkte; eine
+<lb />Tugend, die sich mit Gründen „beweist“. Das vollkommen
+<lb /><hi rend="spaced">absurde</hi> „Individuum“, an sich! die <hi rend="spaced">Unnatur</hi> höchsten
+<lb />Ranges ...</p>
+<p xml:id="parInsel0301_35">Kurz, die Entnatürlichung der Moralwerte hatte zur Konse
+<lb break="no" type="s" />quenz, den entnatürlichten <hi rend="spaced">Typus des Menschen</hi> zu schaffen,
+<lb />— „<hi rend="spaced">den</hi> Guten“, „<hi rend="spaced">den</hi> Gläubigen“, „<hi rend="spaced">den</hi> Weisen“. — So
+<lb break="no" type="s" />krates ist ein Moment der <hi rend="spaced">tiefsten Perversität</hi> in der Ge
+<lb break="no" type="s" />schichte der Werte.</p>
+  </div>
+<fw place="bottom_right" type="pageNum" n="11">11</fw>
+<pb n="3075" facs="Insel-03-01-01_n0012.jpg" />
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">5.</head>
+<p xml:id="parInsel0301_36"><hi rend="initialCapital"><hi rend="spaced">DAS</hi></hi> <hi rend="spaced">Problem des Sokrates</hi>. — Die beiden Gegensätze:
+<lb />die tragische Gesinnung, die <hi rend="spaced">sokratische</hi> Gesinnung —,
+<lb />gemessen an dem Gesetz des Lebens.</p>
+<p xml:id="parInsel0301_37">Inwiefern die sokratische Gesinnung ein Phänomen der <foreign xml:lang="fr"><hi rend="italicised">déca
+<lb break="no" type="s" />dence</hi></foreign> ist: inwiefern aber noch eine starke Gesundheit und Kraft
+<lb />im ganzen Habitus, in der Dialektik und Tüchtigkeit, Straffheit
+<lb />des wissenschaftlichen Menschen sich zeigt (— die Gesundheit
+<lb />des <hi rend="spaced">Plebejers</hi>; dessen Bosheit <foreign xml:lang="fr"><hi rend="italicised">esprit frondeur</hi></foreign>; dessen Scharfsinn;
+<lb />dessen <hi rend="spaced">Canaille</hi> <foreign xml:lang="fr"><hi rend="italicised">au fond</hi></foreign>, in Zaum gehalten durch die <hi rend="spaced">Klug
+<lb break="no" type="s" />heit</hi>; „hässlich“).</p>
+<p xml:id="parInsel0301_38"><hi rend="spaced">Verhässlichung</hi>: die Selbstverhöhnung, die dialektische Dürre,
+<lb />die Klugheit als <hi rend="spaced">Tyrann,</hi> gegen den „Tyrannen“ (die Instinkte).
+<lb />Es ist alles übertrieben, exzentrisch, Karikatur an Sokrates, ein
+<lb />Buffo mit den Instinkten Voltaire’s im Leibe. Er entdeckt eine
+<lb />neue Art <hi rend="spaced">Agon</hi>; er ist der erste Fechtmeister in den vornehmen
+<lb />Kreisen Athens; er vertritt nichts als die <hi rend="spaced">höchste Klugheit</hi>:
+<lb />er nennt sie „Tugend“ (— er erriet sie als <hi rend="spaced">Rettung</hi>: es stand
+<lb />ihm nicht frei, <hi rend="spaced">klug</hi> zu sein, es war <foreign xml:lang="fr"><hi rend="italicised">de rigueur</hi></foreign>) sich in Ge
+<lb break="no" type="s" />walt haben, um mit Gründen und <hi rend="spaced">nicht</hi> mit Affekten in den
+<lb />Kampf zu treten (— die <hi rend="spaced">List</hi> des Spinoza, — das Aufdröseln
+<lb />der Affekt-Irrtümer); — entdecken, wie man Jeden fängt, den
+<lb />man in Affekt bringt, entdecken, dass der Affekt unlogisch
+<lb />prozediert; Uebung in der Selbstverspottung, um das <hi rend="spaced">Rancune
+<lb type="s" />Gefühl</hi> in der Wurzel zu schädigen.</p>
+<p xml:id="parInsel0301_39">Ich suche zu begreifen, aus welchen partiellen und idiosyn
+<lb break="no" type="s" />kratischen Zuständen das sokratische Problem ableitbar ist: seine
+<lb />Gleichsetzung von Vernunft <formula notation="equals" /> Tugend <formula notation="equals" /> Glück. Mit diesem Ab
+<lb break="no" type="s" />surdum von Identitätslehre hat er <hi rend="spaced">bezaubert</hi>: die antike Philo
+<lb break="no" type="s" />sophie kam nicht wieder los ...</p>
+<fw place="bottom_left" type="pageNum" n="12">12</fw>
+<pb n="3076" facs="Insel-03-01-01_n0013.jpg" />
+<p xml:id="parInsel0301_40">Absoluter Mangel an objektivem Interesse: Hass gegen die
+<lb />Wissenschaft: Idiosynkrasie, sich selbst als Problem zu fühlen.
+<lb />Akustische Hallucinationen bei Sokrates: morbides Element.
+<lb />Mit Moral sich abgeben widersteht am meisten, wo der Geist
+<lb />reich und unabhängig ist. Wie kommt es, dass Sokrates <hi rend="spaced">Moral
+<lb type="s" />Monoman</hi> ist? — Alle „praktische“ Philosophie tritt in Not
+<lb break="no" type="s" />lagen sofort in den Vordergrund. Moral und Religion als
+<lb />Hauptinteressen sind Notstands-Zeichen.</p>
+<p xml:id="parInsel0301_41">— Die Klugheit, Helle, Härte und Logicität als Waffe wider
+<lb />die <hi rend="spaced">Wildheit der Triebe</hi>. Letztere müssen gefährlich und
+<lb />untergangdrohend sein: sonst hat es keinen Sinn, die <hi rend="spaced">Klugheit</hi>
+<lb />bis zu dieser Tyrannei auszubilden. Aus der Klugheit <hi rend="spaced">einen
+<lb />Tyrannen machen</hi>: — aber <hi rend="spaced">dazu</hi> müssen die Triebe Ty
+<lb break="no" type="s" />rannen sein. Dies das Problem. — Es war sehr zeitgemäss
+<lb />damals.</p>
+<p xml:id="parInsel0301_42"><hi rend="spaced">Lösung</hi>: Die griechischen Philosophen stehen auf der gleichen
+<lb /><choice><reg>Grundtatsache</reg> <orig>Grundthatsache</orig></choice> ihrer inneren Erfahrungen wie Sokrates: fünf
+<lb />Schritt weit vom Excess, von der Anarchie, von der Ausschwei
+<lb break="no" type="s" />fung, — alles <foreign xml:lang="fr"><hi rend="italicised">décadence</hi>-Menschen</foreign>. Sie empfinden ihn als
+<lb />Arzt: Logik als Wille zur Macht, zur Selbstherrschaft, zum
+<lb />„Glück“.</p>
+<p xml:id="parInsel0301_43">Die Wildheit und Anarchie der Instinkte bei Sokrates ist ein
+<lb /><foreign xml:lang="fr"><hi rend="spaced"><hi rend="italicised">décadence</hi>-Symptom</hi></foreign>. Die Superfötation der Logik und der
+<lb />Vernunft-Helligkeit insgleichen. Beides sind Abnormitäten,
+<lb />Beide gehören zu einander.</p>
+<p xml:id="parInsel0301_44"><hi rend="spaced">Kritik</hi>. Die <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign> verrät sich in dieser Praeoccupation des
+<lb />„Glücks“ (d. h. des „Heils der Seele“, d. h. <hi rend="spaced">seinen Zustand</hi>
+<lb />als <hi rend="spaced">Gefahr</hi> empfinden). Ihr Fanatismus des Interesses für
+<lb />„Glück“ zeigt die Pathologie des Untergrundes: es war ein
+<lb />Lebensinteresse. <hi rend="spaced">Vernünftig sein oder</hi> zu Grunde gehn war
+<fw place="bottom_right" type="pageNum" n="13">13</fw>
+<pb n="3077" facs="Insel-03-01-01_n0014.jpg" />
+<lb />die <hi rend="spaced">Alternative,</hi> vor der sie alle standen. Der Moralismus
+<lb />der griechischen Philosophen zeigt, dass sie sich <hi rend="spaced">in Gefahr</hi>
+<lb />fühlten ...</p>
+  </div>
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">6.</head>
+<p xml:id="parInsel0301_46"><hi rend="initialCapital"><hi rend="spaced">WARUM</hi></hi> <hi rend="spaced">Alles auf Schauspielerei hinauskam</hi>.
+<lb />Die rudimentäre Psychologie, welche nur die <hi rend="spaced">be
+<lb break="no" type="s" />wussten</hi> Momente des Menschen rechnete (als Ursachen),
+<lb />welche „Bewusstheit“ als Attribut der Seele nahm, welche einen
+<lb />Willen (d. h. eine Absicht) hinter allem <choice><reg>Tun</reg> <orig>Thun</orig></choice> suchte: sie hatte
+<lb />nur nötig zu antworten, erstens: <hi rend="spaced">Was will der Mensch</hi>?
+<lb />Antwort: das Glück (— man durfte nicht sagen „Macht“: das
+<lb />wäre unmoralisch gewesen); — folglich ist in allem Handeln
+<lb />des Menschen eine Absicht, mit ihm das Glück zu erreichen.
+<lb />Zweitens: wenn <choice><reg>tatsächlich</reg> <orig>thatsächlich</orig></choice> der Mensch das Glück nicht er
+<lb break="no" type="s" />reicht, woran liegt das? An den Fehlgriffen in Bezug auf die
+<lb />Mittel. <hi rend="spaced">Welches ist unfehlbar das Mittel zum Glück</hi>?
+<lb />Antwort: die Tugend. Warum die Tugend? — Weil sie die
+<lb />höchste Vernünftigkeit ist und weil Vernünftigkeit den Fehler
+<lb />unmöglich macht, sich in den Mitteln zu vergreifen; als <hi rend="spaced">Ver
+<lb break="no" type="s" />nunft</hi> ist die Tugend der Weg zum Glück. Die Dialektik ist
+<lb />das beständige Handwerk der Tugend, weil sie alle Trübung
+<lb />des Intellekts, alle Affekte ausschliesst.</p>
+  <p xml:id="parInsel0301_47"><choice><reg>Tatsächlich</reg> <orig>Thatsächlich</orig></choice> will der Mensch <hi rend="spaced">nicht</hi> das „Glück“. Lust ist
+<lb />ein Gefühl von Macht: wenn man die Affekte ausschliesst, so
+<lb />schliesst man die Zustände aus, die am höchsten das Gefühl
+<lb />der Macht, folglich Lust geben. Die höchste Vernünftigkeit
+<lb />ist ein kalter, klarer Zustand, der fern davon ist, jenes Ge
+<lb break="no" type="s" />fühl von Glück zu geben, das der <hi rend="spaced">Rausch</hi> jeder Art mit sich
+<lb />bringt ...</p>
+<fw place="bottom_left" type="pageNum" n="14">14</fw>
+<pb n="3078" facs="Insel-03-01-01_n0015.jpg" />
+<p xml:id="parInsel0301_48">Die antiken Philosophen bekämpfen Alles, was berauscht, —
+<lb />was die absolute Kälte und Neutralität des Bewusstseins beein
+<lb break="no" type="s" />trächtigt ... Sie waren konsequent, auf Grund ihrer falschen
+<lb />Voraussetzung: dass Bewusstsein der <hi rend="spaced">hohe,</hi> der <hi rend="spaced">oberste</hi> Zu
+<lb break="no" type="s" />stand sei, die Voraussetzung der Vollkommenheit, — während
+<lb />das Gegenteil <hi rend="spaced">wahr</hi> ist — — —</p>
+  <p xml:id="parInsel0301_49">Soweit gewollt wird, soweit gewusst wird, <choice><reg>gibt</reg> <orig>giebt</orig></choice> es keine Voll
+  <lb break="no" type="s" />kommenheit im <choice><reg>Tun</reg> <orig>Thun</orig></choice> irgendwelcher Art. Die antiken Philo
+<lb break="no" type="s" />sophen waren die <hi rend="spaced">grössten Stümper der Praxis,</hi> weil sie
+<lb />sich theoretisch verurteilten zu <hi rend="spaced">Stümpern</hi> ... <foreign xml:lang="la"><hi rend="italicised">In praxi</hi></foreign> lief
+<lb />Alles auf Schauspielerei hinaus: — und wer dahinter kam,
+<lb />Pyrrho z. B., urteilte wie Jedermann, nämlich dass in der Güte
+<lb />und Rechtschaffenheit die „kleinen Leute“ den Philosophen
+<lb />weit über sind.</p>
+<p xml:id="parInsel0301_50">Alle tieferen Naturen des Altertums haben Ekel vor den <hi rend="spaced">Phi
+<lb break="no" type="s" />losophen der Tugend</hi> gehabt: man sah Streithammel und
+<lb />Schauspieler in ihnen. Urteil über <hi rend="spaced">Plato</hi>: seitens <hi rend="spaced">Epikur’s,</hi>
+<lb />seitens Pyrrho’s.</p>
+<p xml:id="parInsel0301_51"><hi rend="spaced">Resultat</hi>: In der Praxis des Lebens, in der Geduld, Güte und
+<lb />gegenseitigen Förderung sind ihnen die kleinen Leute über:
+<lb />ungefähr das Urteil, wie es Dostojewski und Tolstoi für seine
+<lb />Muschik’s in Anspruch nimmt: sie sind philosophischer in der
+<lb />Praxis, sie haben eine beherztere Art, mit dem Notwendigen
+<lb />fertig zu werden ...</p>
+  </div>
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">7.</head>
+<p xml:id="parInsel0301_52"><hi rend="initialCapital"><hi rend="spaced">ZUR</hi></hi> <hi rend="spaced">Kritik des Philosophen</hi>. — Es ist ein Selbst
+<lb break="no" type="s" />betrug der Philosophen und Moralisten, damit aus der
+<lb /><foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign> herauszutreten, dass sie <hi rend="spaced">gegen</hi> dieselbe ankämpfen.
+<lb />Das steht ausserhalb ihres Willens: und so wenig sie es aner
+<fw place="bottom_right" type="pageNum" n="15">15</fw>
+<pb n="3079" facs="Insel-03-01-01_n0016.jpg" />
+<lb break="no" type="s" />kennen, später entdeckt man, wie sie zu den kräftigsten För
+<lb break="no" type="s" />derern der <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign> gehört haben.</p>
+<p xml:id="parInsel0301_54">Die Philosophen Griechenlands z. B.: Plato. Er löste die
+<lb />Instinkte <hi rend="spaced">ab</hi> von der Polis, vom Wettkampf, von der militä
+<lb break="no" type="s" />rischen Tüchtigkeit, von der Kunst und Schönheit, von den
+<lb />Mysterien, von dem Glauben an Tradition und Grossvater ...
+<lb />Er war der Verführer der <hi rend="italicised"><foreign xml:lang="fr">nobles</foreign>:</hi> er selbst verführt durch den
+<lb />Roturier Sokrates ... Er negierte alle Voraussetzungen des
+<lb />„vornehmen Griechen“ von Schrot und Korn, nahm Dialektik
+<lb />in die Alltags-Praxis auf, konspirierte mit den Tyrannen, trieb
+<lb />Zukunftspolitik und gab das Beispiel der vollkommensten <hi rend="spaced">In
+<lb break="no" type="s" />stinkt-Ablösung vom Alten</hi>. Er ist tief, leidenschaftlich
+<lb />in allem <hi rend="spaced">Antihellenischen</hi> ...</p>
+  <p xml:id="parInsel0301_55">Sie stellen der Reihe nach die <hi rend="spaced">typischen</hi> <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign>-Formen
+<lb />dar, diese grossen Philosophen: die moralisch-religiöse Idio
+<lb break="no" type="s" />synkrasie, den Anarchismus, den Nihilismus (<foreign xml:lang="grc">ἀδιάφορα</foreign>), den
+<lb />Cynismus, die Verhärtung, den Hedonismus, den Reaktionismus.
+<lb />Die Frage vom „Glück“, von der „Tugend“, vom „Heil der
+<lb />Seele“, ist der Ausdruck der <hi rend="spaced">physiologischen Wider
+<lb break="no" type="s" />sprüchlichkeit</hi> in diesen Niedergangsnaturen: es fehlt in
+<lb />den Instinkten das <hi rend="spaced">Schwergewicht,</hi> das <hi rend="spaced">Wohin</hi>.</p>
+  </div>
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">8.</head>
+<p xml:id="parInsel0301_56"><hi rend="initialCapital"><hi rend="spaced">PLATO</hi></hi>: ein <hi rend="spaced">grosser Cagliostro,</hi> — man denke, wie
+<lb />ihn Epikur beurteilte; wie ihn Timon, der Freund Pyrrho’s
+<lb />beurteilte. — — Steht vielleicht die Rechtschaffenheit Plato’s
+<lb />ausser Zweifel? ... Aber wir wissen zum Mindesten, dass er
+<lb />als absolute Wahrheit <hi rend="spaced">gelehrt</hi> wissen wollte, was nicht einmal
+<lb />bedingt ihm als Wahrheit galt: nämlich die Sonder-Existenz und
+<lb />Sonder-Unsterblichkeit der „Seele“.</p>
+<fw place="bottom_left" type="pageNum" n="16">16</fw>
+<pb n="3080" facs="Insel-03-01-01_n0017.jpg" />
+  </div>
+  <div ana="prose" type="chapter">
+<head type="enum" style="centered">9.</head>
+<p xml:id="parInsel0301_57"><hi rend="initialCapital">DIE</hi> eigentlichen <hi rend="spaced">Philosophen der Griechen</hi> sind die
+<lb />vor Sokrates: mit Sokrates verändert sich etwas.</p>
+<p xml:id="parInsel0301_58">Das sind alles vornehme Personnagen, abseits sich stellend von
+<lb />Recht und Sitte, gereift, ernst bis zur Düsterkeit, mit langsamem
+<lb />Auge, den Staatsgeschäften und der Diplomatie nicht fremd.
+<lb />Sie nehmen den Weisen alle grossen Konzeptionen der Dinge
+<lb />vorweg: sie stellen sie selber dar, sie bringen sich in System:
+<lb />Nichts <choice><reg>gibt</reg> <orig>giebt</orig></choice> einen höheren Begriff vom griechischen Geist,
+<lb />als diese plötzliche Fruchtbarkeit an Typen, als diese un
+<lb break="no" type="s" />gewollte Vollständigkeit in der Aufstellung der grossen Möglich
+<lb break="no" type="s" />keiten.</p>
+<p xml:id="parInsel0301_59">— Ich sehe nur noch Eine originale Figur in den Kommenden:
+<lb />einen Spätling, aber notwendig den letzten ... den Nihilisten
+<lb /><hi rend="spaced">Pyrrho,</hi> ... er hat den Instinkt <hi rend="spaced">gegen</hi> alles Das, was in
+<lb break="no" type="s" />zwischen obenauf gekommen war, die Sokratiker, Plato.</p>
+<p xml:id="parInsel0301_60">Pyrrho greift über Protagoras zu Demokrit zurück ... die <hi rend="spaced">weise</hi>
+<lb />Müdigkeit: Pyrrho. Unter den Niedrigen leben, niedrig. Kein
+<lb />Stolz. Auf die gemeine Art leben; ehren und glauben, was
+<lb />Alle glauben. Auf der Hut gegen Wissenschaft und Geist, auf
+<lb />Alles, was <hi rend="spaced">bläht</hi> ... Einfach: unbeschreiblich geduldig, un
+<lb break="no" type="s" />bekümmert, mild, <foreign xml:lang="grc">ἀπάθεια</foreign>, mehr noch <foreign xml:lang="grc"><hi rend="spaced">πραΰτης</hi></foreign>.</p>
+<p xml:id="parInsel0301_61">Ein Buddhist für Griechenland, zwischen dem Tumult der
+<lb />Schulen aufgewachsen; spät gekommen; ermüdet; der Protest
+<lb />des Müden gegen den Eifer der Dialektiker; der Unglaube des
+<lb />Müden an die Wichtigkeit aller Dinge. Er hat <hi rend="spaced">Alexander</hi>
+<lb />gesehn, er hat die <hi rend="spaced">indischen Büsser</hi> gesehn.</p>
+<p xml:id="parInsel0301_62">Auf solche Späte und Raffinierte wirkt alles Niedrige, alles
+<lb />Arme, alles Idiotische selbst verführerisch. Das narkotisiert:
+<lb />das macht ausstrecken. (Pascal.) Sie empfinden andrerseits,
+<fw place="bottom_right" type="pageNum" n="17">17</fw>
+<pb n="3081" facs="Insel-03-01-01_n0018.jpg" />
+<lb />mitten im Gewimmel und verwechselt mit Jedermann, ein wenig
+<lb />Wärme: sie haben <hi rend="spaced">Wärme</hi> nötig, diese Müden ...</p>
+<p xml:id="parInsel0301_64">Den Widerspruch überwinden; kein Wettkampf; kein Wille
+<lb />zur Auszeichnung: die <hi rend="spaced">griechischen</hi> Instinkte verneinen. —
+<lb />— Pyrrho lebte mit seiner Schwester zusammen, die Heb
+<lb break="no" type="s" />amme war.</p>
+<p xml:id="parInsel0301_65">Die Weisheit verkleiden, dass sie nicht mehr auszeichnet; ihr
+<lb />einen Mantel von Armut und Lumpen geben; die niedrigsten
+<lb />Verrichtungen <choice><reg>tun</reg> <orig>thun</orig></choice>: auf den Markt gehn und Milchschweine
+<lb />verkaufen ...</p>
+<p xml:id="parInsel0301_66">Süssigkeit; Helle; Gleichgültigkeit; keine Tugenden, die Ge
+<lb break="no" type="s" />bärden brauchen; sich auch in der Tugend gleichsetzen: letzte
+<lb />Selbstüberwindung, letzte Gleichgültigkeit.</p>
+<p xml:id="parInsel0301_67">Pyrrho, gleich Epikur, zwei Formen der griechischen <foreign xml:lang="fr"><hi rend="italicised">décadence</hi></foreign>:
+<lb />verwandt im Hass gegen die Dialektik und gegen alle <hi rend="spaced">schau
+<lb break="no" type="s" />spielerischen</hi> Tugenden. — Beides zusammen hiess damals
+<lb />Philosophie —; absichtlich Das, was sie lieben, niedrig achtend;
+<lb />die gewöhnlichen, selbst verachteten Namen dafür wählend;
+<lb />einen Zustand darstellend, wo man weder krank noch gesund,
+<lb />noch lebendig, noch tot ist ... Epikur naiver, idyllischer, dank
+<lb break="no" type="s" />barer; Pyrrho gereister, verlebter, nihilistischer ... Sein Leben
+<lb />war ein Protest gegen die grosse <hi rend="spaced">Identitätslehre</hi> (<hi rend="spaced">Glück</hi> =
+<lb /><hi rend="spaced">Tugend</hi>= <hi rend="spaced">Erkenntnis</hi>).</p>
+<p xml:id="parInsel0301_68">Das rechte Leben fördert man nicht durch Wissenschaft: Weis
+<lb break="no" type="s" />heit macht nicht „weise“ ... Das rechte Leben will nicht Glück,
+<lb />sieht ab von Glück ...</p>
+</div>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">10.</head>
+<p xml:id="parInsel0301_69"><hi rend="initialCapital">DER</hi> Kampf gegen den „alten Glauben“, wie ihn Epikur unter
+<lb break="no" type="s" />nahm, war, im strengen Sinne, der Kampf gegen das <hi rend="spaced">prä
+<lb break="no" type="s" />existente</hi> Christentum, — der Kampf gegen die bereits ver
+<fw place="bottom_left" type="pageNum" n="18">18</fw>
+<pb n="3082" facs="Insel-03-01-01_n0019.jpg" />
+<lb break="no" type="s" />düsterte, vermoralisierte, mit Schuldgefühlen durchsäuerte, alt
+<lb />und krank gewordene alte Welt.</p>
+<p xml:id="parInsel0301_71">Nicht die „Sittenverderbnis“ des Altertums, sondern gerade
+<lb />seine Vermoralisierung ist die Voraussetzung, unter der allein
+<lb />das Christentum über dasselbe Herr werden konnte. Der Moral
+<lb type="s" />Fanatismus (kurz: Plato) hat das Heidentum zerstört, indem es
+<lb />seine Werte umwertete und seiner Unschuld Gift zu trinken
+<lb />gab. — Wir sollten endlich begreifen, dass was da zerstört
+<lb />wurde, das <hi rend="spaced">Höhere</hi> war, im Vergleich mit dem, was Herr
+<lb />wurde! — Das Christentum ist aus der psychologischen Ver
+<lb break="no" type="s" />derbnis gewachsen, hat nur auf verdorbenem Boden Wurzel
+<lb />gefasst.</p>
+</div>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">11.</head>
+<p xml:id="parInsel0301_72"><hi rend="initialCapital"><hi rend="spaced">WISSENSCHAFTLICHKEIT</hi></hi>: <hi rend="spaced">als Dressur oder
+<lb />als Instinkt</hi>. — Bei den griechischen Philosophen
+<lb />sehe ich einen <hi rend="spaced">Niedergang der Instinkte</hi>: sonst hatten
+<lb />sie nicht dermassen fehlgreifen können, den <hi rend="spaced">bewussten</hi> Zu
+<lb break="no" type="s" />stand als den <hi rend="spaced">wertvolleren</hi> anzusetzen. Die <hi rend="spaced">Intensität</hi> des
+<lb /><hi rend="spaced">Bewusstseins</hi> steht im <hi rend="spaced">umgekehrten</hi> Verhältnis zur Leichtig
+<lb break="no" type="s" />keit und Schnelligkeit der cerebralen Uebermittelung. Dort
+<lb />regierte die <hi rend="spaced">umgekehrte Meinung</hi> über den Instinkt: was
+<lb />immer das Zeichen <hi rend="spaced">geschwächter</hi> Instinkte ist.</p>
+<p xml:id="parInsel0301_73">Wir müssen in der <choice><reg>Tat</reg> <orig>That</orig></choice> das <hi rend="spaced">vollkommene Leben</hi> dort
+<lb />suchen, wo es am wenigsten mehr bewusst wird. Die Rück
+<lb break="no" type="s" />kehr zur <choice><reg>Tatsache</reg> <orig>Thatsache</orig></choice> des <foreign xml:lang="fr"><hi rend="italicised">bon sens</hi></foreign>, des <foreign xml:lang="fr"><hi rend="italicised">bon homme</hi></foreign>, der „kleinen
+<lb />Leute“ aller Art. <hi rend="spaced">Einmagazinierte Rechtschaffenheit
+<lb />und Klugheit</hi> seit Geschlechtern, die sich niemals ihrer Prin
+<lb break="no" type="s" />zipien bewusst wird und selbst einen kleinen Schauder vor
+<lb />Prinzipien hat. Das Verlangen nach einer <hi rend="spaced">raisonnierenden</hi>
+<fw place="bottom_right" type="pageNum" n="19">19</fw>
+<pb n="3083" facs="Insel-03-01-01_n0020.jpg" />
+<hi rend="spaced">Tugend</hi> ist nicht raisonnabel ... Ein Philosoph ist mit einem
+<lb />solchen Verlangen kompromittiert.</p>
+<p xml:id="parInsel0301_75">Wenn durch Uebung in einer langen Geschlechterkette genug
+<lb />Feinheit, Tapferkeit, Vorsicht, Mässigung aufgesammelt ist, so
+<lb />strahlt die Instinkt-Kraft dieser einverleibten Tugend auch noch
+<lb />in’s Geistigste aus — und jenes seltene Phänomen wird sicht
+<lb break="no" type="s" />bar, die <hi rend="spaced">intellektuelle Rechtschaffenheit</hi>. Dasselbe ist
+<lb />sehr selten: es fehlt bei den Philosophen.</p>
+<p xml:id="parInsel0301_76">Man kann die Wissenschaftlichkeit oder, moralisch ausgedrückt,
+<lb />die <hi rend="spaced">intellektuelle Rechtschaffenheit eines Denkers,</hi>
+<lb />seine Instinkt gewordene Feinheit, Tapferkeit, Vorsicht, Mäs
+<lb break="no" type="s" />sigung, die sich in’s Geistigste noch übersetzt, auf eine Gold
+<lb break="no" type="s" />wage legen: man mache ihn Moral reden ... und die berühm
+<lb break="no" type="s" />testen Philosophen zeigen dann, dass ihre <hi rend="spaced">Wissenschaft
+<lb break="no" type="s" />lichkeit</hi> nur erst eine <hi rend="spaced">bewusste</hi> Sache, ein Ansatz, ein
+<lb />„guter Wille“, eine Mühsal ist — und dass im Augenblick, wo
+<lb />ihr Instinkt zu reden beginnt, wo sie moralisieren, es zu Ende
+<lb />ist mit der Zucht und Feinheit ihres Gewissens.</p>
+<p xml:id="parInsel0301_77">Die Wissenschaftlichkeit ob blosse Dressur und Aussenseite,
+<lb />oder Endresultat einer langen Zucht und Moral-Uebung: — im
+<lb />ersten Falle vikariert sie sofort, wenn der Instinkt redet (z. B.
+<lb />der religiöse oder der Pflichtbegriffs-Instinkt); im andern Falle
+<lb />steht sie an Stelle dieser Instinkte und lässt sie nicht mehr zu,
+<lb />empfindet sie als <hi rend="spaced">Unsauberkeit</hi> und <hi rend="spaced">Verführungen</hi> ...</p>
+</div>
+</div>
+<fw place="bottom_left" type="pageNum" n="20">20</fw>
+<pb n="3084" facs="Insel-03-01-01_n0021.jpg" />
+<div ana="mixed" resp="Weiß, Emil Rudolf">
+<caption>
+<lb/>Holzschnitt von <rs type="pers" key="Weiß, Emil Rudolf"><name type="illustrator">E. R. Weiss</name></rs>.
+</caption>
+<fw place="bottom_right" type="pageNum" n="21">21</fw>
+<pb n="3085" facs="Insel-03-01-01_n0022.jpg" />
+<pb n="3086" facs="Insel-03-01-01_n0023.jpg" />
+<figure resp="Weiß, Emil Rudolf" place="standalone" rend="size-75"/>
+<alt ana="Holzschnitt"/>
+</div>
+<fw place="bottom_right" type="pageNum" n="23">23</fw>
+<pb n="3087" facs="Insel-03-01-01_n0024.jpg" />
+<pb n="3088" facs="Insel-03-01-01_n0025.jpg" />
+<div ana="verse" resp="Liliencron, Detlev von">
+
+<head type="main" subtype="no_block">DIE SINGENDE ENGELSSTIMME IN DER
+<lb />KLOSTERKIRCHE/</head> <head type="desc" subtype="no_block">DREIUNDZWANZIG
+<lb break="no" type="s" />STER POGGFRED-CANTUS</head><byline subtype="no_block">/ VON <rs type="pers" key="Liliencron, Detlev von"><name type="author">DET
+<lb break="no" type="s" />LEV FREIHERRN VON LILIENCRON</name></rs>.</byline>
+<div ana="verse">
+<lg xml:id="parInsel0301_79"><l><hi rend="initialCapital">GRABSTILLE</hi> Nacht. Du hörst die Diebe schleichen</l>
+<l>Und vorsichtig mit Hand und Füssen tasten</l>
+<l>Und horchend stehn, wenn sie das Ziel erreichen.</l>
+<l>Kein Lärm wacht auf, sie brauchen nicht zu rasten.</l>
+<l>Scht, leise. Halt! Was rührt sich? Sie erbleichen.</l>
+<l>Ach was! Nur vorwärts. Scht. Nichts überhasten.</l>
+<l style="tab1">Ein Bernhardiner bellt, fern, wie vermummt,</l>
+<l style="tab1">Dumpf, dreimal dumpf, wufwufwuf, und verstummt.</l>
+</lg>
+<lg xml:id="parInsel0301_80"><l>Todstille Nacht. Die Nachtigallen schweigen,</l>
+<l>Der Dieb der Liebe schleicht sich nun heran.</l>
+<l>Sein leiser Gang verstiebt auf Gartensteigen,</l>
+<l>Syringen duften her von Ispahan.</l>
+<l>Und vor der „Laube von Jasmin“, verneigen</l>
+<l>Sich kichernd Evchen und ihr nackter Mann,</l>
+<l style="tab1">Die leider niemals Bräutigam und Braut</l>
+<l style="tab1">Und niemals auch <foreign xml:lang="la">civiliter</foreign> getraut.</l>
+</lg>
+<lg xml:id="parInsel0301_81"><l>Tiefstille Nacht. Kein Ton. Schlaflose Nacht,</l>
+<l>Wer kennt sie nicht, wer hat sie nicht durchkrochen.</l>
+<l>Die Nerven schlagen eine wilde Schlacht,</l>
+<l>Einnicken, Augen auf, die Pulse pochen.</l>
+<l>Am andern Morgen sind wir überwacht</l>
+<l>Und abgespannt und fühlen alle Knochen.</l>
+<l style="tab1">Schlafloser Nächte wüste Rhapsodie,</l>
+<l style="tab1">Chaotische Gedankenlotterie.</l>
+</lg>
+<fw place="bottom_right" type="pageNum" n="25">25</fw>
+<pb n="3089" facs="Insel-03-01-01_n0026.jpg" />
+<lg xml:id="parInsel0301_82"><l>Schlaflose Nacht. Dein Kindchen neben dir,</l>
+<l>Wie schläfts in seinem Bettchen, fest, gesund.</l>
+<l>Die roten Bäckchen glühen, blühen schier,</l>
+<l>Ein wenig offen steht der süsse Mund.</l>
+<l>Ein Beinchen schlüpfte aus dem Pfühlquartier,</l>
+<l>Schnell steckst dus wieder in den warmen Grund.</l>
+<l style="tab1">Der Säugling schreit aus seinem Kissenflaum,</l>
+<l style="tab1">Gleich hörts die Mutter, wiegt ihn, bleibt im Traum.</l>
+</lg>
+<lg xml:id="parInsel0301_83"><l>Schlaflose Nacht. Ich weiss nicht, wie es kam:</l>
+<l>Ich wühlte mich in Menschenhass hinein.</l>
+<l>Lieblosigkeit, Treubruch, Philisterkram,</l>
+<l>So häuft der Mensch dem Menschen Pein auf Pein.</l>
+<l>Wie Wölfe beissen sie sich, ohne Scham,</l>
+<l>Statt Liebe tragen sie ein Herz von Stein.</l>
+<l style="tab1">Ja: <foreign xml:lang="fr">Plus je connais l’homme, plus j’aime le chien.</foreign></l>
+<l style="tab1">Das sagt Montaigne. <foreign xml:lang="fr">Bravo, Sieur! C’est bien.</foreign></l>
+</lg>
+<lg xml:id="parInsel0301_84"><l>Ich dachte über meine Feinde nach,</l>
+<l>Die „ganz intimen“ sind die mehr als schlimmen,</l>
+<l>Die heuchlerisch sich freun mit Weh und Ach,</l>
+<l>Die heimlich uns zum Leichenfrass umschwimmen,</l>
+<l>Die erst ihr Lob uns schütten tausendfach,</l>
+<l>Um dann am Schluss „moralisch“ zu ergrimmen.</l>
+<l style="tab1">Ich kenne euch und euern Unratkübel,</l>
+<l style="tab1">Ich kenne Euch! mir wird vor Ekel übel.</l>
+</lg>
+<lg xml:id="parInsel0301_84a"><l>Schlaflose Nacht. O, aus den Menschenwirren</l>
+<l>Zieh dich zurück in deine Heimatklause.</l>
+<l>Da lass den Zechbrüderpokal zerklirren,</l>
+<l>Ruh aus bei Weib und Kind, fühl dich zu Hause!</l>
+<fw place="bottom_left" type="pageNum" n="26">26</fw>
+<pb n="3090" facs="Insel-03-01-01_n0027.jpg" />
+<l>Da darf dich keiner in die Ketten schirren,</l>
+<l>Die dir Frau Fama schmiedet mit Gebrause.</l>
+<l style="tab1">Drum preis ich stets dies eine Wort ausdrücklich:</l>
+<l style="tab1">Wer im Verborgnen lebt, nur der lebt glücklich.</l>
+</lg>
+<lg xml:id="parInsel0301_87"><l>Von langen Reisen war ich heimgekehrt,</l>
+<l>Aus grosser Städte lautem Marktgewühl,</l>
+<l>Und war in Poggfred wieder eingekehrt</l>
+<l>Und fand da gleich ein seltsam Wohlgefühl:</l>
+<l>Als wär ich aller Sünden reingekehrt</l>
+<l>Und läge sauber auf dem Unschuldspfühl.</l>
+<l style="tab1">Nur konnt ich nicht die ersten Nächte schlafen,</l>
+<l style="tab1">Zu plötzlich trat die Ruhe ein im Hafen.</l>
+</lg>
+<lg xml:id="parInsel0301_88"><l>Viel Briefe gabs und Kunde mancherlei:</l>
+<l>Grenzboten, Neue Rundschau, Nord und Süd,</l>
+<l>Kalugas Fahrt vom Ob zum Jenisei.</l>
+<l>Auch gabs zwei neue Füllen im Gestüt.</l>
+<l>Ein Freundesbrief klang frisch und kummerfrei,</l>
+<l>Ein andrer trostlos, trüb und wegesmüd.</l>
+<l style="tab1">Auch sandte mir ein Loos Herr Lilienfeld</l>
+<l style="tab1">Mit sichrer Aussicht auf ein Heidengeld.</l>
+</lg>
+<lg xml:id="parInsel0301_89"><l>Die Stanze hab ich eben plagiiert.</l>
+<l>Na nu? Nu na? Nunu? Nana? Na ja!</l>
+<l>Ich hab sie nur ein wenig variiert.</l>
+<l>Nu na? Na nu? Nana? Nunu? Na ja!</l>
+<l>Das hat mich aber wirklich nicht geniert.</l>
+<l>O oh, O je, O ne, O ja, na ja!</l>
+<l style="tab1">Zwar ist es Diebstahl, geistespover, ledern;</l>
+<l style="tab1">Indes, wer schmückt sich <hi rend="spaced">nicht</hi> mit fremden Federn?</l>
+</lg>
+<fw place="bottom_right" type="pageNum" n="27">27</fw>
+<pb n="3091" facs="Insel-03-01-01_n0028.jpg" />
+<lg xml:id="parInsel0301_90"><l>Ein Pergament auch fand ich vor, gefunden,</l>
+<l>Wo, ewigen Dunkels stumpf, die Spinne webt;</l>
+<l>Ich las von schweren, kummervollen Stunden,</l>
+<l>Die eine Frau um ihren Mann durchlebt,</l>
+<l>Um seines Seelenheils und Glaubens Wunden,</l>
+<l>Noch als sie schon zur ewigen Ruh entschwebt.</l>
+<l style="tab1">Eins fiel mir auf: Ein Ritter denkt so frei</l>
+<l style="tab1">Im Jahr des Heilands <date>Dreizehnhundertzwei</date>?</l>
+</lg>
+<lg xml:id="parInsel0301_91"><l>Das mächtige Geschlecht de Prato thronte</l>
+<l>(De Prato, später Pogwisch, von der Wisch)</l>
+<l>Auf vielen Burgen, Gütern, und bewohnte</l>
+<l>Halb Holstein fast, freiherrlich wie der Fisch.</l>
+<l>Frondeurs, feudal, ehern, bis alles frohnte,</l>
+<l>So <distinct type="de-loc">„Dat bün Ick“</distinct> schlugs auf den Eichentisch.</l>
+<l style="tab1">Ein Wolf, sein Wappentier, äugt übern Zaun,</l>
+<l style="tab1">Den armen Dörpertüffeln wars ein Graun.</l>
+</lg>
+<lg xml:id="parInsel0301_92"><l>Erloschen, ausgestorben, <foreign xml:lang="grc">παντα ρει</foreign>,</l>
+<l>„Von Pogwisch heute noch und nimmermehr.“</l>
+<l>Im <date type="range" from="1800" to="1899">vorigen Jahrhundert</date> warens zwei,</l>
+<l>Die letzten, Schwestern, aus dem Pogwischheer,</l>
+<l>Die eine Priorissa der Ballei,</l>
+<l>A. Goethe war der andern Ehebär.</l>
+<l style="tab1">Erloschen. Und auch Goethes Haus erlosch,</l>
+<l style="tab1">Der Orcus schluckt den Genius wie den Frosch.</l>
+</lg>
+<lg xml:id="parInsel0301_92a"><l>„In Cedernwipfeln nistet unsre Brut</l>
+<l>Und schäkert mit dem Sturm und äfft die Sonne:“</l>
+<l>Vulwoldus Quintus aus dem Wolfenblut</l>
+<l>Und Benedicte Wohnsfleht, seine Wonne.</l>
+<fw place="bottom_left" type="pageNum" n="28">28</fw>
+<pb n="3092" facs="Insel-03-01-01_n0029.jpg" />
+<l>O wäre Gott der Welt nur halb so gut</l>
+<l>Wie dieser Wulfwolf seiner Lebenssonne!</l>
+<l style="tab1">Um ihre Herzen wuchs ein Kinderkreis,</l>
+<l style="tab1">Strotzend wie Blütenreis an Blütenreis.</l>
+</lg>
+<lg xml:id="parInsel0301_95"><l>Nur eines trennte schroff die beiden Gatten</l>
+<l>Und war wie eine Wand im Paradies</l>
+<l>Und gab dem Lichte einen tiefen Schatten</l>
+<l>Und klang wie Eisensturz auf sanften Kies:</l>
+<l>Des Ritters Glaube war längst im Ermatten,</l>
+<l>Und sank bald ganz verlassen ins Verliess.</l>
+<l style="tab1">Die Edelfrau blieb fromme Christin stet,</l>
+<l style="tab1">Sanft gleich der heiligen Elisabeth.</l>
+</lg>
+<lg xml:id="parInsel0301_96"><l>Es kam zum Ausbruch mal. Der Ritter schrie:</l>
+<l>„Lass mir die ewige Plerrerei nun sein!</l>
+<l>Half je dein Gott? Dir? Mir? Ich glaub ihn nie,</l>
+<l>Der Priester lügt, es lügt der Heiligenschein,</l>
+<l>Ich fall nicht mehr vorm Sanctus auf die Knie,</l>
+<l>Ich will mich nicht mehr wie ein Knecht kastein.</l>
+<l style="tab1">Der Tod ist nur gelöster Staub und Schleim,</l>
+<l style="tab1">Und die Unsterblichkeit ist Pfaffenleim.“</l>
+</lg>
+<lg xml:id="parInsel0301_97"><l>Da zog sie ihren dichten Schleier vor</l>
+<l>Und schwieg und ging. Der Ritter sah ihr nach</l>
+<l>Und schritt verdriesslich durch sein Gartenthor</l>
+<l>Und schaute lang in den Forellenbach.</l>
+<l>Und bei dem Schweigen blieb es. Wie ein Flor</l>
+<l>Hings über Fensterkreuz und <choice><reg>Tür</reg> <orig>Thür</orig></choice> und Dach.</l>
+<l style="tab1">Die Frau trug heimlich ihren grossen Schmerz,</l>
+<l style="tab1">Er nagt und nagt, und endlich bricht ihr Herz.</l>
+</lg>
+<fw place="bottom_right" type="pageNum" n="29">29</fw>
+<pb n="3093" facs="Insel-03-01-01_n0030.jpg" />
+<lg xml:id="parInsel0301_98"><l>Es war ein Frühlingstag, wie keiner war,</l>
+<l>So jung, so grün und blau, so liebelicht,</l>
+<l>Die Märchenkönigin kämmt ihr Seidenhaar,</l>
+<l>Die ersten Schwalben zwitschern ihr Gedicht,</l>
+<l>Im Felde drängt sich eine Kinderschar,</l>
+<l>Die Ringelreigen tanzt und Primeln bricht.</l>
+<l style="tab1">Da tritt der Tod der Herrin auf den Saum,</l>
+<l style="tab1">Reicht ihr den Arm zum ewigen Frühlingstraum.</l>
+</lg>
+<lg xml:id="parInsel0301_99"><l>Die Stunde wandert. Bald geht ein Geraune,</l>
+<l>Ein Schwatzewässerchen, durch Dorf und Land:</l>
+<l>Ein Engel sang im Chor, dass jeder staune,</l>
+<l>Ein Engel sei im Orgelchor erkannt.</l>
+<l>Und das Gesumm wird endlich zur Posaune,</l>
+<l>Das Glimmerfeuerchen zum hellen Brand.</l>
+<l style="tab1">Vulwoldus Pogwisch hörts und lacht und schilt:</l>
+<l style="tab1">Ihr Narren, weg mit euerm Nebelbild!</l>
+</lg>
+<lg xml:id="parInsel0301_100"><l>Doch als nicht enden wollte das Gedränge,</l>
+<l>Als immer lauter ward der Hymnenton,</l>
+<l>Als selbst der Bischof eintraf mit Gepränge</l>
+<l>Und seinen Segen gab vom Weihethron</l>
+<l>Und unter Blumenfracht und Blattgehänge</l>
+<l>Ins Kirchlein bat den Ritter, den Patron:</l>
+<l style="tab1">Da kam auch er und setzte sich <foreign xml:lang="fr">sans gêne</foreign>,</l>
+<l style="tab1">Sein Wappenwolf zeigt über ihm die Zähne.</l>
+</lg>
+<lg xml:id="parInsel0301_100a"><l>Der Knabenchor beginnt die Litanein,</l>
+<l>Da horch! Zur Orgel, wie aus Himmelshöhn,</l>
+<l>Singt, unsichtbar, ein Engel selige Pein.</l>
+<l>Frohlocken bald, bald leises Gramgetön,</l>
+<fw place="bottom_left" type="pageNum" n="30">30</fw>
+<pb n="3094" facs="Insel-03-01-01_n0031.jpg" />
+<l>Zuweilen singt die Stimme ganz allein,</l>
+<l>Nun wieder mit im Chor wie leis Gestöhn.</l>
+<l style="tab1">So wechselt immerwährend der Gesang,</l>
+<l style="tab1">Bald überirdisch fremd, bald sterbensbang.</l>
+</lg>
+<lg xml:id="parInsel0301_103"><l>Der Bischof, um ihn die Gemeinde, kniet</l>
+<l>Mit tiefgesenkter Stirn und lauscht dem Wunder</l>
+<l>Und nimmt demütig hin das Sternenlied:</l>
+<l>Gottvater ist der langmütigste Stunder,</l>
+<l>Wacht auf, wacht auf, ehs einst zu spät geschieht,</l>
+<l>Hört euch ins Herz den Liebesgnadenzunder.</l>
+<l style="tab1">Und einer kennt die Stimme ganz genau,</l>
+<l style="tab1">Er weiss, es ist die Stimme seiner Frau.</l>
+</lg>
+<lg xml:id="parInsel0301_104"><l>Ein Felsen, aus dem plötzlich Tropfen quellen,</l>
+<l>Ein Fels, der plötzlich bebt und schüttert, schwankt,</l>
+<l>Ein Riese, der von wilden Stromesschnellen</l>
+<l>Plötzlich umwirbelt wird und zitternd wankt.</l>
+<l>Ein Hirsch, den hundert Rüden laut umstellen,</l>
+<l>Ein Stolzer, den das Schicksal niederzankt,</l>
+<l style="tab1">Das ist der Ritter nun, ein Betteljunge,</l>
+<l style="tab1">Sein Wappenwolf zeigt über ihm die Zunge.</l>
+</lg>
+<lg xml:id="parInsel0301_105"><l>Wie die Geschichte weiter sich begeben,</l>
+<l>Ich las es nicht. Ob er zu Kreuz gekrochen?</l>
+<l>Ob er der Kirche schenkte Gut und Leben</l>
+<l>Und liess sich von den Pfaffen unterjochen?</l>
+<l>Und gab sein Wort, wenn auch mit Widerstreben?</l>
+<l>Ob ers gehalten hat? Ob ers gebrochen?</l>
+<l style="tab1">Oder ob er ein Thomas ist geblieben,</l>
+<l style="tab1">Das Alles fand ich nirgends aufgeschrieben.</l>
+</lg>
+<fw place="bottom_right" type="pageNum" n="31">31</fw>
+<pb n="3095" facs="Insel-03-01-01_n0032.jpg" />
+<lg xml:id="parInsel0301_106"><l>Halt, ich entdecke noch ein Supplementchen:</l>
+<l>Ein Bauernknabe sang wie Engel singen,</l>
+<l>Versteckt klangs lieblich durch ein Orgelblendchen,</l>
+<l>Die „Kerkherrn“ sind geschickt in solchen Dingen.</l>
+<l>Ja, so entsteht die Sage, das Legendchen,</l>
+<l>Und trägt die Poesie auf bunten Schwingen.</l>
+<l style="tab1">Im Kloster sitzt und lacht der reiche Abt:</l>
+<l style="tab1">Die Dummen haben wieder mal berappt.</l>
+</lg>
+</div>
+</div>
+<fw place="bottom_left" type="pageNum" n="32">32</fw>
+<pb n="3096" facs="Insel-03-01-01_n0033.jpg" />
+<div ana="mixed" resp="Weiß, Emil Rudolf">
+<caption style="centered">
+<lb/>Holzschnitt von <rs type="pers" key="Weiß, Emil Rudolf"><name type="illustrator">E. R. Weiss</name></rs>.
+</caption>
+<fw place="bottom_right" type="pageNum" n="33">33</fw>
+<pb n="3097" facs="Insel-03-01-01_n0034.jpg" />
+<pb n="3098" facs="Insel-03-01-01_n0035.jpg" />
+<figure resp="Weiß, Emil Rudolf" place="standalone" rend="size-75"/>
+<alt ana="Holzschnitt"/>
+</div>
+<fw place="bottom_right" type="pageNum" n="35">35</fw>
+<pb n="3099" facs="Insel-03-01-01_n0036.jpg" />
+<pb n="3100" facs="Insel-03-01-01_n0037.jpg" />
+<div ana="prose" resp="Heinse, Wilhelm; Schüddekopf, Carl">
+<head type="main" subtype="no_block">APHORISMEN</head> <byline subtype="no_block">VON <rs type="pers" key="Heinse, Wilhelm"><name type="author">WILHELM HEINSE</name></rs>/</byline>
+<lb /><head type="desc" subtype="no_block">(AUS TAGEBUECHERN VON <date type="range" from="1788" to="1790">1788—90</date>)/</head>
+<lb /><byline subtype="no_block">MITGETEILT VON <rs type="pers" key="Schüddekopf, Carl"><name type="editor">CARL SCHUEDDE
+<lb break="no" type="s" />KOPF</name></rs>.</byline>
+<div ana="prose">
+<p xml:id="parInsel0301_108">Den <date when="1788-02-17">17. Februar 1788</date>.</p>
+<p xml:id="parInsel0301_109"><hi rend="initialCapital">DER</hi> Grundtrieb <choice><reg>beim</reg> <orig>beym</orig></choice> Menschen ist gewiss
+<lb />Freude, Lust oder süsses Gefühl. Die Art aber
+<lb />es zu erreichen, ist verschieden. <hi rend="spaced">Macht,</hi>
+<lb />Gewalt, oder Kraft, Schönheit zu gemessen,
+<lb />geht allem andern voran. Dann kömmt
+<lb /><hi rend="spaced">Weisheit,</hi> oder Erfahrung mit Ueber
+<lb break="no" type="s" />legung, immer das höchste zu finden, und Sicherheit im Besitz
+<lb />zu erhalten. <hi rend="spaced">Liebe</hi> endlich ist der Genuss selbst, der allezeit
+<lb />mit Schöpfung verbunden <choice><reg>sein</reg> <orig>seyn</orig></choice> muss, wenn er der höchste <choice><reg>sein</reg> <orig>seyn</orig></choice>
+<lb />soll. Alles <choice><reg>dreies</reg> <orig>dreyes</orig></choice> <choice><reg>beisammen</reg> <orig>beysammen</orig></choice> gehört zur Vollkommenheit des
+<lb />Menschen; schier wie Zeichnung, Kolorit und Licht und Schat
+<lb break="no" type="s" />ten zu einem vollkommnen <choice><reg>Gemälde</reg> <orig>Gemählde</orig></choice>.</p>
+<p xml:id="parInsel0301_110">Gute Tafel, schöne Weiber und Gegenden, gute Gesellschaft,
+<lb />Künste und Wissenschaften <choice><reg>bei</reg> <orig>bey</orig></choice> Sicherheit von innen und aussen;
+<lb />darin das Glück des Menschen!</p>
+<p xml:id="parInsel0301_111">Die Musik hat das, was keine andre Kunst vermag: sie offen
+<lb break="no" type="s" />bart das innere Werden, das aller Sprache, und allem Ausdruck
+<lb />vorhergeht, und eben so die Gefühle nach der <choice><reg>Tat</reg> <orig>That</orig></choice>. Und im
+<lb />höchsten Leben der Schöpfung selbst steht sie keiner andern
+<lb />Kunst nach. Im Einzeln ist sie so mächtig, als im Zahlreichen;
+<lb />weder Poesie noch <choice><reg>Malerei</reg> <orig>Mahlerey</orig></choice> kann das übereinstimmende Gefühl
+<lb />einer Menge so stark ausdrücken. Hier ist <choice><reg>bei</reg> <orig>bey</orig></choice> jener das
+<lb />Wort zu willkürlich, als dass viele dasselbe treffen, brauchen
+<lb />sollten; und der Moment der <choice><reg>Malerei</reg> <orig>Mahlerey</orig></choice> hat zu wenig Dauer.</p>
+<fw place="bottom_right" type="pageNum" n="37">37</fw>
+<pb n="3101" facs="Insel-03-01-01_n0038.jpg" />
+<p xml:id="parInsel0301_112">Der Chor bleibt der Musik eigen und die Worte der Poesie
+<lb />zeigen sich nur wie Wellen im Sturm auf der Tiefe.</p>
+<p xml:id="parInsel0301_113">Zeichnung, Kolorit und Licht und Schatten ist das Werk tiefer
+<lb />lebendiger Empfindung. <choice><reg>Komposition</reg> <orig>Composizion</orig></choice> das Werk des Verstandes,
+<lb />der das Vergangne, Gegenwärtige und Zukünftige umfasst,
+<lb />und selbst ohne tiefe lebendige Empfindung nicht <choice><reg>sein</reg> <orig>seyn</orig></choice> kann.
+<lb /><choice><reg>Deswegen</reg> <orig>Desswegen</orig></choice> sind vollkommne Meisterstücke in den Künsten so
+<lb />selten. Vortrefliche einzelne Figuren findet man öfter; haltbare
+<lb /><choice><reg>Kompositionen</reg> <orig>Composizionen</orig></choice> weniger. <choice><reg>Komposition</reg> <orig>Composizion</orig></choice>, wo alles wahrschein
+<lb break="no" type="s" />lich und zugleich voll Leben und Schönheit wäre, geht fast
+<lb />über des Menschen Kräfte; und die bewundertsten klassischen
+<lb />Werke halten haarscharfe Prüfung nicht aus. Zum Glück ist
+<lb />die letztre das seltenste von allem.</p>
+<p xml:id="parInsel0301_114">Plato in seinem Jon beweist scherzhaft, dass ein guter Rapsodist
+<lb />alle Künste, Wissenschaften und Handwerke verstehen müsse,
+<lb />weil zum Exempel schon im Homer von allen Dinge vorkom
+<lb break="no" type="s" />men. Sein Rapsodist ist noch etwas mehr, als im Aristoteles;
+<lb />er hat das Talent der <choice><reg>Deklamation</reg> <orig>Declamazion</orig></choice>, und zugleich Gefühl und
+<lb />Phantasie des Dichters. Ein vollkommner Kunstrichter soll nach
+<lb />seiner Meinung, wenn man sie recht auslegt, mehr als der
+<lb />Dichter selbst wissen. Dieser wählt aus jeder Kunst und Wissen
+<lb break="no" type="s" />schaft nur das Stückchen, was er versteht und darstellen kann;
+<lb />der Kunstrichter aber darf sich nicht auf das <choice><reg>Ungefähr</reg> <orig>Ohngefehr</orig></choice> ver
+<lb break="no" type="s" />lassen, und muss das Ganze jeder kennen. Am Ende läuft alles
+<lb />darauf hinaus, der Dichter allein ist sein bester Richter; denn
+<lb />wie will ein andrer alles so genau wissen und verstehen und
+<lb />empfinden, was jener weiss, versteht, und gesehn und gehört
+<lb />hat!</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<fw place="bottom_left" type="pageNum" n="38">38</fw>
+<pb n="3102" facs="Insel-03-01-01_n0039.jpg" />
+<div ana="prose">
+<p xml:id="parInsel0301_115">Das Glück des Lebens besteht in der Abwechslung; die grösste
+<lb /><choice><reg>Mühseligkeit</reg> <orig>Mühseeligkeit</orig></choice> selbst wird dadurch zum Vergnügen. Immer
+<lb break="no" type="s" />währende <choice><reg>einerleie</reg> <orig>einerleye</orig></choice> Freude wird bald Pein. Der Urquell unsers
+<lb />Lebens will immer neue Formen; er behilft sich mit den
+<lb />albernsten Fabeln und <choice><reg>Märchen</reg> <orig>Mährchen</orig></choice>, wenn die Wirklichkeit um
+<lb />ihn stille steht.</p>
+<p xml:id="parInsel0301_116">Die Veränderungen, die Poesie, Philosophie und alles Ge
+<lb break="no" type="s" />schriebene und Gedruckte und Erzählte gewährt, sind die
+<lb />schwächsten, aber ersetzen durch das Häufige und Zahlreiche,
+<lb />was ihnen an Stärke abgeht.</p>
+<p xml:id="parInsel0301_117">Dann <choice><reg>kommt</reg> <orig>kömt</orig></choice> der Strahl des Lichts, <choice><reg>Bildhauerei</reg> <orig>Bildhauerey</orig></choice>, <choice><reg>Malerei</reg> <orig>Mahlerey</orig></choice>, Bau
+<lb break="no" type="s" />kunst fürs Auge.</p>
+<p xml:id="parInsel0301_118">Stärker wirkt die Luft durch Musik aufs Ohr.</p>
+<p xml:id="parInsel0301_119">Stärker noch der Geruch der Blumen des Frühlings.</p>
+<p xml:id="parInsel0301_120">Stärker Getränk und Speisen auf die Zunge, wozu noch das
+<lb />Wohlbehagen der Gesundheit kömt.</p>
+<p xml:id="parInsel0301_121">Die allerstärksten Veränderungen aber <choice><reg>gibt</reg> <orig>giebt</orig></choice> das Gefühl; je
+<lb />fester der Körper ist, worin es herrscht, desto entzückender
+<lb />werden sie. — — —</p>
+<p xml:id="parInsel0301_122">Harmonie und Abwechslung unter allen diesen Veränderungen,
+<lb />so viel unsre <choice><reg>Komposition</reg> <orig>Komposizion</orig></choice> vertragt: Das ist die Seeligkeit auf
+<lb />Erdboden.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_123">Der Fehler aller unsrer hohen und niedern Schulen ist das Zer
+<lb break="no" type="s" />stückeln der Wissenschaften: früh Morgens um 9 Uhr <choice><reg>dies</reg> <orig>diess</orig></choice>,
+<lb />um 10 Uhr das, um 11 Uhr jenes u. s. w. Dadurch kann nichts
+<lb />Ganz in einem Zug in die Seele kommen. Jeder geh in sich
+<lb />selbst zurück, wie er das, worin er Meister ist, gelernt hat; er
+<lb />wird finden, <choice><reg>wahrlich</reg> <orig>warlich</orig></choice> nicht so!</p>
+<p xml:id="parInsel0301_124">Dem Uebel ist nunmehr schwer abzuhelfen, da es überall ein
+<fw place="bottom_right" type="pageNum" n="39">39</fw>
+<pb n="3103" facs="Insel-03-01-01_n0040.jpg" />
+<lb break="no" type="s" />geführt ist. Die Meister geben ihre Lehren alle Stunden weis,
+<lb />und lassen sich so bezahlen. Der Sprachmeister geht diese
+<lb />Stunde dahin, die andre dorthin. Die Zöglinge würden gewiss
+<lb />mehr profitieren, wenn z. B. nur einen ganzen Morgen nach
+<lb />einander französisch, oder lateinisch gegeben würde.</p>
+<p xml:id="parInsel0301_126">Der andre Hauptfehler unsrer Erziehung ist, dass die Zöglinge
+<lb />mehr Worte, als Sachen lernen. Wer Mann und Weib noch
+<lb />nicht kennt, wie soll der Geschichte verstehn und Nutzen daraus
+<lb />ziehen? Wer noch nicht Meer, Gebirg und <choice><reg>Tal</reg> <orig>Thal</orig></choice>, Lauf von
+<lb />irgend einem grossen Strom, Ursprung der Quellen, noch keinen
+<lb />Zimmermann und Mauermeister arbeiten sah, wie will der
+<lb />Geographie, Reisebeschreibungen verstehen? Wer weder Mensch,
+<lb /><choice><reg>Tier</reg> <orig>Thier</orig></choice>, noch Pflanze kennt, wie will der <choice><reg>vortrefflich</reg> <orig>vortreflich</orig></choice> sprechen
+<lb />und schreiben lernen in irgend einer Sprache, wenn <foreign xml:lang="la"><hi rend="italicised">recte
+<lb />scribendi fons est sapere?</hi></foreign></p>
+<p xml:id="parInsel0301_127">Man soll Kinder lernen lassen, was sie lernen können. Das
+<lb />wichtigste ist Leibesübungen treiben, tanzen, schwimmen, laufen,
+<lb />balgen, hungern, dursten, Hitze und Frost ausstehen, wachen;
+<lb />überhaupt den Körper lenken und bilden, und mit der Seele
+<lb />Gewalt darüber bekommen.</p>
+<p xml:id="parInsel0301_128">Dann <choice><reg>kommt</reg> <orig>kömt</orig></choice> das äussere, die Natur um sie herum kennen lernen.
+<lb />Die Elemente, so viel sie davon verstehen können. Sonne,
+<lb />Mond, Sterne und Erdboden; und Wind und Wetter, Frühling,
+<lb />Sommer, Herbst und Winter, <choice><reg>Tiere</reg> <orig>Thiere</orig></choice>, Pflanzen und Steine.</p>
+<p xml:id="parInsel0301_129">Dann die Künste und Wissenschaften, die sich für sie schicken,
+<lb />als noch einmal <hi rend="spaced">Tanzkunst, Musik</hi> (Fechten, Reiten, exer
+<lb break="no" type="s" />zieren, marschieren,) <hi rend="spaced">Zeichnen</hi>. <choice><reg>Deutsche</reg> <orig>Teutsche</orig></choice> Sprache. Geo
+<lb break="no" type="s" />graphie von Deutschland, erst im Grossen, als Flüsse, Gebirge,
+<lb />Provinzen, Hauptstädte, mit Reisebeschreibungen. Dann Römi
+<lb break="no" type="s" />sche, dann Griechische Geschichte. (Ausländische Sprachen
+<fw place="bottom_left" type="pageNum" n="40">40</fw>
+<pb n="3104" facs="Insel-03-01-01_n0041.jpg" />
+<lb />würd ich platterdings nicht eher als im 11. Jahr anfangen.)
+<lb />Mathematik schon im siebenden.</p>
+<p xml:id="parInsel0301_131">Der dritte Hauptfehler ist, dass man die Kinder mit Stunden
+<lb />überhäuft. Man lässt ihnen keine Zeit, sich selbst zum Urtheilen
+<lb />anzugewöhnen, und erstickt allen Reiz und Trieb.</p>
+<p xml:id="parInsel0301_132">Die grösste Kunst der Erziehung ist die Triebe, ein <choice><reg>vortrefflicher</reg> <orig>vortreflicher</orig></choice>
+<lb />Mensch zu werden, zu verstärken, und so <choice><reg>bei</reg> <orig>bey</orig></choice> allem, was sie
+<lb />lernen sollen, als Tanzen, Musik machen, Zeichnen. Reiz und
+<lb />Trieb muss in gleichem Grade gehen.</p>
+<p xml:id="parInsel0301_133">Was Religion betriff: so darf man mit Kindern gar nicht räson
+<lb break="no" type="s" />niren, sondern sie müssen ihren Morgen- und Abendsegen beten,
+<lb />und in die Kirche gehen, nach Landsgebrauch. Metaphysik,
+<lb />und das schwerste derselben ist warlich nichts für sie. Und
+<lb />spotten über ältre sollen sie auch nicht; denn das macht sie
+<lb />eitel und naseweis. Am besten war es <choice><reg>freilich</reg> <orig>freylich</orig></choice>: so wenig als
+<lb />möglich von Religionsübungen; denn es bleiben doch bloss
+<lb />Worte für die Kleinen.</p>
+<p xml:id="parInsel0301_134">Das wichtigste für den Menschen überhaupt ist <choice><reg>Menschenkenntnis</reg> <orig>Menschenkennt
+<lb break="no" type="s" />niss</orig></choice>; denn der Mensch selbst bleibt doch der Hauptquell der
+<lb />Glückseeligkeit für Menschen. Kinder können sie platterdings
+<lb />nicht besser erlangen als <choice><reg>bei</reg> <orig>bey</orig></choice> andern Kindern, die die gleichen
+<lb />Bedürfnisse haben. Die ältern Menschen können sie noch nicht
+<lb />fassen. Und so muss es immer stufenweise fortgehen bis zur
+<lb />Vermählung. Wer das beste Weib aussuchen will, muss erst
+<lb />viele andre kennen <foreign xml:lang="la">pp</foreign>.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+ <div ana="prose">
+<p xml:id="parInsel0301_135">Ein Garten ist das Pflanzenreich, das ganze, im Dienste des
+<lb />Menschen.</p>
+<p xml:id="parInsel0301_136">Die Engländer schwärmen, wenn sie in ihren Gärten die Natur
+<lb />haben wollen, wie sie ist, sich selbst überlassen. Die Anarchie
+<fw place="bottom_right" type="pageNum" n="41">41</fw>
+<pb n="3105" facs="Insel-03-01-01_n0042.jpg" />
+<lb />kann hier eben so wenig statt finden, wie in der bürgerlichen
+<lb />Gesellschaft. Richardson affektiert so die Natur in seinen
+<lb />Romanen, und wird unerträglich langweilig. Alle Kunst geht
+<lb />auf Zweck für Menschen.</p>
+<p xml:id="parInsel0301_138">Die Franzosen in ihren alten Gärten waren Tyrannen, und
+<lb />machten die Bäume zu Krüppeln. Hirschfeld ist jedoch lächer
+<lb break="no" type="s" />lich, wenn er Alleen so haben will, wie die Bäume in Wäldern
+<lb />wachsen.</p>
+<p xml:id="parInsel0301_139">Die Natur im Dienst des Menschen braucht nie zur Unnatur
+<lb />zu werden. Die Scipionen waren edel und gross und herrlich,
+<lb />erhabne Menschen; und dienten doch dem Römischen Volke.
+<lb />Sully Heinrich dem Vierten; Türenne Ludwigen; Schwerin
+<lb />und Winterfeld und Ziethen dem grossen König Friedrich.</p>
+<p xml:id="parInsel0301_140">Man kann gleich an einem Garten sehen, ob der Besitzer ein
+<lb />Mark Aurel, Tyrann oder blosser Affe ist.</p>
+<p xml:id="parInsel0301_141">Man muss die Natur nehmen, so wie man sie vor sich hat;
+<lb />und dann zum Nutzen und Vergnügen der Edeln verschönern
+<lb />und brauchen.</p>
+ <p xml:id="parInsel0301_142">Alpen und Genferseen, und Rheinstürze <choice><reg>bei</reg> <orig>bey</orig></choice> Schaafhausen er
+<lb break="no" type="s" />schaffen wollen, wo sie nicht sind, ist ein kindisches Unter
+<lb break="no" type="s" />nehmen. Aber nichtsdestoweniger kann man Bäche rauschen
+<lb />lassen, wo sie nicht rauschen; Brunnen springen lassen, um die
+<lb />Luft zu erfrischen, ohne <choice><reg>Island</reg> <orig>Issland</orig></choice> gesehen zu haben, wo die
+<lb />Quellen von selbst springen; und die Pfirsich und Aprikosen
+<lb break="no" type="s" />bäume an die Wände ziehen, weil man sonst schlechte Früchte
+<lb />von ihnen haben würde.</p>
+<p xml:id="parInsel0301_143">Auch das erhebt den Menschen, dass die Natur ihm dienen
+<lb />muss; und ist gar kein schlecht Gefühl, wenn er nur ein guter
+<lb />und verständiger Herr ist.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<fw place="bottom_left" type="pageNum" n="42">42</fw>
+<pb n="3106" facs="Insel-03-01-01_n0043.jpg" />
+<div ana="prose">
+<p xml:id="parInsel0301_144">In jedem Staat sollte man <choice><reg>bei</reg> <orig>bey</orig></choice> der Regierung eine <choice><reg>Oppositionspartei</reg> <orig>Oppositions
+<lb break="no" type="s" />parthey</orig></choice> haben; so wie sie schon in jedem Menschen für sich
+<lb /><choice><reg>sein</reg> <orig>seyn</orig></choice> sollte. Das <foreign xml:lang="la"><hi rend="italicised">pro</hi></foreign> und <foreign xml:lang="la"><hi rend="italicised">contra</hi></foreign> überall, scharf empfunden und
+<lb />überlegt, gibt das Resultat Verstand erst. <choice><reg>Deswegen</reg> <orig>Desswegen</orig></choice> ists gut,
+<lb />dass ein Fürst mehrere Favoriten hat, die sich einander neiden.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_145">Die Liebe, weit mehr als alle andre Leidenschaften, ist die
+<lb />grösste Feindin der Gerechtigkeit, und überhaupt Vernunft.
+<lb />Nicht allein die Liebe zu Weibern, sondern eben so die Liebe
+<lb />zu Kindern. Exempel: Mark Aurel für den Commodus; Sept.
+<lb />Sever für den Caracalla.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_146">Die neuen Ideen des Genies erzeugen sich von selbst in der
+<lb />Seele durch ein unbegreifliches Ohngefahr, wie die Welt mit
+<lb />allen ihren schönen Formen in Gott entstanden <choice><reg>sein</reg> <orig>seyn</orig></choice> muss.
+<lb />Wenigstens kann, was den allerersten Ursprung betrift, tiefer
+<lb />keine Metaphysik. Die verborgne Gottheit wird nirgends
+<lb />strahlender sichtbar, als <choice><reg>bei</reg> <orig>bey</orig></choice> den erhabnen <choice><reg>Produkten</reg> <orig>Producten</orig></choice> des
+<lb />menschlichen Geistes. Wie der Blitz am Himmel sich ent
+<lb break="no" type="s" />zündet, und glänzend das Wetter durchflammt: so wird der
+<lb />neue Gedanke; und oft schlägt er ein, und hinterlässt dauernde
+<lb />Folgen seines <choice><reg>Daseins</reg> <orig>Daseyns</orig></choice>.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_147">Die deutsche Geschichte ist ein Archipelagus von Geschichte;
+<lb />man findet da keine grosse Einheit, woran man sich halten
+<lb />könnte. Ein schönes Ganzes ist da schwerlich herauszubringen;
+<lb />sie ist ausserdem noch am schwersten zu schreiben unter allen
+<lb />Geschichten, wenn man auch nur einigermassen ein Ganzes
+<lb />machen will.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<fw place="bottom_right" type="pageNum" n="43">43</fw>
+<pb n="3107" facs="Insel-03-01-01_n0044.jpg" />
+<div ana="prose">
+<p xml:id="parInsel0301_148">Virtuosen in verschiednen Künsten sind es bloss dadurch ge
+<lb break="no" type="s" />worden, dass man sie in ihrer Jugend davon abhalten wollte;
+<lb />so natürlich ist <choice><reg>Freiheit</reg> <orig>Freyheit</orig></choice> und Liebe zu eigner <choice><reg>Tat</reg> <orig>That</orig></choice>, als wovon
+<lb />man allein Verdienst hat, dem Menschen; und so sehr reizt ihn
+<lb />alles Gegenstreben. Und so wird die beste Erziehung oft die
+<lb />schlechteste, und die schlechte gut; das Kind <choice><reg>tut</reg> <orig>thut</orig></choice> gerade das,
+<lb />was die letztere verbietet, wenn es eine volle Empfindung und
+<lb />Stärke zu denken hat; <choice><reg>tut</reg> <orig>thut</orig></choice>, was wahrhaftig Vergnügen bringt.
+<lb />(Händel <foreign xml:lang="la">pp.</foreign> Sterkel.)</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_149">Der verschiedne Geschmack in der Musik zu verschiednen Zeiten
+<lb />ist auffallend; vor hundert Jahren scheinen die Leute ganz andre
+<lb />Ohren gehabt zu haben. Gewohnheit, und Hang der Seele,
+<lb />immer in neue Formen sich zu verwandeln, kann es allein
+<lb />erklären. Jedoch werden die <choice><reg>Akkorde</reg> <orig>Ackorde</orig></choice> der Harmonie immer
+<lb />dieselbe Empfindung erregen; nur Melodie verändert sich.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_150">Die christliche Religion ist eine Mönchs- und Nonnenreligion,
+<lb />die von der Wurzel aus nicht dazu gemacht ist, je allgemein zu
+<lb />werden, so wenig je Quäker und Anabaptisten allgemein werden
+<lb />können. Sie lehrt einen Abscheu vor allen sinnlichen Ver
+<lb break="no" type="s" />gnügungen und Zeitgeschäften, die Menschen sollen nie hier,
+  <lb />sondern immer jenseit des Grabes zu Hause <choice><reg>sein</reg><orig>seyn</orig></choice>, verdammt die
+<lb />edelsten, nicht allein unter den alten Griechen und Römern,
+<lb />sondern noch vielmehr unter ihren Anhängern, die nicht den
+<lb />Glauben an ihre so genannten übernatürlichen Wahrheiten
+<lb />haben.</p>
+<p xml:id="parInsel0301_151">Man hat sie also modifiziert, damit sie noch <choice><reg>einigermassen</reg> <orig>einigermaassen</orig></choice> statt
+<lb />haben könne. Und sieht durch die Finger, wenn ein schöner
+<fw place="bottom_left" type="pageNum" n="44">44</fw>
+<pb n="3108" facs="Insel-03-01-01_n0045.jpg" />
+<lb />kräftiger junger Mensch, oder eine reizende Jungfrau der Liebe
+<lb />gemessen, ein Mann voll Verstand und Klugheit Minister, und
+<lb />ein entschlossner tapfrer schlauer Mann General wird.</p>
+<p rend="indent" xml:id="parInsel0301_153">Ihre Entstehung und schnelle Ausbreitung <choice><reg>kommt</reg> <orig>kömmt</orig></choice> vom Druck
+<lb />der Niedern, und leichten Art sich mitzutheilen in der da
+<lb break="no" type="s" />maligen Römischen Monarchie. Die glänzende Lehre der Juden
+<lb />von der Einheit Gottes, in dem die ganze Natur lebt und
+<lb />schwebt, dunkel vorgetragen, dass man nicht bestimmt, ob
+<lb />Mensch und <choice><reg>Tier</reg> <orig>Thier</orig></choice>, Vogel und Fisch, Metall und Baum und
+<lb />Gras auch von seinem Wesen, und bloss Form desselben sind,
+<lb />oder ob dieses Einzelne von andern Elementen der Materie ist,
+<lb />ewig wie er selbst, die ihre eigne Kraft, ihr eigen Leben haben,
+<lb />jedoch ohne den Namen Gottheit, verschiedene Gottheit von
+<lb />der höchsten zu verdienen, wie die Griechen glaubten; und da
+<lb break="no" type="s" /><choice><reg>bei</reg> <orig>bey</orig></choice> die Lehre von der Unsterblichkeit der Seele, und künftigen
+<lb />Strafen und Belohnungen, wovon jene für Herrscher und Unter
+<lb break="no" type="s" />drücker, diese für ihre Anhänger waren, machten die neue
+<lb />Illumination aus. Jedoch nur anfänglich; denn die Griechen in
+<lb />Alexandrien und Syrien brachten bald noch mehr <choice><reg>Geheimnis</reg> <orig>Geheimniss</orig></choice>
+<lb />hinein; bis endlich die völlige Hierarchie fertig ward.</p>
+<p xml:id="parInsel0301_154">Die Einheit Gottes wird geradezu ohne Fernern Beweis gelehrt;
+<lb />und so die Unsterblichkeit der Seele; und so ohne fernem Be
+<lb break="no" type="s" />weis die strenge, man darf wohl sagen, unnatürliche Moral, die
+<lb />so erhaben ist, dass man wirklich kein Fleisch und Blut, und
+<lb />kein Bedürfniss sich zu bewegen und mit andern zu beschäftigen
+<lb /><choice><reg>dabei</reg> <orig>dabey</orig></choice> haben darf.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_155">In einer vortreflichen bürgerlichen Gesellschaft muss immer
+<lb />eins auf das andre lauern, wie in der grossen Republik der
+<lb />Natur ein Geschöpf auf das andre lauert. <choice><reg>Dies</reg> <orig>Diess</orig></choice> treibt am
+<fw place="bottom_right" type="pageNum" n="45">45</fw>
+<pb n="3109" facs="Insel-03-01-01_n0046.jpg" />
+<lb />mächtigsten zur Vollkommenheit. Lykurg führte diesen Wett
+<lb break="no" type="s" />eifer in Sparta mit seinen <choice><reg>dreihundert</reg> <orig>dreyhundert</orig></choice> jungen Rittern ein, die
+<lb />die <choice><reg>dreihundert</reg> <orig>dreyhundert</orig></choice> geschicktesten Jünglinge waren: die andern
+<lb />suchten diese hernach immer auf einer schlechten <choice><reg>Tat</reg> <orig>That</orig></choice> zu er
+<lb break="no" type="s" />wischen; und diese bestrebten sich mit allem Eifer, den Vorzug
+<lb />zu verdienen. Lange sichre Ruhe taugt nichts überall.</p>
+<p xml:id="parInsel0301_157">Der schnellste Vogel verlernt lange in einen engen <choice><reg>Käfig</reg> <orig>Käfich</orig></choice> ein
+<lb break="no" type="s" />geschlossen das Fliegen. So verlieren die glücklichst <choice><reg>gebornen</reg> <orig>gebohrnen</orig></choice>
+<lb />Menschen in der <choice><reg>Sklaverei</reg> <orig>Sklaverey</orig></choice> ihre Fähigkeiten. Wichtig <choice><reg>bei</reg> <orig>bey</orig></choice> der
+<lb />Erziehung!</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+ <div ana="prose">
+<p xml:id="parInsel0301_158">Hofnung ist das Glück der Jugend, die süsseste, einer zärtlichen
+<lb />theuern Geliebten. Mit dem Genuss der Geliebten macht das
+<lb />Glück des Lebens die <choice><reg>Hoffnung</reg> <orig>Hofnung</orig></choice> guter Kinder. Und mit den
+<lb />Kindern keimt und grünt und blüht die <choice><reg>Hoffnung</reg> <orig>Hofnung</orig></choice> der Jugend
+<lb />wieder auf; und so gehts fort in Kindeskindern und weiter.
+<lb />Mann und Weib von vierzig bis fünfzig Jahren, die keine
+<lb />Kinder haben, sind und werden durch nichts recht herzlich
+<lb />glücklich. Blosser Verstand, <choice><reg>wobei</reg> <orig>wobey</orig></choice> der Körper nicht mit ins
+<lb />Spiel <choice><reg>kommt</reg> <orig>kömt</orig></choice>, gewährt seichte Freuden. Verstand und Körper,
+<lb />wo kein Zeugen, kein Wiederwerden unsers Selbst ist, nur
+<lb />kurze; als Essen und Trinken ohne Zweck, Reichthümer, Ehre
+<lb />ohne Zweck. Aristoteles hat Recht: <choice><reg>Beischlaf</reg> <orig>Beyschlaf</orig></choice>, Begattung ist
+<lb />die Bestimmung alles Lebendigen.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_159">Die <choice><reg>Produkte</reg> <orig>Producte</orig></choice> der Kunst müssen in Deutschland wie das Un
+<lb break="no" type="s" />kraut wachsen; da ist keine Pflege und Wartung. Sie sehen
+<lb />auch meistens darnach aus; denn <choice><reg>bei</reg> <orig>bey</orig></choice> keinem Volke, das klassi
+<lb break="no" type="s" />sche <choice><reg>Literatur</reg> <orig>Litteratur</orig></choice> hat, ward so plattes Zeug ausgeheckt. Sie
+<lb />gehen da selten ins wirkliche Leben über. Das, was man <choice><reg>bei</reg> <orig>bey</orig></choice>
+<fw place="bottom_left" type="pageNum" n="46">46</fw>
+<pb n="3110" facs="Insel-03-01-01_n0047.jpg" />
+<lb />uns gute Gesellschaft nennt, der Hof und der Adel, und die
+<lb />Gelehrten selbst, die sie alle wie Frühlingssonne erziehen und
+<lb />zur Reife bringen sollten, bekümmert sich wenig um sie, be
+<lb break="no" type="s" />trachtet sie als unnütz, blossen Zeitvertreib, und hat sie niemals
+<lb />zur eigentlichen Beschäftigung gemacht, um ächten, guten Ge
+<lb break="no" type="s" />schmack für sie zu gewinnen. Für alle Art von Schönheit in
+<lb />der Natur sind wir unwissend und platterdings Barbaren. Es
+<lb />scheint, dass eine Grenzscheide für Poesie und alle bildende
+<lb />Künste gezogen wäre, wo die Sprachen aufhören, die von der
+<lb />lateinischen abstammen. Klima und Regierung ist ihnen da
+<lb />zuwider.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_161">Keine Leiden dulden, wo nicht zuversichtliche höhere Freuden
+<lb />dadurch entstehen, ist der göttlichste Trieb in der ganzen Natur;
+<lb />denn das göttliche ist reines zartes Wesen in Lustgefühlen.</p>
+<p xml:id="parInsel0301_162">Eine alte Religion kann nur durch neue <choice><reg>Sekten</reg> <orig>Secten</orig></choice> über den Haufen
+<lb />geworfen werden. Und wenn Philosophie regieren will über
+<lb />sie, muss sie selbst zur <choice><reg>Sekte</reg> <orig>Secte</orig></choice> werden.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_163">Ein <choice><reg>echter</reg> <orig>ächter</orig></choice> Einsiedler muss, so viel möglich einem Menschen,
+<lb />gleich <choice><reg>sein</reg> <orig>seyn</orig></choice> Gotte, der sich selbst genug ist, und seine Glück
+<lb break="no" type="s" />seligkeit finden in den grossen Massen der Natur, fern von den
+<lb />kleinlichen Leidenschaften der Gesellschaft; muss seine Mensch
+<lb break="no" type="s" />heit ausgezogen haben, und mit tiefer Empfindung der Reihe
+<lb />der organischen Formen der Natur immer in erhabnen Be
+<lb break="no" type="s" />trachtungen schweben. Vor <choice><reg>fünfzig</reg> <orig>funfzig</orig></choice> Jahren kann da schwerlich
+<lb />einer hingelangen.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_164">Das mächtigste und sinnlichste, was wir auf festem Lande
+<lb />haben, ist ein Sturmwind. Und so hat der November und <choice><reg>Dezember</reg> <orig>De
+<fw place="bottom_right" type="pageNum" n="47">47</fw>
+<pb n="3111" facs="Insel-03-01-01_n0048.jpg" />
+<lb break="no" type="s" />cember</orig></choice>, die traurigsten Monate, auch seine hohe Naturfreuden.
+<lb />Am Ufer der Meere besonders.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_166">Unsre Häuser und <choice><reg>Paläste</reg> <orig>Palläste</orig></choice> ahmen Berge nach mit Grotten. Die
+<lb />schönste Form der Dächer soll pyramidenartig <choice><reg>sein</reg> <orig>seyn</orig></choice>, wie es die
+<lb />natürlichste der <choice><reg>Gebirge</reg> <orig>Gebürge</orig></choice> ist. Die verhackte Mansardische ist
+<lb />also hässlich.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_167">Auch die besten Dichter sind doch weiter nichts als Puppen
+<lb break="no" type="s" />spieler, die mit ihrer einzigen Stimme die Stimmen aller ihrer
+<lb />Personen nachmachen, und mit ihren zehn Fingern deren Arme
+<lb />und Beine bewegen. Der gefällt immer am besten, der für sich
+<lb />eine reine und volle Stimme und Herz und Kopf hat, und in
+<lb />der Hauptperson sich selbst darstellt. Jedes Porträt, auch das
+<lb /><choice><reg>vortrefflichste</reg> <orig>vortreflichste</orig></choice>, bleibt ein unvollkommnes Ding, dems am eignen
+<lb />Leben fehlt. <choice><reg>Molière</reg> <orig>Moliere</orig></choice> ist in seinen Meisterstücken immer die
+<lb />Hauptperson, und macht sich über die <choice><reg>Porträts</reg> <orig>Porträte</orig></choice> lustig.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_168">Die eigentliche wahre Liebe ist allein der Drang mit einer
+<lb />Person vom andern Geschlecht ein Kind zeugen zu wollen; und
+<lb />dauert ihrer Natur nach so lang, bis das Kind <choice><reg>geboren</reg> <orig>gebohren</orig></choice> ist,
+<lb />und als es den Eltern Freude macht. Wenn man unsre Helden
+<lb break="no" type="s" />gedichte, von den Griechischen an, unsre Schauspiele und Ro
+<lb break="no" type="s" />manen liest: so findet man diese Leidenschaft fast nie in ihrer
+<lb />Fülle. Alles ist darinnen gewissermassen nur Vorspiel dazu, ein
+<lb />leeres Wortgeklingel, dem Leser und Zuhörer ihr eigen Gefühl
+<lb /><choice><reg>belegeni</reg> <orig>beylegen</orig></choice>, welches nicht darinnen ist. <choice><reg>Bei</reg> <orig>Bey</orig></choice> der Liebe des Paris
+<lb />zur Helena, <choice><reg>bei</reg> <orig>bey</orig></choice> der des Aeneas zur Dido, des Rinald zur Ar
+<lb break="no" type="s" />mida, und fast allen Theaterspielen <choice><reg>kommt</reg> <orig>kömt</orig></choice> von Kindern selbst
+<lb />und was sich darauf bezöge gar nichts vor. Diese Leidenschaft,
+<fw place="bottom_left" type="pageNum" n="48">48</fw>
+<pb n="3112" facs="Insel-03-01-01_n0049.jpg" />
+<lb />so viele Millonenmal sie auch schon dargestellt worden ist, hat
+<lb />also noch in ihrer Tiefe volle Neuheit für einen Künstler; volle
+<lb />und manigfaltige Neuheit. (Im Ardinghello ist sie wahr und
+<lb />rein hervorgeschöpft, bis auf die Vatergefühle und Mutterge
+<lb break="no" type="s" />fühle, wozu der Zeitraum zu kurz war; <choice><reg>bei</reg> <orig>bey</orig></choice> der Lucinde sind
+<lb />sie nur mit wenig Worten angegeben.)</p>
+<p xml:id="parInsel0301_170">Alles andre, was noch <choice><reg>bei</reg> <orig>bey</orig></choice> uns den Namen Liebe führt, ist
+<lb />Freundschaft, Geselligkeit, Wollust; welche letztre selbst mit
+<lb />dem höchsten Reiz einer Ninon von achtzehn Jahren, einer
+<lb />Lais und Phryne, eines Alkibiades ein blosses Jucken der
+<lb />Zeugungsglieder und Spiel ist, gegen das Göttliche dieser
+<lb />Leidenschaft.</p>
+<p xml:id="parInsel0301_171">Wenn ein Dichter ein Mädchen der Liebe schildern will: so
+<lb /><choice><reg>kommt</reg> <orig>kömmt</orig></choice> es also warlich wenig darauf an, ob es kleine Füsse,
+<lb />lange Haare u. s. w. hat, sondern ob der Bau ihres Körpers
+<lb /><choice><reg>vortrefflich</reg> <orig>vortreflich</orig></choice> ist, gesunde und starke Kinder zu empfangen und
+<lb />gebähren, ob ihre Brüste kräftig sind, sie zu stillen, ihre Augen
+<lb />und Lippen gutherzig aussehen, alles Ungemach der ersten Er
+<lb break="no" type="s" />ziehung zärtlich auf sich zu nehmen, ob sie stark genug ist, die
+<lb />Geburtsschmerzen auszuhalten.</p>
+<p xml:id="parInsel0301_172">Nach diesen Regeln, die doch wohl die einzigen wahren sind,
+<lb />prüfe man nun einmal die <choice><reg>Schreibereien</reg> <orig>Schreibereyen</orig></choice> unsrer Dichter, und
+<lb />man wird sich wundern, wie wenig Ahndung sie davon hatten,
+<lb />da sie doch so nah vor Augen liegen. Selbst Werther scheint
+<lb /><choice><reg>bei</reg> <orig>bey</orig></choice> seiner Lotte nur das zu lieben, dass alles so leicht von ihr
+<lb />gefasst wird, was er spricht; und Wielands Danae ist nun gar
+<lb />zu sehr gemachtes Ding, und hat auch nicht einen Zug von
+<lb />Natur.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_173">Wenn man den Vollmond in einer heitern Sommernacht im
+<fw place="bottom_right" type="pageNum" n="49">49</fw>
+<pb n="3113" facs="Insel-03-01-01_n0050.jpg" />
+<lb />schönen klaren Rhein sich spiegeln sieht, und denkt, dass die
+<lb />Welt ewig so schön für uns ist: so entzückt das Wesen sein
+<lb /><choice><reg>Dasein</reg> <orig>Daseyn</orig></choice>.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_175">In jedem Kunstwerke sind Unwahrscheinlichkeiten; weil in der
+<lb />Natur kein Ganzes so rund und rein und menschlich klein da
+<lb />ist. Und wenn es auch da wäre: so können es unsre Dar
+<lb break="no" type="s" />stellungsmittel nicht fassen; sie sind zu gering und einseitig.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_176">Lass edle Leidenschaften mit deinem Herzen kämpfen, wie ein
+<lb />fruchtbarer Süd oder Ost mit dem hellen klaren tiefen Rhein
+<lb />spielt, und seine Wellen an die schönen Ufer wirft. In unauf
+<lb break="no" type="s" />haltbarer Majestät strömt er <choice><reg>dabei</reg> <orig>dabey</orig></choice> seinen ewigen Zug durch
+<lb />alle Felsen und Traubenreiche Berge.</p>
+</div>
+<milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_177">Mir schlug das Herz in heiliger Lust, wie <choice><reg>beim</reg> <orig>beym</orig></choice> Erwachen im
+<lb /><choice><reg>Mai</reg><orig>May</orig></choice>, wenn der Morgenstern zwischen rosigen <choice><reg>Tauwölkchen</reg> <orig>Thauwölkchen</orig></choice>
+<lb />am heitern Himmel aufsteigt mit süssen Strahlen und bald im
+<lb />Lichtmeer der göttlichen Sonne sich verliert.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_178">Die Morgen und Abende sind so schön für die Landschaft
+<lb />wegen der starken Schatten; die Formen springen hervor durch
+<lb />den Kontrast.</p>
+<p xml:id="parInsel0301_179">Hoffreundschaft ist wie verrätherisches nordisches Frühlings
+<lb break="no" type="s" />wetter; erst einschmeichelnd, dass Blumen und Blüthen hervor
+<lb break="no" type="s" />kommen, dann in einer Nacht und Stunde der kalte Todes
+<lb break="no" type="s" />frost. Ihr edlern Pflanzen und Bäume <choice><reg>dies</reg> <orig>diess</orig></choice> ist kein Boden für
+<lb />euch.</p>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<div ana="prose">
+<p xml:id="parInsel0301_180">Es hält erstaunlich schwer, bis sich auch der beste Kopf von
+<fw place="bottom_left" type="pageNum" n="50">50</fw>
+<pb n="3114" facs="Insel-03-01-01_n0051.jpg" />
+<lb />der albernsten Gewohnheit los macht: geschweige eine Gesell
+<lb break="no" type="s" />schaft, ein ganzer Staat.</p>
+<p xml:id="parInsel0301_182">Die christliche Religion, so wie sie jetzt ist, ist weiter nichts,
+<lb />als eine Gewohnheit, <choice><reg>wobei</reg> <orig>wobey</orig></choice> sich die Schmarotzer und Müssig
+<lb break="no" type="s" />gänger der bürgerlichen Gesellschaft viele Jahrhunderte lang
+<lb />ganz <choice><reg>vortrefflich</reg> <orig>vortreflich</orig></choice> wohl befunden haben. So lange man ihnen
+<lb />die Nahrung nicht <choice><reg>wegnimmt</reg> <orig>wegnimt</orig></choice>: werden sie sie immer aus Inter
+<lb break="no" type="s" />esse gegen die klarste Ueberzeugung vertheidigen. So weit
+<lb />haben sie es noch nicht kommen lassen, dass man den offen
+<lb break="no" type="s" />baren Grundsatz erkannt hätte: jeder <choice><reg>freie</reg> <orig>freye</orig></choice> Staat habe das Recht:
+<lb />sie zu prüfen, zu verwerfen, und eine andre einzuführen. Die
+<lb />französische <choice><reg>Nationalversammlung</reg> <orig>Nazionalversammlung</orig></choice> hat die Sache <choice><reg>beim</reg> <orig>beym</orig></choice> rechten
+<lb />Fleck angegriffen. Erst haben sie der Geistlichkeit ihre Güter
+<lb />genommen; nach zehn Jahren vielleicht macht man einmal die
+<lb />Motion, ob es nicht eine vernünftigere gäbe; ob die ersten
+<lb />Geister unter den Menschen nicht besser darüber urtheilen
+<lb />könnten, als Juden und Handwerksburschen, von denen sie auf
+<lb />uns gekommen ist. Und nach andern zehn Jahren denkt man
+<lb />vielleicht von ihr wie jetzt von Hexen und Gespenstern.</p>
+</div>
+<div ana="prose" type="editorialStatement">
+<p xml:id="parInsel0301_183" style="centered">(<hi rend="spaced">Fortsetzung folgt im nächsten Heft</hi>.)</p>
+</div>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<fw place="bottom_right" type="pageNum" n="51">51</fw>
+<pb n="3115" facs="Insel-03-01-01_n0052.jpg" />
+<div ana="mixed" resp="Kunisada, Utagawa">
+<caption style="centered">
+<lb/>Tuschezeichnung von <rs type="pers" key="Kunisada, Utagawa"><name type="illustrator">Kunisada</name></rs>. (Verkleinerte Wiedergabe eines
+<lb />einfarbigen Probedruckes zu einem mehrfarbigen Holzschnitte.)
+</caption>
+<fw place="bottom_left" type="pageNum" n="52">52</fw>
+<pb n="3116" facs="Insel-03-01-01_n0053.jpg" />
+<figure resp="Kunisada, Utagawa" place="standalone" rend="size-75">
+<alt ana="Tuschezeichnung"/>
+<p xml:id="parInsel0301_183a"><foreign xml:lang="ja"><gap reason="illegible" extent="words"/></foreign></p>
+</figure>
+</div>
+<fw place="bottom_right" type="pageNum" n="53">53</fw>
+<pb n="3117" facs="Insel-03-01-01_n0054.jpg" />
+<pb n="3118" facs="Insel-03-01-01_n0055.jpg" />
+<div ana="verse" resp="Bierbaum, Otto Julius">
+<head type="main" subtype="no_block">DREI BRAEUTIGAMS-GEDICHTE</head><byline subtype="no_block">/ VON
+<lb /><rs type="pers" key="Bierbaum, Otto Julius"><name type="author">OTTO JULIUS BIERBAUM</name></rs>.</byline>
+<div ana="verse">
+<head type="enum" style="centered">I.</head>
+<lb /><head type="main" style="centered">Devotionale.</head>
+<lg xml:id="parInsel0301_185" style="tab2"><l><hi rend="initialCapital">SCHOENE</hi> Du, Erbarmerin,</l>
+<l>Weil mir Deine Augen lachen,</l>
+<l>Nimm mein Lied Leid in Gnaden hin, —</l>
+<l>Schöne Du, Erbarmerin.</l>
+</lg>
+<lg xml:id="parInsel0301_186" style="tab2"><l>Nimm mein Herz in Deine Hand,</l>
+<l>Wieg mein Leid in Trost und Träume,</l>
+<l>Schöne, himmelhergesandt,</l>
+<l>Nimm mein Herz in Deine Hand.</l>
+</lg>
+<lg xml:id="parInsel0301_187" style="tab2"><l>Alles wird dann ruhig sein,</l>
+<l>Denn die Heimat ist gefunden,</l>
+<l>Kehrt mein Herz in Deinem ein, —</l>
+<l>Alles wird dann ruhig sein.</l>
+</lg>
+<p xml:id="parInsel0301_188"><hi rend="spaced">St</hi>. <hi rend="spaced">Jon im Unter-Engadin,</hi> <date when="1901-07-18">18. Juli 1901</date>.</p>
+</div>
+<div ana="verse">
+<head type="enum" style="centered">II.</head>
+<lb /><head type="main" style="centered">Glück.</head>
+<lg xml:id="parInsel0301_189" style="tab2"><l><hi rend="initialCapital">ICH</hi> bin so voll von Liebe,</l>
+<l>Wie die Traube ist voll von Süsse,</l>
+<l>Mein Herz ist wie im Sommer</l>
+<l>Der volle Apfelbaum.</l>
+</lg>
+<lg xml:id="parInsel0301_190" style="tab2"><l>Ich gehe stille Wege</l>
+<l>Mit ruhigem Gemüte,</l>
+<l>Der hohe blaue Himmel</l>
+<l>Ist mir kein leerer Raum.</l>
+</lg>
+<fw place="bottom_right" type="pageNum" n="55">55</fw>
+<pb n="3119" facs="Insel-03-01-01_n0056.jpg" />
+<lg xml:id="parInsel0301_191" style="tab2"><l>Ich bin mit allem Leben</l>
+<l>Verwurzelt und verwachsen,</l>
+<l>Die Sonne ist meine Mutter,</l>
+<l>Gott ist mein schönster Traum.</l>
+</lg>
+<p xml:id="parInsel0301_192"><hi rend="spaced">St</hi>. <hi rend="spaced">Jon im Unter-Engadin,</hi> <date when="1901-07-19">19. Juli 1901</date>.</p>
+</div>
+<div ana="verse">
+<head type="enum" style="centered">III.</head>
+<lb /><head type="main" style="centered">Zuversicht.</head>
+<lg xml:id="parInsel0301_193" style="tab2"><l><hi rend="initialCapital">DICH</hi> zu lieben, das wird Ruhe sein,</l>
+<l>Hand in Hand, getrost und ohne Bangen;</l>
+<l>Kein Verzagen —: Glauben; kein Verlangen —:</l>
+<l>Frucht und Friede, Freiheit und Verein.</l>
+</lg>
+<lg xml:id="parInsel0301_194" style="tab2"><l>Aber Lust wird in der Ruhe sein,</l>
+<l>Sommerlust, ein Schauen und Geniessen, —</l>
+<l>Jene Lust der windbewegten Wiesen,</l>
+<l>Die voll Blumen sind und still gedeihn.</l>
+</lg>
+<p xml:id="parInsel0301_195"><hi rend="spaced">Ragatz</hi>, <date when="1901-08-07">7. August 1901</date>.</p>
+</div>
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object" />
+<fw place="bottom_left" type="pageNum" n="56">56</fw>
+<pb n="3120" facs="Insel-03-01-01_n0057.jpg" />
+<div ana="prose"> 
+<head type="main" subtype="no_block">VIER GROTESKEN</head><byline subtype="no_block">/ VON <rs type="pers" key="Blei, Franz"><name type="author">FRANZ BLEI</name></rs>.</byline>
+<div ana="prose" type="chapter">
+<head type="enum" subtype="no_block">III.</head> <head type="main" subtype="no_block">PRINZ HYPOLIT.</head>
+<p xml:id="parInsel0301_196"><hi rend="initialCapital">AN</hi> dem Tage, da der Prinz 60 Jahre alt ge
+<lb break="no" type="s" />worden war, schrieb er einem Freunde, der
+<lb />ihm gratuliert hatte, zu einigen Dankworten
+<lb />auch dieses: „Als ich noch jung war, freute
+<lb />ich mich auf das Alter, darauf, dass dann
+<lb />doch so manches vorbei sein müsste, was
+<lb />die Jugend beschwerlich macht und man zu dieser geruhigen
+<lb />Einsicht in die Dinge des Lebens käme, die nicht tröstet, weil
+<lb />man keine schmerzenden Erfahrungen kennt, die aber <choice><reg>wohltut</reg> <orig>wohlthut</orig></choice>
+<lb />wie ein laues Bad nach einem heissen Jagdritt. Und wie sonder
+<lb break="no" type="s" />bar: nun, da ich alt werde, muss ich immer öfter meiner Jugend
+<lb />nachdenken und wie sich da voll verborgenen Sinnes alles fügte,
+<lb />was mir damals zumeist ohne Sinn und Bezug erschienen war.
+<lb />So will das ordnende Alter auch die vergangne Zeit ordnen,
+<lb />die doch in Keimen anlegte, was nun zu kurieuser später Frucht
+<lb />gedieh“. Prinz Hypolit war 70 als er ein Leben beschloss, von
+<lb />dem die Zeitungen in den kleinen Nekrologen nicht mehr
+<lb />zu sagen wussten als dass es das eines Sonderlings gewesen sei,
+<lb />wofür man auch dieses als Beweis erzählte, dass der alte Prinz
+<lb />im Winter den Paletot verschmähte und dafür zwei Paar Bein
+<lb break="no" type="s" />kleider trug, deren eines er sich vom Diener im Vorzimmer
+<lb />ausziehen liess, wenn er zu Besuch kam. Wohl, das Leben des
+<lb />Prinzen entbehrte jenes Reichtums an äusseren Geschehnissen,
+<lb />welche die Freude des populären Biographen ist, und doch war es
+<lb />in seiner Art bedeutungsvoller und wirkungsreicher als das vieler,
+<lb />auf deren <choice><reg>Taten</reg> <orig>Thatem</orig></choice> und Katastrophen man die Mühe umfangreicher
+<lb />Bücher verschwendet. Doch unsere Zeit ist so gut geworden,
+<fw place="bottom_right" type="pageNum" n="57">57</fw>
+<pb n="3121" facs="Insel-03-01-01_n0058.jpg" />
+<lb />dass das Leben des Prinzen schon eine Legende ist und es nicht
+<lb />mehr als das besondere ansehen kann, welches es zur Zeit, da die
+<lb />Oeffentlichkeit des Prinzen eine grössere war, wohl gewesen ist.
+<lb />— Es liess mich die Lust nicht, ein Porträt des Prinzen Hypolit
+<lb />zu versuchen, von dem ich wünschen möchte, es entspräche seine
+<lb />Aehnlichkeit nur etwas meinem Eifer danach; und dieses nicht
+<lb />so sehr zum Zwecke eigener Zufriedenheit mit der bescheidenen
+<lb />Kunst als in Hinsicht auf die Moral: die Zeit, die wir leben,
+<lb />eindringlich an eine Persönlichkeit zu erinnern, die es vermochte,
+<lb />in der Ausbildung eigener Art und Natur auch der Artung
+<lb />ihrer Zeit zu helfen. Dieses ist das Höchsterreichbare des mensch
+<lb break="no" type="s" />lichen <choice><reg>Tuns</reg> <orig>Thuns</orig></choice>, dass sich stärkstes Leben der Persönlichkeit nicht
+<lb />gegen die Umgebung, sondern mit ihr und sie durchaus fördernd
+<lb />entfalte. Man sagt, dass der geniale Mensch sich gegen seine
+<lb />Zeit durchsetze, dass eine spätere ihm erst folge. Das Glück
+<lb />wird diesem Eigenwilligen eine Illusion sein, ein hypothetischer
+<lb />Genuss, den er im Traume, doch nicht im Leben erlebt. Glück
+<lb />aber ist Freude an jeder Stunde. Und solches Glück wurde dem
+<lb />Prinzen zu teil und um dieses willen wäre sein Leben schon er
+<lb break="no" type="s" />zählenswert, wenn nicht der bedeutendere Umstand dazu ver
+<lb break="no" type="s" />anlasste, dass er oft mit Willen, meist in natürlicher Folge seiner
+<lb />Artung den Deutschen zu ihrer Kultur mitverhalf. — —</p>
+<p xml:id="parInsel0301_198">Der Prinz erlebte wie alle Kinder und die der Vornehmen am
+<lb />meisten, seine Kindheit als diese Tragödie, die sie einmal für
+<lb />den Menschen sein zu müssen scheint. Die guten Absichten
+<lb />der Eltern und Erzieher, deren „thu dies“ und „dies thu nicht“
+<lb />die tägliche Qual des Kindes sind, das von bösen Absichten
+<lb />nichts kennt und doch immer danach behandelt wird, die beste
+<lb />Sorge wurde auch für den jungen Hypolit zu dieser Tyrannei
+<lb />ohne deren Erfahrnis der Mensch ein Fremder in seiner Zeit
+<fw place="bottom_left" type="pageNum" n="58">58</fw>
+<pb n="3122" facs="Insel-03-01-01_n0059.jpg" />
+<lb />bliebe. Die Traditionen des fürstlichen Hauses übten im Er
+<lb break="no" type="s" />ziehungswerke, so weit und umfassend es auch betrieben wurde,
+<lb />noch eine besonders strenge Zucht, die ein Ahne einmal an
+<lb />dem grossen Kurfürsten bewundert und für die Seinen ange
+<lb break="no" type="s" />nommen hatte. Und war das Fürstentum auch schon seit zwei
+<lb />Generationen mediatisiert, so wurde doch Erziehung und Unter
+<lb break="no" type="s" />richt weiter getrieben, als ob es noch zu regieren und den
+<lb />Unterthanen ein gutes Beispiel zu zeigen gäbe. Aufgeklärte
+<lb />Bildung und konservative Zucht waren wie im <date type="range">18.</date> so auch im
+<lb /><date type="range">späten 19. Jahrhundert</date> Hausgesetze der fürstlichen Familie. Dass
+<lb />Hypolit, als er seinen Lehrmeistern entwachsen war, seine Frei
+<lb break="no" type="s" />heit wie eine schöne Trunkenheit genoss, dessen war wohl die
+<lb />frühere harte Zucht schuld; aber ihr Erfolg war auch dieser,
+<lb />dass Hypolit in aller Ausschweifung nie auch nur eine Stunde
+<lb />verlorener Würde und Beherrschung zu bereuen hatte. Er blieb
+<lb />in ärgster Débauche mit einer solchen naiven Sicherheit der
+<lb />Prinz, dass seine weniger tüchtige Gesellschaft ihn oft talentlos
+<lb />zur Unmoral nannte und die Meinung gewann, der Prinz sei
+<lb />„blasiert“. Es fehlte den jungen Leuten von damals das Gefühl,
+<lb />das Leben als ein Ganzes zu sehen und sich selber als zum Leben
+<lb />gehörig, eine Kenntnis, die den Menschen der Renaissance
+<lb type="s" />Kultur in so grossem Masse eigen war und in diesen Tagen aller
+<lb />Partikularismen fast verloren war, wie die damals üblichen mo
+<lb break="no" type="s" />ralischen Meinungen: „alles zu seiner Zeit“, oder „sich ausleben“,
+<lb />zeigen. Es war diese ausserordentliche und durch die Tradi
+<lb break="no" type="s" />tionen seines Stammes geförderte Fähigkeit des Prinzen, dass er
+<lb />an das Leben nicht wie die meisten <choice><reg>taten</reg> <orig>thaten</orig></choice>, den Massstab des
+<lb />„Bedeutenden“ oder „Unbedeutenden“ legte, sondern sich allem
+<lb />mit gleich ruhiger Intensität hingab, aus dieser Sicherheit des
+<lb />Rassenmenschen heraus, der seine Adeligkeit nie verlieren kann.
+<fw place="bottom_right" type="pageNum" n="59">59</fw>
+<pb n="3123" facs="Insel-03-01-01_n0060.jpg" />
+<lb />Der Prinz blieb unverheiratet und man hat dies oberflächlich
+<lb />und schnell damit erklären wollen, dass es seiner Neigung zum
+<lb />verliebten Abenteuer besser so gepasst habe und dass es ihm an
+<lb />jener Leidenschaftlichkeit in der Liebe gefehlt hätte, die sich
+<lb />ein Weib für immer verlangt. Ich hörte einmal den Prinzen
+<lb />einer älteren Dame sagen: „Even <choice><reg>gibt</reg> <orig>giebt</orig></choice> es ja genug, die einem
+<lb />den Apfel reichen, aber Paradies ist halt keines mehr da“, und
+<lb />das war nicht nur ein Scherzwort. Der kunstvolle Garten, den
+<lb />wir uns mit der geliebten Frau im Ehestande errichten, bedarf
+<lb />mit aller seiner schönen Künstlichkeit aller Zeit zur Pflege,
+<lb />wenn er nicht bald eine Wildnis werden soll. Und um ihn
+<lb />als das Paradies zu erhalten, darf man nicht müssig über die
+<lb />Mauern in die Welt sehen. Dann kommen helfende Hände ...
+<lb />Der Prinz sprach weder in der Jugend noch in reiferen Jahren
+<lb />über seine Verhältnisse mit den Frauen. Wohl nicht nur aus
+<lb />natürlicher Diskretion, sondern auch aus jener cynischen Gleich
+<lb break="no" type="s" />gültigkeit heraus, die jenem eigen ist, dessen Liebe Sentimen
+<lb break="no" type="s" />talität nicht kennt. Ich glaube, dem Prinzen war selbst jene
+<lb />naive Poesie fremd, mit der der Jüngling seine ersten Lieben zu
+<lb />schmücken pflegt. Er war ein feiner Beobachter aller weib
+<lb break="no" type="s" />lichen Dinge, aber zu der Sublime „das Weib“ sich zu steigern,
+<lb />dazu besass er zu klare Instinkte. Er sagte einmal: „Eine Frau
+<lb />sei noch so tugendhaft, einem Kompliment darüber wird sie
+<lb />eine Antwort geben, die etwa den Sinn hat: wissen Sie das
+<lb />auch so bestimmt?“ Eine Beobachtung teilte er mir einmal so
+<lb />mit: „Ich hörte neben mir zwei magere unschöne Frauen sich
+<lb />über eine dritte Dame unterhalten, über deren schlechten Lebens
+<lb break="no" type="s" />wandel, Leichtsinn, Liebhaber sie sich mit viel Entrüstung aus
+<lb break="no" type="s" />sprachen, aber in dem Ganzen vernahm ich immer diesen Neben
+<lb break="no" type="s" />ton, der war, als ob die Liebhaber, der Leichtsinn, der schlechte
+<fw place="bottom_left" type="pageNum" n="60">60</fw>
+<pb n="3124" facs="Insel-03-01-01_n0061.jpg" />
+<lb />Lebenswandel eigentlich ihnen, den beiden Hässlichen gehörte
+<lb />und die andere dies ihnen gestohlen haben. In einem Briefe
+<lb />des Prinzen aus Paris finde ich folgenden Satz: „Das Schönste
+<lb />im Konzert sind die Frauen, die zuhören. Und zwar die Frauen,
+<lb />neben denen der Gatte sitzt oder die ihn zuhause gelassen oder
+<lb />sonst verloren haben, die Frauen mit den schönen und den
+<lb />traurigen Erfahrungen der Liebe. Diesen treibt die Musik alles
+<lb />inwendig Verschlossene, heimlich Bewahrte an die Oberfläche
+<lb />des Körpers, den so unter der Wirkung der Musik leben zu
+<lb />sehen zu den sinnlichsten Genüssen gehört, die ich kenne. Da
+<lb />ist keine Bewegung des Armes, keine Veränderung in den
+<lb />Augen, kein Spiel der Gesichtsmuskel, das nicht, von der Musik
+<lb />gelöst, Erlebnisse erzählte. Die jungen Mädchen, die nur eine
+<lb /><choice><corr cert="low">illusionäre</corr><sic>illussionäre</sic></choice> Erfahrung oder höchstens einen honetten Bräutigam
+<lb />haben, geben weniger; ihre Verzückung ist allgemein; ein
+<lb />monotones schwärmerisches Schafsgesicht die Regel. Die ganz
+<lb />jungen Mädchen geben gar nichts. Die lernen noch Klavier
+<lb />und das Gesicht sagt höchstens: kann ich das spielen? Werde
+<lb />ich das spielen können? die Bertha spielt das fast so gut u. s. w.
+<lb />Aber die Frauen! die Frauen!“</p>
+<p xml:id="parInsel0301_202">Man möchte aus solchen Aeusserungen und dem Umstande,
+<lb />dass der Prinz jene sogenannte ernste Liebe nicht kannte, zu
+<lb />glauben sich versucht fühlen, der Prinz sei zu einem wenn auch
+<lb />zarten so doch überlegenen Spotte im Verkehre mit Frauen ge
+<lb break="no" type="s" />neigt gewesen, — was aber ein Irrtum ist. In der Jugend war
+<lb />er ernst und zurückhaltend auch jenen Frauen gegenüber, deren
+<lb />Namen man nicht oder nur zur einen Hälfte kennt; später
+<lb />suchte er gerne die älteren Damen der Gesellschaft auf, deren
+<lb />offene Rede und liebenswürdige Erinnerungen er gerne hörte;
+<lb />den jüngeren sagte er gewählte Worte über ihre Schönheit und
+<fw place="bottom_right" type="pageNum" n="61">61</fw>
+<pb n="3125" facs="Insel-03-01-01_n0062.jpg" />
+<lb />die hässlichen mied er soweit dies die Höflichkeit erlaubte,
+<lb />weil sie, wie er sagte, von schlechtem Charakter wären. Dies
+<lb />konnte man auch sonst in seinem Urteile über Menschen be
+<lb break="no" type="s" />merken, dass er alles, was man aus Bequemlichkeit das Seelische
+<lb />zu nennen sich entschieden hat, aus dem Zustande des Körpers
+<lb />abzuleiten liebte, aus dessen Zustand und Pflege. Frauen mit
+<lb />schönen Haaren galten ihm als die vollkommensten, wie Männer
+<lb />mit schmalen schlanken Händen. Aus der Art des Ganges deutete
+<lb />er Fähigkeiten und Charakter.</p>
+<p xml:id="parInsel0301_204">Ein Freund des Prinzen hat für ihn einmal das Wort erfunden,
+<lb />er sei ein Amateur der Liebe, ein Wort, dessen Anwendung
+<lb />hier nicht ganz so unrecht ist wie da, wo es Fernstehende auf
+<lb />des Prinzen andere Thätigkeiten bezogen, deren häufiger Wechsel
+<lb />in jüngeren Jahren ihm das Urteil einbrachten, er sei ein
+<lb />Dilettant gewesen und es fehlte ihm die Ernsthaftigkeit. Und
+<lb />doch hatte gerade diese Ernsthaftigkeit ihn in seinen Ent
+<lb break="no" type="s" />schlüssen bestimmt und zeigte sich gerade darin der völlige
+<lb />Mangel alles Dilettantischen, dass er selber seinem <choice><reg>Tun</reg> <orig>Thun</orig></choice> prüfend
+<lb />nachging und sich keinem gütigen Einwande verschloss, was
+<lb />beides dem Dilettanten nicht eigentümlich ist. — Wirkung
+<lb />ging von diesen früheren Thätigkeiten des Prinzen wohl nur auf
+<lb />eine kleine Zahl, fast nur auf jene seiner Zeitgenossen, die Freude
+<lb />an schönen Büchern haben. Der Herstellung solcher mit
+<lb />eigenen Pressen und Lettern war Hypolit durch manche frühere
+<lb />Jahre mit vielem Eifer ergeben und mit gutem Erfolge. Denn
+<lb />auf seine Bemühungen um diese damals in Deutschland noch
+<lb />fremde Sache ist manche gute Aenderung zurückzuführen,
+<lb />und ist es der Einfluss der Hypolit-Drucke, dass das Buchdruck
+<lb break="no" type="s" />gewerbe wieder die Kunst wurde, die es zur Zeit der ersten
+<lb />Pressen war. Nach den 75 nun so gesuchten und teuer be
+<fw place="bottom_right" type="pageNum" n="62">62</fw>
+<pb n="3126" facs="Insel-03-01-01_n0063.jpg" />
+<lb break="no" type="s" />zahlten prinzlichen Drucken zog sich Hypolit völlig von dieser
+<lb />Unternehmung zurück. Er sah seine <choice><reg>Tat</reg> <orig>That</orig></choice> ihre Wirkung <choice><reg>tun</reg> <orig>thun</orig></choice>,
+<lb />und war diese vielleicht auch nicht in dem von ihm erwünschten
+<lb />Masse, so fand er doch die Zeit gekommen, da ein mehr zu
+<lb /><choice><reg>tun</reg> <orig>thun</orig></choice> von auch nicht grösserem Nutzen gewesen wäre. — Die
+<lb />Bücherfreunde werden auch jene Bändchen als kleine Schätze
+<lb />zeigen, die des Prinzen eigene Versuche enthalten. Es sind da
+<lb />Verse von ihm, jung und voller Freude am Leben, die sich nie
+<lb />preziös <choice><reg>gibt</reg> <orig>giebt</orig></choice>, Verse, die im Ueberschwange fröhlicher Lust das
+<lb />strenge Mass oft nicht halten, mehr ein Lachen und Springen
+<lb />sind als wohlgesetzter Poesie sinnschöne Geberde. Und eine
+<lb />Prosa, deren Inhalte nicht anders sind, die aber in ihrer graziösen
+<lb />Nonchalance die Arbeit nicht verbirgt, die sich ihr Autor
+<lb />machte mit gutem Ueberlegen und Wägen der Worte und
+<lb />Sätze. Es stellt im ganzen eine heitere Jugend sich ungekünstelt
+<lb />vor, ohne Bemühen um diese Jugend und oft naiv, dass es der
+<lb />Autor selber nicht weiss. Es erschienen diese wenigen Bücher
+<lb />alle, da der Prinz in den ersten Zwanzigen war, und nachher
+<lb />keines mehr als eine anonyme Schrift „Bemerkungen zu Mozarts
+<lb />Don Juan“, die ein Freund des Prinzen aus einigen Briefen zu
+<lb break="no" type="s" />sammenstellte und ohne Wissen des Autors für Freunde drucken
+<lb />liess. — Es möchte wohl nicht ohne Interesse sein, eine Ant
+<lb break="no" type="s" />wort auf die Frage zu suchen, was den Prinzen veranlasst haben
+<lb />mochte, mit dem Anfange seiner künstlerischen Bemühungen
+<lb />schon ein so schnelles Ende derselben zu verbinden; denn dies
+<lb />ist durchaus anzunehmen, dass der rasche Schluss einer Ueber
+<lb break="no" type="s" />legung entsprang.</p>
+</div>
+<div ana="prose" type="editorialStatement">
+<p xml:id="parInsel0301_206" style="centered">(<hi rend="spaced">Fortsetzung folgt im nächsten Heft</hi>.)</p>
+</div>
+</div>
+<fw place="bottom_right" type="pageNum" n="63">63</fw>
+<pb n="3127" facs="Insel-03-01-01_n0064.jpg" />
+<div ana="mixed" resp="Begnerm Narczs">
+<caption style="centered">
+<lb/>Zeichnung von <rs type="pers" key="Behmer, Marcus"><name type="illustrator">Markus Behmer</name></rs>.
+</caption>
+<fw place="bottom_left" type="pageNum" n="64">64</fw>
+<pb n="3128" facs="Insel-03-01-01_n0065.jpg" />
+<figure resp="Behmer, Marcus" place="standalone" rend="size-75">
+<alt ana="Zeichnung"/>
+<byline><rs type="pers" key="Behmer, Narczs"><name type="illustrator">B</name></rs></byline>
+<lb /></figure>
+</div>
+<fw place="bottom_right" type="pageNum" n="65">65</fw>
+<pb n="3129" facs="Insel-03-01-01_n0066.jpg" />
+<pb n="3130" facs="Insel-03-01-01_n0067.jpg" />
+<div ana="verse" resp="Schröder, Rudolf Alexander">
+<head type="main" subtype="no_block">AN BELINDE/</head> <head type="desc" subtype="no_block">GEDICHT</head> <byline subtype="no_block">VON <rs type="pers" key="Schröder, Rudolf Alexander"><name type="author">RUDOLF
+<lb />ALEXANDER SCHROEDER</name></rs>.</byline>
+<lg xml:id="parInsel0301_208" style="tab2"><l><hi rend="initialCapital">NICHT</hi> nur mein Herz,</l>
+<l>Mein Finger selbst begehrt nach dir,</l>
+<l>Mein Atem selbst gehört nicht mir,</l>
+<l>Nicht nur mein Herz.</l>
+</lg>
+<lg xml:id="parInsel0301_209" style="tab2"><l>Nicht nur mein Herz.</l>
+<l>Mein Leben nicht nur, auch mein Tod</l>
+<l>Ist dein und leidet deine Not,</l>
+<l>Nicht nur mein Herz.</l>
+</lg>
+<lg xml:id="parInsel0301_210" style="tab2"><l>Nicht nur mein Herz. —</l>
+<l>Oh Herz der Ferne, nahmst du schon</l>
+<l>Viel andre Herzen dir in Frohn,</l>
+<l>Nicht nur mein Herz?</l>
+</lg>
+<lg xml:id="parInsel0301_211" style="tab2"><l>Nicht nur mein Herz.</l>
+<l>Ich glaube Gottes Herze zeigt</l>
+<l>Wie meins sich deiner Lust geneigt,</l>
+<l>Nicht nur mein Herz.</l>
+</lg>
+
+</div>
+  <milestone type="separator" rend="centered_decorated_circle" unit="centered_object"/>
+<fw place="bottom_right" type="pageNum" n="67">67</fw>
+<pb n="3131" facs="Insel-03-01-01_n0068.jpg" />
+<div ana="prose" resp="Weigand, Wilhelm">
+<head type="main" subtype="no_block">STENDHAL</head><byline subtype="no_block">/ VON <rs type="pers" key="Weigand, Wilhelm"><name type="author">WILHELM WEIGAND</name></rs>.</byline>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">I.</head>
+<p xml:id="parInsel0301_212"><hi rend="initialCapital">LIEBE</hi> zur Kunst ist Liebe zum Leben. Die
+<lb />Kunst selbst ist gebändigtes Leben. Wer
+<lb />aber dem Problem der Dauer vor den Wer
+<lb break="no" type="s" />ken hoher Kunst nachgeht, wird leicht von
+<lb />jener Melancholie befallen, die mit dem
+<lb />Blick des Kenners fragt: Was verleiht die
+<lb />höchste Dauer und die rätselhafte Schönheit, auf der ein Duft
+<lb />der Ewigkeit zu ruhen scheint? Die Form, die, als schöne Not
+<lb break="no" type="s" />wendigkeit, abschliesst und beruhigt? Der Geist, der die über
+<lb break="no" type="s" />quellenden Gefässe liebt und leicht den Zwang verschmäht, den
+<lb />die strenge Form nur allzu oft verhüllt? Oder Form und Geist
+<lb />in jener Einheit, die eine glückliche Hand, ein gebildetes Auge,
+<lb />ein gutes Künstlergewissen verraten?</p>
+<p xml:id="parInsel0301_213">Wir Alle sind Dichter. Unser Auge ist der grösste Dichter die
+<lb break="no" type="s" />ser Welt. Selbst die Schatten, die wir mit flehenden Augen auf
+<lb />der Dämmerwiese der Erinnerungen wandeln sehen, sind unser
+<lb />Gedicht. Ihre Sehnsucht nach dem Lichte unseres Geistes, der
+<lb />auch das Vergangene rechtfertigen muss, ist unsere Dichtung.
+<lb />Wir können gar nicht anders: wir müssen vor dem Leben des
+<lb />Einzelnen zum Dichter werden; wir müssen die Aeusserungen
+<lb />seiner Seele auf ihre Bedeutsamkeit hin prüfen und bei den Offen
+<lb break="no" type="s" />barungen verweilen, in denen sich die wesentliche Fülle enthüllt.
+<lb />Nur die überströmende Fülle hat Wert, mag auch die Sehn
+<lb break="no" type="s" />sucht einzelne Laute und Klänge von verführerischem Zauber
+<lb />finden, die an unsere eignen Wunden, an unsere scheuen Heim
+<lb break="no" type="s" />lichkeiten rühren. Nur die Fülle darf uns verraten, wohin die
+<lb />alte Sehnsucht auf dem alten Meere der Schönheit steuerte.
+<fw place="bottom_left" type="pageNum" n="68">68</fw>
+<pb n="3132" facs="Insel-03-01-01_n0069.jpg" />
+<lb />Nur die Fülle darf Richterin und Verklärerin des Lebens sein.
+<lb />Doch das Leben und die Schönheit lieben ihre Heimlichkeit, voll
+<lb />der Scham jener Göttlichkeit, die einen leidenden Sprecher
+<lb />wählt, um ihre Sehnsucht zu verkünden: den Menschen, der durch
+<lb />Leiden reift. Sie offenbaren ihre leuchtendste Sehnsucht oft
+<lb />genug erst aus dem Dunkel, wenn ein Geschlecht erstanden ist,
+<lb />das die Ruhe in der Vergangenheit zu ehren weiss, vielleicht
+<lb />weil es am Leben leidet, vielleicht weil es die abgeschlossenen
+<lb />Gebilde liebt. Auch die Vergangenheit ist eine Dichterin: Sie
+<lb /><choice><reg>gibt</reg> <orig>giebt</orig></choice> Perspektive, sie ordnet das Zerstreute, sie schenkt dem Ein
+<lb break="no" type="s" />zelnen Sinn und verstärkt die Klänge, die uns um eine Ant
+<lb break="no" type="s" />wort fragen.</p>
+</div>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered">II.</head>
+<p xml:id="parInsel0301_215"><hi rend="initialCapital">SEITDEM</hi> Nietzsche Stendhal als letztes grosses Ereignis des
+<lb />französischen Geistes gefeiert und das Glück, in diesem Geist
+<lb />einen Rechtfertiger eigner Hoffnungen kennen gelernt zu haben,
+<lb />in leicht begreiflicher Weise gepriesen hat, fangen die Deutschen
+<lb />an, sich für den scharfblickendsten Immoralisten der französi
+<lb break="no" type="s" />schen Litteratur zu interessieren. Wir andern, denen Stendhal
+<lb />lang vor Nietzsche zum Anreger geworden war, haben vielleicht
+<lb />einigen Grund, diesem Interesse mit Misstrauen zuzusehen. Man
+<lb />kann nicht dem Gott der Wahrheit, der das Leben liebt, und
+<lb />der Mode zugleich dienen; man kann nicht einen grossen Rea
+<lb break="no" type="s" />listen verehren und zugleich, nach der Art unserer langfingerigen
+<lb />Aestheten, voll ästhetischer Genussgier nach allen Bildern der
+<lb />Weltlitteratur greifen. Der Geniessende mag in den Gegensätzen,
+<lb />die sich im Individuellen ausleben, das hohe Wellenspiel des Lebens
+<lb />oder ewiger Schönheit ehren; der Schaffende hat es nicht so
+<lb />gut oder — wenn man will — besser. Er darf nicht mit
+<lb />rückwärtsgewendeten Augen, die alles verzeihen, leben; er muss
+<fw place="bottom_right" type="pageNum" n="69">69</fw>
+<pb n="3133" facs="Insel-03-01-01_n0070.jpg" />
+<lb />wissen, wo er Ahnen zu verehren und seine Väter zu suchen
+<lb />hat. Wir alle haben Väter, die wir nicht nach Belieben wäh
+<lb break="no" type="s" />len können. Die Deutschen, die sich nur vor dem Hexenkessel
+<lb />aller Kulturen und aller Ideen wohl fühlen, haben vielleicht
+<lb />Grund, über diese Probleme einer unsicheren Kultur einmal
+<lb />gründlich nachzudenken. Besonders den Theaterdichtern, wel
+<lb break="no" type="s" />che sich neuerdings an den Gestalten der Renaissance versucht
+<lb />haben, darf man das Studium Stendhals empfehlen. Vielleicht
+<lb />erfahren sie bei dieser Gelegenheit, was ästhetische Scham ist;
+<lb />vielleicht empfinden sie auch nur reine Langeweile: — denn
+<lb />Stendhal ist kein Künstler, der goldene Aepfel auf silbernen
+<lb />Schalen bietet: er verlangt Psychologen oder ausgezeichnete Welt
+<lb break="no" type="s" />menschen zu Lesern. Und wo wären diese im heutigen Deutsch
+<lb break="no" type="s" />land, dem Lande der schlechten Romane und psychologischen
+<lb />Tölpel zu finden, wo sich Litteratrinen und Grünschnäbel das
+<lb />Recht herausnehmen, uns durch ihre krankhafte Kataphysik des
+<lb />Geschlechtlichen zu belästigen?</p>
+<p xml:id="parInsel0301_217">Man muss das Leben Stendhals kennen, um diesen seltenen Geist
+<lb />würdigen zu können, nicht weil sein Leben in die Zeit Napo
+<lb break="no" type="s" />leons fiel, sondern wegen der Spiegelungen, die bewegte Schick
+<lb break="no" type="s" />sale in seiner Seele hervorriefen.</p>
+<p xml:id="parInsel0301_218">Henri Beyle, der wahrscheinlich nach dem Geburtsort Winckel
+<lb break="no" type="s" />manns das Pseudonym Stendhal wählte, ist schon der Geburt
+<lb />nach der Mensch einer Uebergangszeit. Am <date when="1783-01-23">23. Januar 1783</date>
+<lb />als Sohn eines Advokaten, der sich zum Rechtsadel zählen durfte,
+<lb />in Grenoble geboren, kommt er mit 17 Jahren nach Paris und
+<lb />durch die Familie Daru in Beziehungen zu der Umgebung des
+<lb />ersten Consuls. Er macht den italienischen Feldzug im Jahre <date when="1800">1800</date>
+<lb />mit, zunächst als Beamter, dann als Wachtmeister und Dragoner
+<lb break="no" type="s" />leutnant, als welcher er Gelegenheit fand, die Eintönigkeit des
+<fw place="bottom_left" type="pageNum" n="70">70</fw>
+<pb n="3134" facs="Insel-03-01-01_n0071.jpg" />
+<lb />Garnisonslebens kleiner Städte kennen zulernen. Später, nach einer
+<lb />Pause von einem Jahr, das er, aus Liebe zu einer Schauspielerin,
+<lb />als Commis in Marseille verbrachte, tritt er wieder in Hofdienste,
+<lb />wird Inspektor des Mobiliarvermögens der Krone und Inten
+<lb break="no" type="s" />dant in Braunschweig, in Schlesien, in Russland, wo er dem Brande
+<lb />Moskau’s anwohnte und ausgezeichnete Dienste auf dem Rück
+<lb break="no" type="s" />zug leistete. Nach dem Fall Napoleons lebt er als geniessender
+<lb />Dilettant und Lebenskünstler in Mailand, von wo er <date when="1821">1821</date>, als
+<lb />des Carbonarismus verdächtig, ausgestossen wird, und in Paris.
+<lb />Die Juli-Revolution öffnet dem inzwischen verarmten Schrift
+<lb break="no" type="s" />steller die Laufbahn eines Beamten: er wird Consul in Triest
+<lb />und, da Metternich ihm das Exequatur verweigert, in Cività
+<lb type="s" />Vecchia, von wo aus er bei besonderen Gelegenheiten den
+<lb />seligen Cicerone in Rom spielen konnte. Stendhal starb an einem
+<lb />Schlaganfall, am <date when="1842-03-23">23. März 1842</date>, während eines Urlaubs in
+<lb />Paris. Für seinen Grabstein hatte er selbst die Inschrift gewählt:
+<lb /><foreign xml:lang="it">Arrigo Beyle Milanese. Visse scrisse amò.</foreign> Die Bilder, die wir
+<lb />von ihm haben, und das Medaillon des David d’Angers im
+<lb />Museum Carnavalet zeigen einen breitschulterigen, stämmigen,
+<lb />stiernackigen Mann mit einem etwas verkniffenen Mund, einer
+<lb />gewölbten Stirn und beweglichen, lüstern <choice><corr cert="high">geöffneten</corr><sic>geöffeneten</sic></choice> Nasen
+<lb break="no" type="s" />flügeln, die Sinnlichkeit und Geist verraten.<ref target="#fnInsel0301_1 #fnInsel0301_2" type="noteAnchor">*</ref></p>
+<milestone type="separator" unit="line" rend="line"/>
+<note place="bottom" type="footnote" xml:id="fnInsel0301_1">* Werke: <foreign xml:lang="fr">Vie de Haydn, de Mozart et de Métastase.</foreign> (<date when="1814">1814</date>)
+<lb /><foreign xml:lang="fr">Rome, Naples et Florence. Histoire de la Peinture en Italie.</foreign>
+<lb />(<date when="1817">1817</date>) <foreign xml:lang="fr">De l’Amour.</foreign> (<date when="1822">1822</date>) <foreign xml:lang="fr">Racine et Shakespeare.</foreign> (<date when="1822">1822</date>)
+<lb /><foreign xml:lang="fr">Vie de Rossini.</foreign> (<date when="1824">1824</date>) <foreign xml:lang="fr">Armance.</foreign> (<date when="1827">1827</date>) <foreign xml:lang="fr">Promenades dans
+<lb />Rome.</foreign> (<date when="1828">1828</date>) <foreign xml:lang="fr">Le rouge et le noir.</foreign> (<date when="1830">1830</date>) <foreign xml:lang="fr">Vie de Napoléon.</foreign>
+<lb />(<date when="1837">1837</date>) <foreign xml:lang="fr">Mémoires d’un Touriste</foreign> (<date when="1838">1838</date>) <foreign xml:lang="fr">La Chartreuse de Parme</foreign>
+<lb />(<date when="1839">1839</date>). Nach seinem Tod erschienen seine <foreign xml:lang="fr">Chroniques et
+<lb />Nouvelles</foreign> (in verschiedenen Ausgaben) und seine <foreign xml:lang="fr">Correspon
+<lb break="no" type="s" />dance</foreign> (<date when="1853">1853</date>). Neuerdings hat C. Stryenski eine Reihe nachge</note>
+<fw place="bottom_right" type="pageNum" n="71">71</fw>
+<pb n="3135" facs="Insel-03-01-01_n0072.jpg" />
+<p xml:id="parInsel0301_221">Die Lebensschicksale Stendhals weichen nicht allzusehr von jenen
+<lb />ab, die manchem Manne der napoleonischen Zeit beschieden
+<lb />waren, den kein Name nennt. Nicht das Leben hat Wert,
+<lb />sondern die Gefühle, die es hemmend oder fördernd auslöst
+<lb />oder reifen lässt.</p>
+<p xml:id="parInsel0301_222">Stendhals Eltern gehörten jener höheren Bourgeoisie an, die
+<lb />sich dem Adel nah genug glaubt, um ähnliche Gefühle zu hegen,
+<lb />wie sie der Patrizierssohn Goethe gelegentlich äussert. Seine
+<lb />Mutter starb, als der heissblütige Knabe 7 Jahre alt war. Er
+<lb />hasste seinen Vater, in dem er nur den heuchlerischen Tyrannen
+<lb />sah, ingrimmig, und litt schwer unter dem Druck eines Eltern
+<lb break="no" type="s" />hauses, wo die naiven Ausdrücke einer täppischen Lebenslust
+<lb />und seine Begeisterung für die Revolution und ihren Erben
+<lb />Napoleon als Verbrechen galten. Zärtlich geliebt wurde er von
+<lb />seinem Grossvater Gagnon, einem hochangesehenen Arzt und
+<lb />Voltairianer, und seiner Grosstante Elisabeth, die jenes stolze
+<lb />Gefühlsleben in ihm nährte, das er später mit dem Glanze des
+<lb />spanischen Ehrbegriffes in Verbindung brachte. In einem Onkel
+<lb />lernte er die Don-Juan-haftigkeit der Provinz kennen, die im
+<lb /><foreign xml:lang="fr">ancien régime</foreign> noch voller Leben war.</p>
+<p xml:id="parInsel0301_223">In seinem späteren Leben pflegte Beyle seine ganze einsame
+<lb />Jugend als verfehlt zu betrachten, weil seine Gefühlswelt durch
+<lb />den Druck zu einer Welt des dauernden Ressentiment erstarrte.
+<lb />Er hat seinem Vater gewisse Handlungen, die ein anderer natur
+<lb break="no" type="s" />gemäss vergisst, nie verziehen. In seinen geistlichen Lehrern
+<lb />lernte er daneben die Tyrannei der kleinen Seelen hassen und in
+<milestone rend="line" unit="line" type="separator"/>
+<note place="bottom" type="footnote" xml:id="fnInsel0301_2">
+<lb break="no" type="s" />lassener Schriften veröffentlicht: <foreign xml:lang="fr">Lamiel, Vie de Henri Brû
+<lb break="no" type="s" />lard, Souvenirs d’Egotisme, Journal, Lucien Leuwen,</foreign> die
+<lb />unzweifelhaft das Interesse aller Freunde Stendhals verdienen,
+<lb />aber die Stellung ihres Urhebers nicht verändern.</note>
+<fw place="bottom_left" type="pageNum" n="72">72</fw>
+<pb n="3136" facs="Insel-03-01-01_n0073.jpg" />
+<lb />seinen Mitschülern, die den stiernackigen hässlichen Knaben
+<lb />mit den Karfunkelaugen <foreign xml:lang="fr">„tour ambulante“</foreign>, nannten, die Brutali
+<lb break="no" type="s" />tät menschlicher Gesellschaft kennen, die jede Verschiedenheit
+<lb />und Absonderung mit Hass bestraft. Ueberall, wohin der Feuer
+<lb break="no" type="s" />blick des Knaben fiel, sah er Lüge und Heuchelei, Kleinlichkeit
+<lb />und Feigheit, und so wurde er früh zum Wahrheitsfanatiker,
+<lb />sich und anderen gegenüber, aber nicht als freier Mensch, der
+<lb />mit allem fertig wird, sondern als Mann mit einer wunden Seele,
+<lb />die nicht vergessen kann. Man darf diesen Gemütszustand eines
+<lb />Mannes, der von sich selbst und anderen nicht loskommt, nie
+<lb break="no" type="s" />mals ausser Acht lassen, wenn man Stendhal verstehen will.
+<lb />Er trieb leidenschaftlich Mathematik, weil — man in ihr nicht
+<lb />lügen könne, und weil sie ihm Gelegenheit bieten mochte, aus
+<lb />dem verhassten Zwang einer heuchlerischen Stadt in die freie
+<lb />Welt nach Paris zu kommen, wo Napoleon, der Mann der Zeit,
+<lb />sein unerhörtes Glück gemacht hatte.</p>
+<p xml:id="parInsel0301_226">Wir gehorchen einem tiefen Zwang, indem wir unsere Eigen
+<lb break="no" type="s" />schaften oder Erinnerungen auf frühere Verhältnisse zurück
+<lb break="no" type="s" />führen, die Notwendigkeit genug sind, um ihnen eine Bürde
+<lb />aufzuladen. Stendhal liebte es, seine Verschiedenheit von den
+<lb />Franzosen und Parisern, die ihm zu einer Quelle des Leides und
+<lb />des Spottes wurde, auf seine Stammeszugehörigkeit zurückzu
+<lb break="no" type="s" />führen: „Ich mache den Leser darauf aufmerksam, dass der
+<lb />Dauphineser seine Art zu empfinden für sich hat: lebhaft, hart
+<lb break="no" type="s" />näckig, raisonnierend, wie ich sie in keinem anderen Lande
+<lb />gefunden habe. Für klarblickende Augen dürften die Musik,
+<lb />die Landschaft, die Romane alle drei Breitegrade wechseln. Die
+<lb />dauphinesische Natur zeigt eine Fähigkeit, eine Tiefe, einen Geist,
+<lb />eine Feinheit, die man vergeblich in der provençalischen oder
+<lb />burgundischen Kultur, ihren Nachbarinnen, suchen würde. Wo
+<fw place="bottom_right" type="pageNum" n="73">73</fw>
+<pb n="3137" facs="Insel-03-01-01_n0074.jpg" />
+<lb />der Provençale in wilde Schmähungen ausbricht, denkt der
+<lb />Dauphinese nach und hält Zwiesprache mit seinem eignen Her
+<lb break="no" type="s" />zen. Jedermann weiss, dass die Dauphiné ein von Frankreich
+<lb />getrennter, seiner Politik nach halb italienischer Staat war, bis
+<lb />zum Jahre <date when="1349">1349</date>. Später verwaltete Ludwig XI., der als Prinz
+<lb />mit seinem Vater zerfallen war, das Land mehrere Jahre, und
+<lb />ich möchte glauben, dass dieser tiefe, ausserordentlich furcht
+<lb break="no" type="s" />same und zurückhaltende Geist dem dauphinesischen Charakter
+<lb />seinen Stempel aufgedrückt hat. Noch zu meiner Zeit war Paris,
+<lb />nach der Meinung meines Grossvaters und meiner Tante Elisa
+<lb break="no" type="s" />beth, wahren Typen der energischen und grossmütigen Gefühls
+<lb break="no" type="s" />weise meiner Familie, kein Muster, sondern eine ferne feindliche
+<lb />Stadt, deren Einfluss zu fürchten war.“ (<foreign xml:lang="fr">Vie de H. Brûlard</foreign>,
+<lb />p. 37.)</p>
+<p xml:id="parInsel0301_228">Stendhal behauptete mütterlicherseits von Italienern abzustammen
+<lb />und deutet an, irgend ein Herr Guadamini habe wohl wegen
+<lb />eines kleinen Mordes aus Italien fliehen müssen und sich in
+<lb />Grenoble niedergelassen. Es machte ihm offenbar besonderes
+<lb />Vergnügen, durch irgend ein liebenswürdiges Verbrechen mit
+<lb />den Männern einer kraftvollen Zeit verwandt zu sein, deren
+<lb />Energie er über Alles schätzte. Er vergisst auch nicht, zu er
+<lb break="no" type="s" />wähnen, dass sich in der Bibliothek seiner Mutter ein Dante
+<lb />fand, und dass seine geliebte Grosstante Elisabeth des Italieni
+<lb break="no" type="s" />schen mächtig war; in der Bibliothek seines Grossvaters konnte
+<lb />er daneben andere Bücher, wie <foreign xml:lang="fr">„Félicia ou mes fredaines“</foreign>, ken
+<lb break="no" type="s" />nen lernen, die seine ungeheure Sinnlichkeit auf sichere Pfade
+<lb />lenkten.</p>
+<p xml:id="parInsel0301_229">Ich kenne keinen Schriftsteller, der, von Jugend auf, die Ver
+<lb break="no" type="s" />schiedenheit von anderen, das Anderssein so tief wie Stendhal
+<lb />empfunden hätte. Dies Gefühl eines Beobachters aus innerem
+<fw place="bottom_left" type="pageNum" n="74">74</fw>
+<pb n="3138" facs="Insel-03-01-01_n0075.jpg" />
+<lb />Zwang verliess ihn keinen Augenblick: er ist sich seiner in den
+<lb />Augenblicken bewusst, wo die Schönheit übermächtig in ihm
+<lb />zu werden drohte; er verdankt ihm seine tiefsten Genüsse und
+<lb />den Schmerz, der nur die Kehrseite eines solchen Gemüts
+<lb break="no" type="s" />zustandes ist.</p>
+<p xml:id="parInsel0301_231">Ueber seine erste Reise, die ihn durch die Schweiz in das un
+<lb break="no" type="s" />bekannte Land der Erfüllung führen sollte, bemerkt er in der
+<lb />angeführten Autobiographie: „Ich war, ohne mir Rechenschaft
+<lb />darüber abzulegen, ausserordentlich empfänglich für die Schön
+<lb break="no" type="s" />heit der Landschaften. Da aber mein Vater und Seraphie, (seine
+<lb />verhasste Tante) als echte Heuchler, die sie waren, die Schön
+<lb break="no" type="s" />heiten der Natur beständig lobten, so glaubte ich diese zu ver
+<lb break="no" type="s" />abscheuen. Wenn mir Jemand von den Schönheiten der Schweiz
+<lb />gesprochen hätte, hätte er mich angeekelt. Ich übersprang
+<lb />ähnliche Phrasen in den „Bekenntnissen“ und der „Neuen
+<lb />Héloise“ Rousseau’s, oder vielmehr, um genau zu sein, ich las
+<lb />rasch darüber hinweg. Aber diese schönen Sätze rührten mich
+<lb />gegen meinen Willen.“ (Brûlard, p. 283.)</p>
+<p xml:id="parInsel0301_232">Im russischen Feldzuge, wo er sich durch seine Energie und
+<lb />Kaltblütigkeit auszeichnete, spielte er, mitten im tiefsten Un
+<lb break="no" type="s" />glück, den kalten Beobachter, der jeden Tag frisch rasiert zum
+<lb />Vorschein kommt und bedauert, dass das grosse Schauspiel des
+<lb />tragischen Rückzuges so kleine Zuschauer habe. Wie alle
+<lb />leidenschaftlichen Naturen, die der Dichtung tiefe Eindrücke
+<lb />verdanken, war er um jene Zeit das, was wir einen Litteratur
+<lb break="no" type="s" />menschen nennen: er denkt vor einer Landschaft an irgend eine
+<lb />schöne Stelle in einer Dichtung, bei einer <choice><reg>Tat</reg> <orig>That</orig></choice> an Calderon
+<lb />und bei einem Liebesabenteuer an die Anmut einer Liebes
+<lb break="no" type="s" />geschichte Rousseau’s.</p>
+<p xml:id="parInsel0301_233">Beyle zählte 17 Jahre, als er, im mittelbaren Gefolge des ersten
+<fw place="bottom_right" type="pageNum" n="75">75</fw>
+<pb n="3139" facs="Insel-03-01-01_n0076.jpg" />
+<lb />Consuls, das Land kennen lernte, das ihm, in mehr als einer
+<lb />Hinsicht, zum Schicksal werden sollte. An einem Frühlingstage
+<lb />des Jahres <date when="1800">1800</date> ritt er in Mailand ein. Er empfand es vom
+<lb />ersten Augenblicke an als Land der Freiheit, des vollen und
+<lb />geheimen Lebens, als Land der Schönheit und vor allem als
+<lb />Gegensatz zu Frankreich. Er betrat es mit der Naivetät eines
+<lb />überströmenden Temperamentsmenschen, der seine Freiheit mit
+<lb />einer Trunkenheit geniesst, die alle einzelnen Erinnerungen aus
+<lb break="no" type="s" />löscht, aber Herz und Geist für immer modelt. Er sagt es aus
+<lb break="no" type="s" />drücklich: die Landschaft um Mailand herum war für ihn das
+<lb />Land der Schönheit.</p>
+<p xml:id="parInsel0301_235">Vielleicht wird es gut sein, die Kultur, in die er als junger
+<lb />Offizier eintrat, mit dem Auge des späteren Rassepsychologen
+<lb />zu betrachten.</p>
+<p xml:id="parInsel0301_236">Der milde Glanz der oktoberlichen Abendröte, der über späten
+<lb />Kulturen liegt, hatte in der Lombardei und ganz Italien die Er
+<lb break="no" type="s" />innerungen an die heroische Zeit der Renaissance ausgelöscht.
+<lb />Wir wissen aus den Memoiren Casanovas, die Stendhal, vom
+<lb />Stil abgesehen, über den Gil Blas zu stellen wagte, dass die
+<lb />italienische Gesellschaft des <date type="range" from="1700" to="1799">18. Jahrhunderts</date> ohne Ideale lebte.
+<lb />Von der aristokratischen Kultur Frankreichs, die im Denken
+<lb />einen Ersatz für die mangelnde Freiheit fand, nahmen diese
+<lb />schwachen Seelen nur die äusseren Lebensformen und Sitten
+<lb />an, die einem behaglichen Verkehr jenen Firnis geben, der als
+<lb />vornehm gilt. Der mailändische Adel sah seinen höchsten Ehr
+<lb break="no" type="s" />geiz erfüllt, wenn es ihm gelungen war, ein kaiserliches Ordens
+<lb break="no" type="s" />band oder einen Kammerherrntitel zu ergattern. Niemand fand
+<lb />es bedenklich, dass sich der österreichische Erzherzog, der das
+<lb />Land regierte, mit Getreidespekulationen abgab und das Brot ver
+<lb break="no" type="s" />teuerte. Es waren, um es kurz zu sagen, die Zustände einer
+<fw place="bottom_left" type="pageNum" n="76">76</fw>
+<pb n="3140" facs="Insel-03-01-01_n0077.jpg" />
+<lb />Monarchie im Kleinen, deren Uebelstände nicht, wie in Frank
+<lb break="no" type="s" />reich, durch Spottlieder, sondern durch den Beichtvater und die
+<lb />Galanterie gemildert wurden. Der Liebesgenuss war die einzige
+<lb />Leidenschaft, die dem Herzen dieser Epikuräer aus Zwang teuer
+<lb />war. Oft war diese Galanterie im Gewande südlicher Leiden
+<lb break="no" type="s" />schaft nur ein Mittel, andere Triebe zu dämpfen, gleich wie
+<lb />das Spiel, das hier mit südlicher Vehemenz betrieben wurde,
+<lb />oder die Musik. Im Hintergrunde eines solchen Lebens, das keine
+<lb />Denker, keine Künstler, keine Männer hervorbringt, droht die
+<lb />Langeweile. Dies darf man nicht vergessen, wenn man die Be
+<lb break="no" type="s" />geisterung verstehen will, die mit dem Einzug Napoleons wie
+<lb />ein Bergstrom über die Lombardei hinbrauste. Man sah plötz
+<lb break="no" type="s" />lich ein, dass man, um glücklich zu sein, nach zwei Jahr
+<lb break="no" type="s" />hunderten der Heuchelei und kleinlicher Empfindungen etwas
+<lb />mit wirklicher Leidenschaft lieben musste, ja dass man bei Ge
+<lb break="no" type="s" />legenheit sein Leben in Gefahr bringen durfte. Die Reaktion
+<lb />gegen die alte Zeit äusserte sich in einer lachenden Lebenslust,
+<lb />die alle Tiefen der norditalienischen Seele aufwühlte und vielen
+<lb />nur eine Fortsetzung jenes Karnevals der Schönheit bedeutete,
+<lb />als welcher das italienische Leben der kleinen Staaten ausklang.
+<lb />Stendhal trat als Mitgeniessender in dieses neue Leben ein, das
+<lb />von einem einzigen Manne, von Napoleon, ausging. Allein die
+<lb />naive Trunkenheit, mit der er es genoss, hinderte ihn nicht,
+<lb />den Ursachen dieses Ausbruches lang gehemmter Triebe nachzu
+<lb break="no" type="s" />spüren. Auch hier bleibt er der Mensch, der in der Gegenwart
+<lb />nur immer den Kontrast zu einem schimmernden Bilde sieht und
+<lb />aus diesem Anblick Qual und Wonnen schöpft. Von hier
+<lb />aus, auf der Brücke der Natürlichkeit, gelangte er in die freiere
+<lb />Welt der Renaissance, deren Menschen er mit dem Blick einer
+<lb />verwandten Natur erkannte.</p>
+<fw place="bottom_right" type="pageNum" n="77">77</fw>
+<pb n="3141" facs="Insel-03-01-01_n0078.jpg" />
+<p xml:id="parInsel0301_238">Die Hauptleidenschaften Stendhals waren Krieg und Liebe. Er
+<lb />liebte die Liebe in zwiefacher Hinsicht: als Leidenschaft und
+<lb />als Genuss; er liebte den Krieg als Kunst und als Aeusserung
+<lb />der Energie, die in dem grossen Feldherrn, in dessen Gefolge
+<lb />er, als bewusster Kosmopolit, Europa durchzog, ihre Feste
+<lb />feierte. Beide gewährten ihm von Zeit zu Zeit den Genuss des
+<lb />göttlich Unvorhergesehenen, <foreign xml:lang="fr">du divin imprévu</foreign>, dem er in einem
+<lb />alten Kulturland, wie Frankreich, wo jeder seinen Nachbarn
+<lb />oder dessen Zunge fürchtet, nicht mehr zu begegnen hoffte.
+<lb />Aber in dem Masse, wie seine Zarthäutigkeit zunahm, wurde
+<lb />ihm auch der Krieg verleidet. Als Napoleon zu Falle kam, war
+<lb />er seiner Genossen, des <foreign xml:lang="fr">gens qui auraient rapetissé le Colisée et
+<lb />la mer de Naples</foreign>, gründlich satt. <foreign xml:lang="fr"><supplied reason="missing" unit="char" quantity="1">„</supplied>Le sabre tue l’esprit! Les
+<lb />intérieurs d’âmes que j’ai vus dans la retraite de Moscou m’ont
+<lb />à jamais dégoûté des observations que je puis faire sur les êtres
+<lb />grossiers, sur ces manches de sabres, qui composent une armee.“</foreign>
+<lb />Dies ist deutlich genug.</p>
+<p xml:id="parInsel0301_239">Die Liebe aber, der er bis zu seinem Grabstein treu blieb, ge
+<lb break="no" type="s" />währte ihm ein doppeltes Vergnügen: — sie versprach ihm
+<lb />Glück, wie die Schönheit, und sie gestattete ihm, sich selbst
+<lb />auf jenem Schlachtfelde zu beobachten, wo der Unterliegende
+<lb />der Sieger ist. Und dabei blieb dieser Mensch der offenbaren
+<lb />Widersprüche im Angesicht des Ewig-Weiblichen der Ewig
+<lb type="s" />Naive, als Beobachter und als Psycholog, dessen Beobachtungen
+<lb />das Entzücken aller Kenner bilden. Seine Aperçus streifen nicht
+<lb />bloss die Oberfläche, wie die Voltaires, — sie gehen in die
+<lb />Tiefe; aber es sind Aperçus, die einem gleichförmig enthusiasti
+<lb break="no" type="s" />schen Seelenzustand entspringen. Wer liebt, empfindet in der
+<lb />Regel nicht das Bedürfnis, das von Tag zu Tag Erkannte in ein
+<lb />System zu bringen, das furchtsamen Seelen Schutz gewährt und
+<fw place="bottom_left" type="pageNum" n="78">78</fw>
+<pb n="3142" facs="Insel-03-01-01_n0079.jpg" />
+<lb />Blössen verdeckt. Es ist ein Luxus, als Glücklicher dem Glück
+<lb />des Augenblickes heiteren Ausdruck zu geben und Gefahr zu
+<lb />zu laufen, der Erfahrung von heute morgen widersprechen zu
+<lb />müssen.</p>
+<p xml:id="parInsel0301_241">Stendhal hat ein berühmtes Buch über die Liebe geschrieben.
+<lb />Es bietet keine Metaphysik der Liebe; es nimmt die Liebe ganz
+<lb />einfach als eine <choice><reg>Tatsache</reg> <orig>Thatsache</orig></choice>, die eine schöne Ursache hat und be
+<lb break="no" type="s" />schrieben werden kann, wie eine goldene Kette, an der das
+<lb />Glück einherzieht.</p>
+<p xml:id="parInsel0301_242">Die modernen Psychologen, die sich ihres Blickes — eines
+<lb />Blickes leidender Menschen — rühmen, stehen dem Weibe
+<lb />kritisch gegenüber. Sie sehen allzuleicht in der Frau nur die
+<lb />Gegnerin oder jenes Wesen, in dem Schopenhauer oder
+<lb />Nietzsche das Hemmnis einer freien Entwicklung erblicken, die
+<lb />heutzutage, in den Schranken zahmer Unkultur, in den Geleisen
+<lb />des asketischen Ideals zu verlaufen pflegt. Sie messen die Frau,
+<lb />die selbst am Leben leidet, im besten Falle an dem eigenen
+<lb />Idealbilde, das in eine nahe Zukunft weist. Sie drücken, um es
+<lb />kurz zu sagen, das Weib zu einem theoretischen Wesen herab,
+<lb />und die Frau, die vielleicht unbewusst nach den Idealen der
+<lb />Männer lebt, hilft ihnen dabei getreulich mit.</p>
+</div>
+<div ana="prose" type="editorialStatement">
+<p xml:id="parInsel0301_243" style="centered">(<hi rend="spaced">Fortsetzung folgt im nächsten Heft</hi>.)</p>
+</div>
+</div>
+<fw place="bottom_right" type="pageNum" n="79">79</fw>
+<pb n="3143" facs="Insel-03-01-01_n0080.jpg" />
+<div ana="mixed" resp="Vallotton, Felix">
+<caption>
+<lb/>Holzschnitt von <rs type="pers" key="Vallotton, Felix"><name type="illustrator">Felix Vallotton</name></rs>. (Aus einer Reihe von Scenen
+<lb />aus der Pariser Welt-Ausstellung.)
+</caption>
+<fw place="bottom_left" type="pageNum" n="80">80</fw>
+<pb n="3144" facs="Insel-03-01-01_n0081.jpg" />
+<figure resp="Vallotton, Felix" place="standalone" rend="size-75">
+<alt ana="Holzschnitt"/>
+<byline><rs type="pers" key="Vallotton, Felix"><name type="illustrator">FV</name></rs></byline>
+<lb /></figure>
+</div>
+<fw place="bottom_right" type="pageNum" n="81">81</fw>
+<pb n="3145" facs="Insel-03-01-01_n0082.jpg" />
+<pb n="3146" facs="Insel-03-01-01_n0083.jpg" />
+<div ana="prose" resp="Renard, Jules; Hofmannsthal, Hugo von">
+<head type="main" subtype="no_block">ZWEI KLEINE GESCHICHTEN/</head> <byline subtype="no_block">AUS DEM
+<lb />FRANZÖSISCHEN DES <rs type="pers" key="Renard, Jules"><name type="author">JULES RENARD</name></rs>.</byline>
+<div ana="prose" type="chapter">
+<head type="enum" style="centered" subtype="no_block"><hi rend="bold">I.</hi></head> <head type="main" style="centered" subtype="no_block">Das Porträt.</head>
+<p xml:id="parInsel0301_245"><hi rend="initialCapital">UM</hi> eine natürliche Pose einzunehmen setze
+<lb />ich mich wie ich es gewohnt bin, strecke
+<lb />das rechte Bein, biege das linke, spreize die
+<lb />eine Hand und schliesse die andere auf meinen
+<lb />Schenkeln, halte mich gerade und drei viertel
+<lb />Profil, fixiere einen Punkt und lächle.</p>
+<p xml:id="parInsel0301_246">— Warum lächeln Sie? sagt der Photograph.</p>
+<p xml:id="parInsel0301_247">— Lächle ich zu viel?</p>
+<p xml:id="parInsel0301_248">— Wer hat Sie gebeten zu lächeln?</p>
+<p xml:id="parInsel0301_249">— Ich will vermeiden, dass Sie mich darum ersuchen. Ich
+<lb />kenne die Gebräuche. Ich lasse mich nicht zum erstenmal
+<lb />photographieren. Ich bin kein Kind, dem man sagt: „Da
+<lb />kommt ein kleiner Vogel heraus.“ Ich lächle schon, ohne das,
+<lb />von vornherein, und kann lange so lächeln. Es ermüdet mich
+<lb />gar nicht.</p>
+<p xml:id="parInsel0301_250">— Mein Herr, sagt der Photograph, Sie wollen doch eine
+<lb />wirkliche Photographie und nicht so ein unpersönliches und
+<lb />vages Bildnis, von dem die Schmeichler nichts weiter als
+<lb />höflich sagen können: „Ja, es hat etwas.“</p>
+<p xml:id="parInsel0301_251">— Ich will eine Photographie, sage ich, ähnlich, lebendig,
+<lb />frappant, zum Sprechen, zum Schreien, zum aus dem Rahmen
+<lb />herausspringen etc. etc.</p>
+<p xml:id="parInsel0301_252">— Wenn es so sein soll, sagt der Photograph, dann hören Sie
+<lb />zu lächeln auf. Der glücklichste Mensch zieht eine Grimasse
+<lb />dem Lächeln vor. Er schneidet eine Grimasse, wenn er leidet,
+<lb />wenn er sich langweilt, wenn er arbeitet. Er schneidet eine
+<fw place="bottom_right" type="pageNum" n="83">83</fw>
+<pb n="3147" facs="Insel-03-01-01_n0084.jpg" />
+<lb />Grimasse aus Liebe, aus Hass, aus Freude. Ohne Zweifel lächeln
+<lb />Sie manchmal Fremde an, oder das Spiegelbild, wenn Sie sicher
+<lb />sind, allein damit zu sein. Aber Ihre Eltern und Ihre Freunde
+<lb />kennen nichts von Ihnen als eine langweilige Figur, und wenn
+<lb />Sie etwas darauf halten, ihnen ein Porträt zu schenken, das ich
+<lb />garantiere, so, glauben Sie mir, mein Herr, so schneiden Sie
+<lb />eine Grimasse.</p>
+</div>
+<div ana="prose">
+<head type="enum" style="centered" subtype="no_block"><hi rend="bold">II.</hi></head> <head type="main" style="centered" subtype="no_block">Die Nadel.</head>
+<p xml:id="parInsel0301_254"><hi rend="initialCapital">ALS</hi> ihr Bräutigam in den Krieg zog schenkte ihm Blanche
+<lb />eine Nadel, die er wohl zu bewahren schwor.</p>
+<p xml:id="parInsel0301_255">— Du giebst mir die Nadel, sagt Pierre, damit ich immer an
+<lb />Dich denke.</p>
+<p xml:id="parInsel0301_256">— Nein, ich weiss, dass Du mich nie vergessen wirst, sagt
+<lb />Blanche.</p>
+<p xml:id="parInsel0301_257">— Vielleicht, dass sie mir Glück bringen soll?</p>
+<p xml:id="parInsel0301_258">— Nein, ich bin nicht abergläubisch.</p>
+<p xml:id="parInsel0301_259">— Ich suche also keinen Grund, sagt Pierre, es genügt, dass sie
+<lb />von Dir kommt und dass Du mich liebst.</p>
+<p xml:id="parInsel0301_260">— Ich liebe dich, sagt Blanche, doch meine Nadel wird Dir
+<lb />nützen.</p>
+<p xml:id="parInsel0301_261">Aber es geschah, dass Pierre eine Kugel in den linken Arm
+<lb />bekam, der ihm abgenommen werden musste.</p>
+<p xml:id="parInsel0301_262">— Ich kenne Blanche, sagt er sich, sie wird unsere Hochzeit
+<lb />nur beschleunigen.</p>
+<p xml:id="parInsel0301_263">Er kommt heim und sein erster Besuch ist zu Blanche. Wie er
+<lb />so geht, glücklich, auf der Welt zu sein, und voller Eile, sieht
+<lb />er seinen leeren Aermel: schlaff und platt hängt er herunter,
+<fw place="bottom_left" type="pageNum" n="84">84</fw>
+<pb n="3148" facs="Insel-03-01-01_n0085.jpg" />
+<lb />baumelt nach rechts, nach links oder springt in die Höh wie
+<lb />ein abgehacktes Fischschwänzchen.</p>
+<p xml:id="parInsel0301_265">— Diese nachlässige Haltung, sagt Pierre, macht mich ein
+<lb />bischen lächerlich.</p>
+<p xml:id="parInsel0301_266">Mit der Hand, die ihm geblieben, hebt er seinen Aermel, faltet
+<lb />ihn in der Mitte und steckt ihn ordentlich auf der Schulter
+<lb />fest — mit der Nadel.</p>
+</div>
+</div>
+<fw place="bottom_right" type="pageNum" n="85">85</fw>
+<pb n="3149" facs="Insel-03-01-01_n0086.jpg" />
+<div ana="prose">
+<head type="repeated">ANMERKUNGEN.</head>
+<div ana="prose" resp="Blei, Franz" type="review" xml:id="InselRev33">
+<p xml:id="parInsel0301_267"><hi rend="spaced">Jakob Casanova von Seingalt</hi>. <hi rend="spaced">Sein Leben und seine
+<lb />Werke</hi>. Von Viktor Ottmann. Stuttgart <date when="1900">1900</date>. Für die Gesell
+<lb break="no" type="s" />schaft der Bibliophilen in 1000 Exemplaren gedruckt. 192 S.
+<lb />in 8<seg rend="sup">o</seg> mit Porträts und Faksimiles.</p>
+<p xml:id="parInsel0301_268"><hi rend="initialCapital">DER</hi> Autor dieses Buches hat sich die grossen Dankes
+<lb />werte Mühe gemacht, in die verworrenen Verhältnisse
+<lb />der Casanova-Bibliographie einige Ordnung zu bringen, und so
+<lb />ist ihm dieses auch so weit gelungen, dass wir nun, neben
+<lb />weniger wichtigen Dingen, das eine bestimmt wissen, keine
+<lb />getreue Originalausgabe der Memoiren im Druck zu besitzen,
+<lb />da mancher Art Umstände den Eigentümer des Manuskriptes,
+<lb />Brockhaus, immer abgehalten haben, eine wörtliche Ausgabe
+<lb />davon zu veranstalten. Käme diese nun endlich zu stande, so
+<lb />wäre das wohl ein weiteres Verdienst des Ottmann’schen Bu
+<lb break="no" type="s" />ches, das dann hinreichend gross wäre, um die Fehler der Schrift
+<lb />übersehen zu machen, die sich uns aus einer ganz schiefen Auf
+<lb break="no" type="s" />fassung des genialen Aventuriers zu ergeben scheinen. Ottmann
+<lb />meint, „in dem ehrlichen Bemühen“ Casanovas um religiöse,
+<lb />ethische, <choice><corr cert="high">wissenschaftliche</corr><sic>wissenhaftliche</sic></choice> etc. Fragen liege „die Gewähr der Ver
+<lb break="no" type="s" />zeihung für manche Verfehlung, der Aussöhnung mit den Schwä
+<lb break="no" type="s" />chen seines Charakters und Temperaments.“ Nun sind diese
+<lb />wissenschaftlichen etc. Bemühungen gewiss aller Hochachtuug
+<lb />wert, aber in ihnen liegt, selbst wenn ihre Resultate bedeutender
+<lb />wären, nicht die Bewunderung begründet, die wir dem Casa
+<lb break="no" type="s" />nova in so hohem Masse schenken müssen, und es haben seine
+<lb />wissenschaftlichen etc. Versuche auch weder Anspruch noch
+<lb />Eignung, uns mit den „Schwächen seines Temperamentes aus
+<lb break="no" type="s" />zusöhnen“, über die wir nicht nur nicht böse sind, die uns so
+<fw place="bottom_left" type="pageNum" n="86">86</fw>
+<pb n="3150" facs="Insel-03-01-01_n0087.jpg" />
+<lb break="no" type="s" />gar allein die Bedeutung Casanovas ausmachen. Ottmann erzählt
+<lb />auf den ersten 98 Seiten seines Buches das Leben des Erotikers
+<lb />und folgt darin den Memoiren — ein Unternehmen, dessen
+<lb />Zweck man nicht einsieht, weil der Autor auf psychologische
+<lb />Vertiefung verzichtet und verzichten muss, da er, wie aus dem
+<lb />citierten Satze hervorgeht, sich über die Genialität Casanovas, die
+<lb />in seiner Erotik liegt, vollkommen täuscht. Und was den Be
+<lb break="no" type="s" />weis für die historische Glaubwürdigkeit der Memoiren be
+<lb break="no" type="s" />trifft, den Ottmann durch die Art seiner Lebensdarstellung
+<lb />führen will, so war dieser auch zu diesem Zwecke überflüssig,
+<lb />denn diesen Beweis hat Barthold in seinem gelehrten Buche
+<lb />schon vor 60 Jahren und ausführlicher besorgt. — Um das Wort
+<lb /><choice><corr cert="high">erotische</corr><sic>erotiche</sic></choice> Genialität vor Missdeutung zu bewahren, möchte ich
+<lb />bemerken, <choice><corr cert="high">dass</corr><sic>das</sic></choice> ich <choice><corr cert="high">darunter</corr><sic>daruntesr</sic></choice> nicht die starke Lust und Kraft
+<lb />zur Liebe allein verstehe, sondern diesen ganzen Komplex von
+<lb />Leidenschaft und Weisheit, Cynismus und Schwärmerei, Kühn
+<lb break="no" type="s" />heit und prahlerischen Stolz, wie all dieses sich dem als Frucht
+<lb />zeitigt, der das Leben durch sein Stärkstes, das Weib, erfährt.
+<lb />Jedes Wort und jede Handlung Casanovas hat den letzten Grund
+<lb />im Erotischen. — Dem, der es nicht weiss, sei aus Ottmanns
+<lb />Bibliographie mitgeteilt, dass die zur Zeit beste Ausgabe der
+<lb />Memoiren jene erste französische ist, deren zwölf Bände in den
+<lb />Jahren <date type="range" from="1816">1816—38</date> an verschiedenen Orten erschienen sind.
+<lb />Nächst dieser ist die deutsche Ausgabe von L. Buhl, Berlin <date type="range" from="1850">1850
+<lb />—51</date>, in sechs Bänden die vollständigste. — <rs type="pers" key="Blei, Franz"><name type="author">F. Bl.</name></rs></p>
+</div>
+<div ana="prose" resp="Blei, Franz">
+<p xml:id="parInsel0301_270"><hi rend="initialCapital">DIE</hi> beiden Geschichten von Julius Renard sind dem Bande
+<lb /><foreign xml:lang="fr">„le Vigneron dans sa Vigne“</foreign> entnommen, der vor kurzem
+<lb />im Verlage des <foreign xml:lang="fr">„Mercure de France“</foreign> erschienen ist. Wir möchten
+<fw place="bottom_right" type="pageNum" n="87">87</fw>
+<pb n="3151" facs="Insel-03-01-01_n0088.jpg" />
+<lb />unsere Leser auf diesen Autor aufmerksam machen, dessen Ironie
+<lb />nicht nur das Ziel des Witzes sucht, deren tiefer Sinn vielmehr
+<lb />eine schöne Menschlichkeit bedeutungsvoll vorstellt. <rs type="pers" key="Blei, Franz"><name type="author">F. Bl.</name></rs></p>
+</div>
+<div ana="prose" resp="unknown">
+<p xml:id="parInsel0301_272"><hi rend="initialCapital">DIE</hi> Heinse’schen Aphorismen, mit deren Abdruck wir in
+<lb />diesem Hefte beginnen, sind eine <hi rend="spaced">Auswahl</hi> aus den No
+<lb break="no" type="s" />tizen der Tagebücher, die in der Gesamtausgabe vollständiger
+<lb />gebracht werden sollen. Es befinden sich Offenherzigkeiten
+<lb />darunter, die vielleicht zu Heinses Zeiten hätten gedruckt werden
+<lb />können, aber nicht heute.</p>
+</div>
+<div ana="prose" resp="unknown">
+<p xml:id="parInsel0301_273"><hi rend="initialCapital">DIE</hi> Vallotton’schen Scenen aus der Weltausstellung, von
+<lb />denen wir in diesem Hefte die erste geben, werden im
+<lb />Verlaufe des ersten Halbjahres alle (sechs an der Zahl) gebracht
+<lb />werden.</p>
+</div>
+</div>
+<div ana="prose" type="imprint">
+<p xml:id="parInsel0301_274">DIE INSEL. III. JAHRGANG. 1. QUARTAL <hi rend="smallCaps">Nr</hi>. 1.
+<lb /><date when="1901-10">OKTOBER 1901</date>. FUER DEN INHALT VERANTWORT
+<lb break="no" type="s" />LICH: OTTO JULIUS BIERBAUM, MUENCHEN.</p>
+</div>
+</div>
+<fw place="bottom_left" type="pageNum" n="88">88</fw>
+</body>
+<back>
+<pb n="u0001" facs="Insel-03-01-01_u0001.jpg" />
+<pb n="u0002" facs="Insel-03-01-01_u0002.jpg" />
+<div ana="prose" type="imprint">
+<p xml:id="parInsel0301_275">  DIE INSEL, HERAUSGEGEBEN IM INSELVERLAGE
+<lb />G.M.B.H. LEIPZIG VON OTTO JULIUS BIERBAUM,
+<lb />GEDRUCKT IN DER W. DRUGULINSCHEN OFFICIN
+<lb />IN LEIPZIG, ERSCHEINT UNTER VERANTWORTLICH
+<lb break="no" type="s" />KEIT DES IN MÜNCHEN WOHNHAFTEN HERAUS
+<lb break="no" type="s" />GEBERS. * REDAKTIONELLE EINSENDUNGEN SIND
+<lb />AN DEN HERAUSGEBER UNTER DER ADRESSE DER
+<lb />INSEL-REDAKTION: MÜNCHEN, LEOPOLDSTR. 4, ZU
+<lb />RICHTEN. * UNVERLANGT EINGESANDTE MANU
+<lb break="no" type="s" />SKRIPTE WERDEN NICHT ZURÜCKGESCHICKT. *
+<lb />ANTWORT ERFOLGT NUR IM FALLE DER ANNAHME.</p>
+</div>
+</back>
+</text>
+</TEI>
