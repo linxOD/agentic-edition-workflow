@@ -48,10 +48,18 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
 5. Convert dates:
    - `DATE` becomes `date` and uses a normalized `when` attribute when a normalized date can be derived.
    - `DATERANGE` becomes `date` with `from`/`to` attributes when derivable.
-6. Convert divisions:
-   - Track nested `DIV_START`/`DIV_END` pairs with a stack.
-   - Map the `cat` attribute to a TEI `div` attribute such as `type` or `ana` according to a documented mapping.
-   - Raise a source-specific warning for unbalanced divisions rather than emitting unstructured output silently.
+6. Classify and convert article divisions:
+  - Every OCR article must be wrapped in a TEI `<div>` and must receive an article classification in `div/@type`; no article may remain in an unwrapped paragraph stream.
+  - Track nested `DIV_START`/`DIV_END` pairs with a stack and use an explicit article boundary when `DIV_START` introduces content such as an article, title, poem, review, letter, or performance.
+  - Derive the article classification primarily from `DIV_START/@cat` and, when present, from `DIV_START/@type` or recognized title metadata.
+  - Use the schema-approved `div/@type` values from `schema/Insel.rng` whenever the OCR category matches exactly, including `act`, `scene`, `chapter`, `contents`, `dedication`, `masthead`, `advertisement`, `editorialStatement`, `halftitle`, `head`, `imprint`, `index`, `issue`, `letter`, `preface`, `review`, `compTitle`, and `song`.
+  - Map OCR categories to the closest schema category or TEI analytic category rather than silently dropping classification. Examples:
+    - `cat="speech"` → `type="speech"` only if the customized ODD adds that workflow value; otherwise use `type="chapter"` with `ana="prose"` and a warning.
+    - performance content → `ana="performance"`; use `type="scene"` or `type="act"` when act/scene structure is available.
+    - prose content → `ana="prose"`; verse content → `ana="verse"`; mixed content → `ana="mixed"`.
+  - Preserve an unrecognized `cat` value as `type="<normalized-category>"` in a customized ODD that permits additional workflow types, and record a `conversion-warning` because it is outside the current base Insel enum.
+  - For a `DIV_START` with no category, infer a temporary classification from title/byline/layout context; if classification remains unknown, use `type="chapter"` with `ana="mixed"` and record a warning. This fallback is not evidence that the article type is a chapter; it keeps output schema-valid while preserving uncertainty.
+  - Raise a source-specific warning for unbalanced or missing article boundaries rather than emitting unclassified article text silently.
 7. Convert known title and layout elements (`TITLE`, `TITLEPART`, `AUCTOR`, `HD`, `SPC`, `TAB`, `SYMBOL`, `LANG`, and `AQ`) to TEI where they have direct equivalents.
 8. Preserve all remaining OCR text content and attach unknown-element diagnostics to the conversion result.
 
@@ -62,7 +70,8 @@ Create a small, explicit model layer for:
 - `SourceDocument`: path and parsed filename components.
 - `PublicationData`: day, month, year, issue number, and source description.
 - `AuctorName`: extracted person name and optional source `type`, normalized to TEI `subtype`.
-- `ConversionWarning`:  source element or location, warning code, and message.
+- `ArticleClassification`: normalized TEI `type`, optional `ana` (`performance`, `prose`, `verse`, or `mixed`), source category, and whether the value is schema-native or inferred.
+- `ConversionWarning`:   source element or location, warning code, and message.
 - `AnnotationRequest`: source text and optional metadata for direct TEI creation.
 - `ConversionResult`: TEI document, warnings, source path, and success state.
 
@@ -74,6 +83,8 @@ Models should validate path values and constrain enums where the controlled voca
 2. Base the customization on TEI P5 and restrict it to the elements and attributes exercised by the workflow:
    - Core document structure: `TEI`, `teiHeader`, `fileDesc`, `titleStmt`, `publicationStmt`, `sourceDesc`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `hi`, `rs`, `table`, `row`, `cell`, `date`, `title`, `head`.
    - Permit `rs/@type` as `person` and `rs/@subtype` as `author` or a preserved `AUCTOR/@type` value such as `editor`.
+   - Permit article `div/@type` values from the base Insel enum plus workflow classifications observed in OCR, such as `speech`, `epigraph`, `persList`, `form`, and `titlepage`, only if represented explicitly in the ODD.
+   - Preserve `div/@ana` using `mixed`, `performance`, `prose`, or `verse`, matching the base schema.
    - Metadata elements required for source identity and publication data.
    - Attributes for page identity, source file reference, content type, date normalization, text rendering, and division classification.
 3. Keep a separate generated validation copy at `schema/Insel-custom.rng`.
@@ -118,13 +129,18 @@ Models should validate path values and constrain enums where the controlled voca
    - dates and date ranges;
    - hyphenation pairs;
    - `<AUCTOR>` with and without `type="..."`, including nested `<SPC>` text;
+   - article wrapping for every OCR article and required `div/@type` classification;
+   - exact schema-native mappings for categories such as `letter`, `review`, `song`, `advertisement`, and `editorialStatement`;
+   - performance classification with `ana="performance"` and act/scene `type` where available;
+   - fallback classification and warnings for uncategorized or unknown OCR categories;
    - unknown elements and malformed XML.
 3. Add model tests for source metadata and invalid source paths.
-4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, and `rs type="person"` author/editor mappings.
+4. Add TEI structure tests for `teiHeader`, `text`, `front`/`body`, `pb`, `p`, `lb`, classified `div`, and `rs type="person"` author/editor mappings.
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
    - a missing customized schema;
+   - articles missing `div/@type` or using a category not declared by the custom ODD;
    - batch continuation after one malformed source.
 6. Test the direct example against `Insel.rng` and the customized validation copy only after the customized copy is actually generated and verified.
 
