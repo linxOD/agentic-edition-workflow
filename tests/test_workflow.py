@@ -95,6 +95,40 @@ def test_div_start_type_is_wrapped_as_div_without_rs(tmp_path: Path):
     assert not root.xpath("//tei:rs[@type='DIV_START' or @type='DIV_END']", namespaces=NS)
 
 
+def test_nested_div_in_table_is_div_not_rs(tmp_path: Path):
+    write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        '<TABLE><ROW><CELL><DIV_START type="verse"/><P>Verse</P><DIV_END/></CELL></ROW></TABLE>',
+    )
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    root = result.tei.getroot()
+
+    divisions = root.xpath("//tei:cell/tei:div", namespaces=NS)
+    assert len(divisions) == 1
+    assert divisions[0].get("ana") == "verse"
+    assert not root.xpath("//tei:rs[@type='DIV_START' or @type='DIV_END']", namespaces=NS)
+
+
+def test_top_level_le_and_separator_use_mapped_elements(tmp_path: Path):
+    write_page(
+        tmp_path / "WR-03-02-14_n0321.xml",
+        '<DIV_START cat="prose"/><LE/><SEPARATOR type="hr"/><DIV_END/>',
+    )
+    issue = group_by_issue(discover_sources(tmp_path))[0]
+
+    result = merge_issue(issue)
+    assert result.tei is not None
+    root = result.tei.getroot()
+
+    assert root.xpath("count(//tei:lb)", namespaces=NS) == 1
+    milestone = root.xpath("//tei:milestone", namespaces=NS)[0]
+    assert milestone.get("type") == "hr"
+    assert not root.xpath("//tei:rs[@type='LE' or @type='SEPARATOR']", namespaces=NS)
+
+
 def test_word_break_maps_to_lb_attributes(tmp_path: Path):
     write_page(
         tmp_path / "WR-03-02-14_n0321.xml",

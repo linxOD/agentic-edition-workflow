@@ -178,18 +178,38 @@ def _word_break_for_element(element: etree._Element) -> tuple[str, str | None]:
 
 
 def _convert_inline(source: etree._Element, target: etree._Element) -> None:
-    _append_text(target, source.text)
+    base_target = target
+    active_target = base_target
+    div_stack: list[etree._Element] = []
+    _append_text(active_target, source.text)
 
     for child in source:
         tag = child.tag
 
-        if tag == "LE":
+        if tag == "DIV_START":
+            div_type, ana = _article_type(child)
+            div = etree.SubElement(active_target, QN("div"), type=div_type, ana=ana)
+            if child.get("author"):
+                div.set("resp", child.get("author"))
+            if child.get("divStartID"):
+                div.set("{http://www.w3.org/XML/1998/namespace}id", child.get("divStartID"))
+            if child.get("endPtr"):
+                div.set("source", child.get("endPtr"))
+            div_stack.append(div)
+            active_target = div
+
+        elif tag == "DIV_END":
+            if div_stack:
+                div_stack.pop()
+            active_target = div_stack[-1] if div_stack else base_target
+
+        elif tag == "LE":
             indicator = ""
-            if len(target):
-                previous = target[-1]
+            if len(active_target):
+                previous = active_target[-1]
                 candidate = previous.tail or previous.text or ""
             else:
-                candidate = target.text or ""
+                candidate = active_target.text or ""
             candidate = candidate.rstrip()
             if candidate.endswith("--"):
                 indicator = "--"
@@ -199,14 +219,14 @@ def _convert_inline(source: etree._Element, target: etree._Element) -> None:
                 indicator = "-"
 
             if indicator:
-                if len(target):
-                    previous = target[-1]
+                if len(active_target):
+                    previous = active_target[-1]
                     if previous.tail:
                         previous.tail = previous.tail.rstrip()[:-len(indicator)]
                     elif previous.text:
                         previous.text = previous.text.rstrip()[:-len(indicator)]
                 else:
-                    target.text = target.text.rstrip()[:-len(indicator)]
+                    active_target.text = active_target.text.rstrip()[:-len(indicator)]
 
             if indicator == "--" or indicator == "=":
                 attrs = {"break": "no", "type": "d"}
@@ -214,152 +234,188 @@ def _convert_inline(source: etree._Element, target: etree._Element) -> None:
                 attrs = {"break": "no", "type": "s"}
             else:
                 attrs = {}
-            etree.SubElement(target, QN("lb"), attrs)
+            etree.SubElement(active_target, QN("lb"), attrs)
 
         elif tag == "HYPH1":
-            _append_text(target, child.text)
+            _append_text(active_target, child.text)
 
         elif tag == "HYPH2":
-            _append_text(target, child.text)
+            _append_text(active_target, child.text)
 
         elif tag == "TAB":
             pass
 
         elif tag == "B":
-            node = etree.SubElement(target, QN("hi"), rend="bold")
+            node = etree.SubElement(active_target, QN("hi"), rend="bold")
             _convert_inline(child, node)
 
         elif tag == "I":
-            node = etree.SubElement(target, QN("hi"), rend="italic")
+            node = etree.SubElement(active_target, QN("hi"), rend="italic")
             _convert_inline(child, node)
 
         elif tag == "AUCTOR":
             subtype = child.get("type") or "author"
-            node = etree.SubElement(target, QN("rs"), type="person", subtype=subtype)
+            node = etree.SubElement(active_target, QN("rs"), type="person", subtype=subtype)
             _copy_attributes(child, node, {"type", "subtype"})
             _convert_inline(child, node)
 
         elif tag == "PERS":
-            node = etree.SubElement(target, QN("rs"), type="person")
+            node = etree.SubElement(active_target, QN("rs"), type="person")
             _copy_attributes(child, node, set())
             _convert_inline(child, node)
 
         elif tag == "SOURCE":
-            node = etree.SubElement(target, QN("rs"), type="bibl")
+            node = etree.SubElement(active_target, QN("rs"), type="bibl")
             _copy_attributes(child, node, set())
             _convert_inline(child, node)
 
         elif tag == "P":
-            node = etree.SubElement(target, QN("p"))
+            node = etree.SubElement(active_target, QN("p"))
+            if len(child) and child[0].tag == "TAB":
+                node.set("rend", "indent")
             _copy_attributes(child, node, {"part", "rend", "style"})
             _convert_inline(child, node)
 
+        elif tag == "TABLE":
+            node = etree.SubElement(active_target, QN("table"))
+            _copy_attributes(child, node, {"cols", "rows", "rend"})
+            for row in child:
+                if row.tag == "ROW":
+                    tei_row = etree.SubElement(node, QN("row"))
+                    for cell in row:
+                        if cell.tag == "CELL":
+                            tei_cell = etree.SubElement(tei_row, QN("cell"))
+                            _copy_attributes(cell, tei_cell, {"role", "type", "rend"})
+                            _convert_inline(cell, tei_cell)
+
+        elif tag == "ROW":
+            node = etree.SubElement(active_target, QN("row"))
+            for cell in child:
+                if cell.tag == "CELL":
+                    tei_cell = etree.SubElement(node, QN("cell"))
+                    _convert_inline(cell, tei_cell)
+
+        elif tag == "CELL":
+            node = etree.SubElement(active_target, QN("cell"))
+            _copy_attributes(child, node, {"role", "type", "rend"})
+            _convert_inline(child, node)
+
         elif tag == "DATE":
-            node = etree.SubElement(target, QN("date"))
+            node = etree.SubElement(active_target, QN("date"))
             _convert_inline(child, node)
 
         elif tag == "DATERANGE":
-            node = etree.SubElement(target, QN("date"))
+            node = etree.SubElement(active_target, QN("date"))
             _convert_inline(child, node)
 
         elif tag == "ADD":
-            node = etree.SubElement(target, QN("add"))
+            node = etree.SubElement(active_target, QN("add"))
             _copy_attributes(child, node, {"place", "type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "CAPTION":
-            node = etree.SubElement(target, QN("figDesc"))
+            node = etree.SubElement(active_target, QN("figDesc"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
-        elif tag == "CTEXT":
-            node = etree.SubElement(target, QN("head"))
+        elif tag in {"CTEXT", "HD"}:
+            node = etree.SubElement(active_target, QN("head"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
+
+        elif tag in {"HR", "SEPARATOR"}:
+            node = etree.SubElement(active_target, QN("milestone"))
+            _copy_attributes(child, node, {"type", "rend", "unit", "n"})
 
         elif tag == "ERR":
-            node = etree.SubElement(target, QN("sic"))
+            node = etree.SubElement(active_target, QN("sic"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "FT":
-            node = etree.SubElement(target, QN("fw"))
+            node = etree.SubElement(active_target, QN("fw"))
             _copy_attributes(child, node, {"type", "place", "rend"})
             _convert_inline(child, node)
 
         elif tag == "FORMULA":
-            node = etree.SubElement(target, QN("formula"))
+            node = etree.SubElement(active_target, QN("formula"))
             _copy_attributes(child, node, {"notation", "rend"})
             _convert_inline(child, node)
 
         elif tag == "IMG":
-            node = etree.SubElement(target, QN("figure"))
+            node = etree.SubElement(active_target, QN("figure"))
             _copy_attributes(child, node, {"rend", "type"})
             _convert_inline(child, node)
 
         elif tag == "L":
-            node = etree.SubElement(target, QN("l"))
+            node = etree.SubElement(active_target, QN("l"))
             _copy_attributes(child, node, {"type", "part", "rend"})
             _convert_inline(child, node)
 
         elif tag == "LG":
-            node = etree.SubElement(target, QN("lg"))
+            node = etree.SubElement(active_target, QN("lg"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "SD":
-            node = etree.SubElement(target, QN("stage"))
+            node = etree.SubElement(active_target, QN("stage"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "SEPARATOR" or tag == "HR":
-            node = etree.SubElement(target, QN("milestone"))
+            node = etree.SubElement(active_target, QN("milestone"))
             _copy_attributes(child, node, {"type", "rend", "unit", "n"})
 
         elif tag == "SIGNATURE":
-            node = etree.SubElement(target, QN("signed"))
+            node = etree.SubElement(active_target, QN("signed"))
             _copy_attributes(child, node, {"rend", "type"})
             _convert_inline(child, node)
 
         elif tag == "SPAN":
-            node = etree.SubElement(target, QN("seg"))
+            node = etree.SubElement(active_target, QN("seg"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "SPK":
-            node = etree.SubElement(target, QN("sp"))
+            node = etree.SubElement(active_target, QN("sp"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         elif tag == "SUP":
-            node = etree.SubElement(target, QN("hi"), rend="sup")
+            node = etree.SubElement(active_target, QN("hi"), rend="sup")
             _copy_attributes(child, node, {"rend", "type"})
             _convert_inline(child, node)
 
         elif tag == "FN":
-            node = etree.SubElement(target, QN("note"))
+            node = etree.SubElement(active_target, QN("note"))
             _copy_attributes(child, node, {"type", "place", "n", "rend"})
             _convert_inline(child, node)
 
         elif tag in {"TITLE", "TITLEPART"}:
-            node = etree.SubElement(target, QN("titlePart" if tag == "TITLEPART" else "title"))
+            node = etree.SubElement(active_target, QN("titlePart" if tag == "TITLEPART" else "title"))
             _copy_attributes(child, node, {"type", "rend", "style", "subtype"})
             _convert_inline(child, node)
 
         elif tag == "LANG":
-            node = etree.SubElement(target, QN("hi"))
+            node = etree.SubElement(active_target, QN("hi"))
             if child.get("iso"):
                 node.set("{http://www.w3.org/XML/1998/namespace}lang", child.get("iso"))
             _copy_attributes(child, node, {"type", "rend"})
             _convert_inline(child, node)
 
         else:
-            node = etree.SubElement(target, QN("rs"), type=tag)
+            node = etree.SubElement(active_target, QN("rs"), type=tag)
             _copy_attributes(child, node, set())
             _convert_inline(child, node)
 
         if child.tail:
-            _append_text(target, child.tail)
+            _append_text(active_target, child.tail)
+
+
+def _convert_top_level(source: etree._Element, target: etree._Element) -> None:
+    wrapper = etree.Element("WRAPPER")
+    wrapper.append(source)
+    _convert_inline(wrapper, target)
 
 
 def _article_type(div_start: etree._Element) -> tuple[str, str]:
@@ -442,32 +498,7 @@ def merge_issue(issue: MagazineIssue, schema_path: Path | None = None) -> Conver
                     div_stack.pop()
             else:
                 parent = div_stack[-1] if div_stack else body
-                if child.tag in {"P", "TABLE", "TITLE", "HR", "FN"}:
-                    if child.tag == "P":
-                        p = etree.SubElement(parent, QN("p"))
-                        if len(child) and child[0].tag == "TAB":
-                            p.set("rend", "indent")
-                        _convert_inline(child, p)
-                    elif child.tag == "TABLE":
-                        table = etree.SubElement(parent, QN("table"))
-                        for row in child:
-                            if row.tag == "ROW":
-                                tei_row = etree.SubElement(table, QN("row"))
-                                for cell in row:
-                                    if cell.tag == "CELL":
-                                        tei_cell = etree.SubElement(tei_row, QN("cell"))
-                                        _convert_inline(cell, tei_cell)
-                    elif child.tag == "TITLE":
-                        title_node = etree.SubElement(parent, QN("title"))
-                        _convert_inline(child, title_node)
-                    elif child.tag == "HR":
-                        etree.SubElement(parent, QN("milestone"), unit="rule")
-                    elif child.tag == "FN":
-                        note = etree.SubElement(parent, QN("note"))
-                        _convert_inline(child, note)
-                else:
-                    node = etree.SubElement(parent, QN("rs"), type=child.tag)
-                    _convert_inline(child, node)
+                _convert_top_level(child, parent)
 
     if div_stack:
         warnings.append(ConversionWarning(

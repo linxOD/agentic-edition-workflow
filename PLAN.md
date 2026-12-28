@@ -92,7 +92,9 @@ Build a robust Python workflow that discovers legacy OCR/PAGE XML documents, con
    - Wrap the element's complete textual and nested inline content in TEI `<rs>`.
    - Set `rs/@type` to the normalized source tag name, for example `<SPC>` → `rs type="SPC"`, unless the element is already handled by a more specific rule.
    - Do not add `rs/@subtype` unless the element or surrounding context supplies an explicit, evidence-backed role; otherwise leave `subtype` absent.
-   - Exclude structural and already-mapped elements from this fallback, including `PAGE`, `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `DATE`, `DATERANGE`, `TITLE`, `TITLEPART`, `AUCTOR`, `TAB`, and all TEI article/page/container elements.
+   - Exclude structural and already-mapped elements from this fallback, including `PAGE`, `NAV_HEADER`, `DIV_START`, `DIV_END`, `P`, `LE`, `TABLE`, `ROW`, `CELL`, `HYPH1`, `HYPH2`, `DATE`, `DATERANGE`, `TITLE`, `TITLEPART`, `AUCTOR`, `TAB`, `SEPARATOR`, `HR`, and all TEI article/page/container elements.
+   - Verify known mappings at both inline and top-level positions through one shared dispatch; top-level `P`, `TABLE`, `ROW`, `CELL`, `TITLE`, `FN`, `HD`, `FT`, `LG`, `IMG`, `LE`, and `SEPARATOR` must not fall through to `<rs>`.
+   - The generic `<rs>` fallback is only the final branch after explicit structural and entity mappings, never a way to bypass already-defined conversions. `<LE>` must become `<lb>` and `<SEPARATOR>`/`<HR>` must become `<milestone>` regardless of whether they occur inside or outside a paragraph.
    - In particular, never apply the generic fallback to `DIV_START` or `DIV_END`: article boundaries must always become TEI `<div>` elements with a classification; no corresponding `<rs>` is created.
    - Preserve nested formatting and nested entity tags rather than flattening the content; convert or retain `<rs>` fallback tags only around textual spans.
    - Normalize uppercase source tag names consistently in `rs/@type` (for example, `PERS` → `PERS`) or document a lower-case convention; the chosen convention must be applied uniformly and allowed by the customized ODD.
@@ -206,6 +208,9 @@ Models should validate path values and constrain enums where the controlled voca
    - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
    - each `WR-03-02`-specific mapping and lossless source attribute-value preservation;
    - unmapped OCR elements producing `<rs type="TAGNAME">` while preserving nested text and formatting;
+   - nested and top-level `DIV_START`/`DIV_END` tests inside tables and paragraphs, asserting `<div>` wrappers and no delimiter `<rs>` elements;
+   - top-level and inline `<LE>` tests requiring `<lb>` and no `rs type="LE"`;
+   - top-level and inline `<SEPARATOR>` tests requiring `<milestone>` and no `rs type="SEPARATOR"`;
    - `DIV_START`/`DIV_END` pair tests asserting TEI `<div type="...">` wrappers and no `<rs>` tags representing the delimiters;
    - beginning `<TAB/>` producing `p/@rend="indent"` and later/mid-paragraph `<TAB/>` handled as layout rather than indentation;
    - batch continuation after one malformed source.
