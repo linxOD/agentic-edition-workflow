@@ -36,6 +36,13 @@ output/AK-01/AK-01-01.xml
 output/WR-03-02/WR-03-02-14.xml
 ```
 
+Post-process generated TEI XML (including paragraph IDs, division metadata, person/cast lists, symbols, and form-work data):
+
+```bash
+uv run python main.py output --postprocess
+uv run python main.py output/AK-01/AK-01-01.xml --postprocess --dry-run
+```
+
 Python API:
 
 ```python

@@ -234,7 +234,197 @@ Before implementation is considered complete:
 12. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
 13. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
-## 10. Delivery Sequence
+## 10. Division Analysis Attribute Post-Processing
+
+1. For every TEI `<div>` element, inspect whitespace-separated tokens in `@ana`.
+2. Before removing legacy metadata, read valid `DIV_START:cat=<value>` tokens and use `<value>` as the authoritative division category.
+   - If `div/@type` differs from `<value>`, set `div/@type` to `<value>`.
+   - Example: `ana="prose DIV_START:cat=speech DIV_START:type=prose"` with `type="chapter"` becomes `type="speech"` and later `ana="prose"`.
+   - `DIV_START:type=<value>` must never override `DIV_START:cat=<value>`.
+   - If no valid `DIV_START:cat=<value>` token exists, preserve `div/@type`.
+3. Remove legacy `DIV_START:*` tokens after applying the category correction, because they are redundant with the corrected TEI attributes.
+4. Deduplicate remaining `@ana` tokens in first-occurrence order. Repeated values such as `prose prose` must produce only one retained token.
+5. Preserve meaningful whitespace-separated analysis values that are not legacy delimiter metadata or duplicates, including `mixed`, `performance`, `prose`, and `verse`.
+6. If `@ana` contains no meaningful tokens after cleanup, delete `@ana`.
+7. Otherwise, join retained tokens with one space and set the cleaned value on `@ana`.
+8. Remove `@source` from every TEI `<div>` element, since it records a conversion-specific OCR page/`DIV_END` reference and is not needed in the cleaned output.
+9. Do not modify `div/@xml:id` or `@ana` on non-`div` elements; preserve page boundaries and source filenames in `<pb/@facs>`.
+10. Record malformed or ambiguous legacy category tokens and leave them conservatively unhandled instead of guessing.
+11. Add pytest coverage for:
+    - `ana="mixed DIV_START:cat=imprint"` with `type="imprint"` becoming `ana="mixed"`;
+    - `ana="prose DIV_START:cat=speech DIV_START:type=prose"` with `type="chapter"` becoming `type="speech"` and `ana="prose"`;
+    - `DIV_START:type=chapter` with no `DIV_START:cat` not changing `div/@type`;
+    - duplicate analysis values being reduced to a first-occurrence-only value;
+    - `DIV_START:*` being removed when no meaningful `@ana` value remains;
+    - `div/@source` being removed while `div/@type`, `div/@xml:id`, and `pb/@facs` remain intact;
+    - paragraph and other element `@ana` attributes remaining unchanged.
+
+## 11. Person and Cast List Post-Processing
+
+1. For every TEI `<div type="persList">`, determine the containing `<div>` ancestry.
+2. If the persList is contained by an ancestor `<div>` whose whitespace-separated `@ana` contains the exact token `performance`, transform the container to `<castList>`; otherwise transform it to `<listPerson>`.
+   - The explicit ancestry rule is `ancestor::tei:div[tokenize(normalize-space(@ana), ' ')[. = 'performance']]` under the TEI namespace.
+   - Check `@ana`, not `@type`: an ancestor may have `type="chapter" ana="performance"` or a different TEI `@type` while still identifying the performance context.
+3. Replace the `<div>` element with the selected TEI list element at the same document position, not by leaving a nested `div type="persList">` wrapper.
+4. Preserve supported attributes from the original `persList` on the replacement list element, and remove legacy `type="persList"`, `ana`/`source` values according to the existing cleanup rules.
+5. Preserve a `TITLE/TITLEPART` or existing `<titlePart>/<head>` heading as `<head>` when appropriate.
+6. For `listPerson` output:
+   - Convert each logical person entry to `<person>`.
+   - Preserve nested `<rs type="person">` text and inline formatting by normalizing the wrapper to entry content or `<persName>` as supported; do not duplicate text.
+7. For `castList` output:
+   - Convert each logical cast entry to `<castItem>`.
+   - Preserve role text and inline formatting, including nested `<stage>`, `<hi>`, `<lb>`, or `<rs>` content where valid.
+8. Use existing `<lb/>` elements only as entry boundaries when they separate OCR list lines. Remove the milestone used solely to terminate the entry rather than repeating it inside the entry.
+9. If entries contain unstructured prose or cannot be split confidently, keep the content without destructive flattening and record an ambiguity warning.
+10. Add pytest coverage for:
+    - isolated `persList` becomes `<listPerson>` with `<person>` entries;
+    - `persList` nested in `div ana="performance"` becomes `<castList>` with `<castItem>` entries;
+    - a nested `persList` is not mistaken for cast-list content when no ancestor `div @ana` contains exact `performance`;
+    - existing person `<rs>` text is not duplicated during entry conversion;
+    - headings remain `<head>` and line-break boundaries produce one entry per OCR list line;
+    - `div type="persList"`, legacy `ana`, and legacy `source` do not remain on the replacement list;
+    - ambiguous list content is retained and reported rather than silently discarded.
+11. For existing `<listPerson>` elements created by an earlier pass or present in source TEI:
+    - Inspect ancestor `<div>` elements for an exact whitespace-separated token `performance` in `@ana`.
+    - If matched, replace `<listPerson>` with `<castList>` and replace each `<person>` entry beneath it with `<castItem>`.
+    - Preserve the cast-list/entry global attributes, headings, text, and nested inline content; do not duplicate or discard entry text.
+    - If no performance-`ana` ancestor exists, leave `<listPerson>` unchanged.
+12. Add follow-up pytest coverage for:
+    - `listPerson` beneath `div ana="performance"` becoming `castList` with `castItem` entries;
+    - `listPerson` beneath a performance division with another `@type` still becoming `castList`;
+    - `listPerson` with no performance-`ana` ancestor remaining unchanged.
+
+
+## 12. Paragraph XML-ID Post-Processing
+
+1. Discover all XML documents below `output/` recursively and parse each with external entities and network access disabled.
+2. For every TEI `<p>` element, inspect whitespace-separated tokens in `@ana`.
+3. Recognize exactly one OCR paragraph-ID token matching `P:parID=xxxx`, where `xxxx` is the identifier suffix to become `xml:id`.
+4. Set `p/{http://www.w3.org/XML/1998/namespace}id` to the suffix after `=` only when the target is not already occupied by another element. Numeric suffixes must be prefixed for XML NCName validity (for example `04439` becomes `p_04439`); preserve an existing `xml:id` and report a conflict rather than replacing it.
+5. Remove only the matching `P:parID=xxxx` token from `@ana`.
+   - If no other tokens remain, delete `@ana`.
+   - If other whitespace-separated tokens remain, join them with single spaces and retain `@ana`.
+6. Leave malformed or ambiguous paragraph-ID tokens unconverted and report them; do not infer an ID or partially alter the token.
+7. Detect duplicate resulting `xml:id` values within each document and record source file plus paragraph location in a post-processing report.
+8. Write the XML only after successful parsing and transformation, using `xml_declaration=True` and pretty printing consistent with the existing workflow outputs.
+9. Add a reusable post-processing function and CLI option if the operation is intended to be repeatable, with dry-run/report behavior for user review.
+10. Add pytest coverage for:
+    - `ana="P:parID=04439"` becoming `xml:id="p_04439"` with no `ana` attribute;
+    - `ana="P:parID=04440 prose"` preserving `ana="prose"`;
+    - an existing `xml:id` without a paragraph conflict;
+    - duplicate and malformed IDs;
+    - paragraphs with no paragraph-ID token remaining unchanged;
+    - processing all files in `output/` recursively.
+
+## 13. SPC-to-Spaced Emphasis Post-Processing
+
+1. For every TEI `<rs>` element with `@type="SPC"`, replace the element in place with `<hi rend="spaced">`.
+2. Preserve all textual content, tails, and nested child elements from the source `<rs>` inside the replacement `<hi>`.
+3. Set `hi/@rend="spaced"` and remove `rs/@type="SPC"` from the replacement because it is no longer an entity reference.
+4. Preserve valid TEI/global attributes on the source element where applicable. Retain legacy or unsupported attribute values according to the existing attribute-preservation policy rather than silently discarding them.
+5. Do not transform `<rs>` elements with other `@type` values, and do not modify `<hi>` elements that already use `rend="spaced"`.
+6. Apply the operation consistently at top-level and nested positions: paragraphs, headings, person/cast-list entries, tables, and inline content.
+7. Record malformed or ambiguous cases only where nested content cannot be safely moved; do not flatten or duplicate text.
+8. Add pytest coverage for:
+   - `<rs type="SPC">text</rs>` becomes `<hi rend="spaced">text</hi>`;
+   - nested inline formatting is preserved inside the replacement `<hi>`;
+   - `<rs type="person">` and other semantic entity types remain unchanged;
+   - existing valid attributes are preserved and `rs/@type="SPC"` is removed;
+   - application is identical inside paragraphs and top-level/nested containers;
+   - no text or child element is duplicated or lost.
+
+## 14. SYMBOL-to-Milestone Post-Processing
+
+1. For every TEI `<rs>` element with `@type="SYMBOL"`, inspect whitespace-separated tokens in `@ana`.
+2. If exactly one valid `SYMBOL:type=<value>` token exists, replace the element in place with `<milestone type="<value>" ana="symbol ...">`.
+   - Extract `<value>` after `SYMBOL:type=` and copy it verbatim to `milestone/@type` unless normalization is explicitly required by a schema rule.
+   - Examples include `SYMBOL:type=3dots`, `SYMBOL:type=2dots`, `SYMBOL:type=4dots`, `SYMBOL:type=equals`, and `SYMBOL:type=undefined`.
+   - Remove the processed `SYMBOL:type=<value>` token from `@ana`.
+   - Preserve every remaining whitespace-separated `SYMBOL:*` token in the replacement `@ana`, retaining both the token name and value exactly (for example `SYMBOL:num=2`).
+   - Begin the replacement `@ana` with lowercase `symbol`, then append remaining tokens in their original order, separated by single spaces.
+4. If there are multiple type tokens or the type token is malformed/empty, leave the source `<rs>` unchanged and record an ambiguity warning.
+5. If no `SYMBOL:type=<value>` token exists, leave the source `<rs>` unchanged and preserve all original `SYMBOL:*` tokens and values in `@ana` for manual review rather than substituting a type.
+6. Preserve valid TEI/global attributes supported on `<milestone>` where applicable; remove `rs/@type="SYMBOL"` and replace the legacy `ana` with `symbol` plus retained non-type `SYMBOL:*` tokens.
+7. Apply the replacement at every document position without flattening text or nested inline content.
+8. Add pytest coverage for:
+   - `<rs type="SYMBOL" ana="SYMBOL:type=3dots"/>` becomes `<milestone type="3dots" ana="symbol"/>`;
+   - additional legacy tokens such as `SYMBOL:num=2` are retained in milestone `ana` as `SYMBOL:num=2`;
+   - `SYMBOL:type=undefined` becomes `<milestone type="undefined" ana="symbol"/>` or `ana="symbol SYMBOL:num=<value>"` when additional retained tokens exist;
+   - malformed or missing `SYMBOL:type` values remain unchanged and generate a warning;
+   - multiple symbol type tokens are handled conservatively and reported;
+   - semantic non-SYMBOL `<rs>` elements and existing `<milestone>` elements remain unchanged.
+
+## 15. Legacy Table, Title, and Element ID Post-Processing
+
+1. For every TEI element with `@ana`, inspect whitespace-separated tokens for legacy element-ID metadata.
+2. Recognize `*:parID=<value>` and `*:titleID=<value>` tokens, where `*` is the normalized source element/tag name.
+   - `TABLE:parID=06119` on `<table>` becomes `xml:id="table_06119"`.
+   - `TITLE:titleID=tiID_2434_00277` on `<title>` becomes `xml:id="tiID_2434_00277"`.
+   - Apply the same rule to other matching elements, for example `LG:parID=<value>` on `<lg>`.
+3. Remove only the matching ID token from `@ana`; do not remove unrelated whitespace-separated analysis values.
+   - If no tokens remain, delete `@ana`.
+   - Otherwise join the remaining tokens with single spaces and retain `@ana`.
+4. Set the element's TEI `xml:id` to the value after `=` when it is already a valid NCName. For numeric values, prefix it with the normalized element name (for example `06119` becomes `table_06119`) to keep the XML valid. Apply only when no existing `xml:id` conflicts.
+   - Preserve an existing `xml:id` and record a conflict instead of overwriting it.
+5. Do not convert `P:parID=<value>` separately in this pass; it is handled by the dedicated paragraph-ID rule, and do not modify non-ID legacy tokens such as `SYMBOL:type`, `DIV_START:cat`, or attribute metadata outside the recognized ID pattern.
+6. Reject malformed or ambiguous ID tokens and report them; do not infer a value from surrounding text or an incomplete token.
+7. Detect duplicate resulting `xml:id` values within each document and report their element locations.
+8. Add pytest coverage for:
+   - `table ana="TABLE:parID=06119"` becoming `table xml:id="table_06119"` with no `ana`;
+   - `title ana="TITLE:titleID=tiID_2434_00277"` becoming `title xml:id="tiID_2434_00277"` with no `ana`;
+   - `lg ana="LG:parID=06110"` becoming `lg xml:id="06110"` with no `ana`;
+   - an element with additional `@ana` values preserving the remaining tokens after removing the ID token;
+   - existing `xml:id` conflicts and duplicate/malformed IDs being reported without destructive changes.
+
+## 16. hi Language Analysis Post-Processing
+
+1. For every TEI `<hi>` element with `@ana`, inspect whitespace-separated tokens for `LANG:iso=<value>`.
+2. If `hi/@xml:lang` exists:
+   - When `xml:lang` exactly matches `<value>`, remove the matching `LANG:iso=<value>` token from `@ana`.
+   - Delete `@ana` if no other tokens remain.
+   - Preserve all remaining whitespace-separated tokens in original order if additional values remain.
+   - Do not change `hi/@xml:lang`.
+3. If `hi/@xml:lang` differs from `<value>`, preserve both values and report a language-metadata conflict.
+4. If `hi/@xml:lang` is absent, preserve `LANG:iso=<value>` and report that the legacy token could not be validated against TEI `xml:lang`.
+5. Leave malformed or ambiguous `LANG:iso` tokens unchanged and report them; do not infer a language code.
+6. Apply this rule only to `<hi>` elements. Do not remove or modify `LANG:iso=<value>` on other elements or remove unrelated `@ana` values.
+7. Add pytest coverage for:
+   - `hi xml:lang="fr" ana="LANG:iso=fr"` becomes `hi xml:lang="fr"` with no `ana`;
+   - matching language plus another analysis token preserves only the other token;
+   - mismatched `xml:lang="fr"` and `LANG:iso=de` is reported and both values remain;
+   - a missing `xml:lang` preserves `LANG:iso=<value>` and reports it;
+   - malformed language tokens remain unchanged and are reported;
+   - `<hi>` language cleanup does not alter `@ana` on non-`hi` elements.
+
+## 17. fw Form-Work Metadata Post-Processing
+
+1. For every TEI `<fw>` element with `@ana`, inspect legacy `FT:num=<value>` and `FT:c_text=<value>` metadata.
+2. Convert `FT:num=<value>` to `fw/@n="<value>"`.
+   - If `fw/@n` is absent, set it.
+   - If `fw/@n` already equals `<value>`, preserve it and remove the redundant legacy token.
+   - If `fw/@n` differs, preserve it and report a conflict; do not overwrite it.
+3. Convert `FT:c_text=<value>` to a text child/node on `<fw>`.
+   - Parse the text as the remainder of `@ana` after `FT:c_text=` because it may contain whitespace, punctuation, and em dashes.
+   - Example: `FT:c_text=— 562 —` produces text `— 562 —`.
+   - Remove the processed `FT:c_text=...` metadata from `@ana`.
+4. If `<fw>` already contains text or child content:
+   - Preserve existing content and report a conflict rather than overwriting or silently concatenating it.
+   - Apply `@n` conversion independently unless it also conflicts.
+5. Remove `FT:num=...` and `FT:c_text=...` from `@ana` as processed tokens.
+   - Delete `@ana` if no unrelated values remain.
+   - Preserve other whitespace-separated legacy/analysis values in original order if present.
+6. Leave malformed or ambiguous `FT:num`/`FT:c_text` values unchanged and report them; do not infer missing text or numbers.
+7. Apply this rule only to `<fw>` elements. Do not modify `@ana` metadata on other elements or unrelated `<fw>` attributes.
+8. Add pytest coverage for:
+   - `fw type="pn" ana="FT:num=562 FT:c_text=— 562 —"` becomes `fw n="562" type="pn">— 562 —</fw>` with no `ana`;
+   - `FT:num` with no content text sets only `@n` and removes its legacy token;
+   - `FT:c_text` with no number sets only `<fw>` text and removes its legacy token;
+   - existing `fw/@n` conflicts are reported and preserved;
+   - existing `<fw>` text/children are preserved and conflicts reported rather than overwritten;
+   - unrelated `@ana` values remain after both FT tokens are processed;
+   - malformed or ambiguous FT metadata remains unchanged and is reported.
+
+## 18. Delivery Sequence
 
 1. Create Pydantic models and filename discovery.
 2. Implement resilient PAGE parsing and issue grouping helpers.

@@ -42,7 +42,27 @@ def main() -> int:
     parser.add_argument("--convert", action="store_true", help="Convert a single OCR PAGE file")
     parser.add_argument("--output", default="output", help="Output file or directory")
     parser.add_argument("--batch", action="store_true", help="Merge all matching OCR files by issue")
+    parser.add_argument(
+        "--postprocess",
+        action="store_true",
+        help="Normalize legacy TEI metadata in an XML file or directory",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Report post-processing changes without writing files")
     args = parser.parse_args()
+
+    if args.postprocess and args.input:
+        from ai_schema_txtannotation_workflow.workflow import postprocess_directory
+        results = postprocess_directory(Path(args.input), dry_run=args.dry_run)
+        failures = 0
+        for result in results:
+            if result.warnings:
+                failures += 1
+                for warning in result.warnings:
+                    print(f"WARNING {warning.source}: {warning.code}: {warning.message}")
+            elif result.changed:
+                action = "would update" if args.dry_run else "updated"
+                print(f"{action}: {result.source}")
+        return 1 if failures else 0
 
     if args.batch:
         return 1 if write_issue_outputs(Path(args.input or "data"), Path(args.output)) else 0

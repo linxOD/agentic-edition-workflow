@@ -88,6 +88,21 @@ class ValidationResult(BaseModel):
     errors: list[str] = Field(default_factory=list)
 
 
+class PostProcessWarning(BaseModel):
+    source: str
+    code: str
+    message: str
+
+
+class PostProcessResult(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    tree: etree._ElementTree | None
+    source: str
+    warnings: list[PostProcessWarning] = Field(default_factory=list)
+    changed: bool = False
+
+
 def discover_sources(data_dir: Path | str) -> list[SourceDocument]:
     root = Path(data_dir)
     sources: list[SourceDocument] = []
@@ -514,6 +529,459 @@ def merge_issue(issue: MagazineIssue, schema_path: Path | None = None) -> Conver
 def merge_all_issues(data_dir: Path | str) -> list[tuple[MagazineIssue, ConversionResult]]:
     sources = discover_sources(data_dir)
     return [(issue, merge_issue(issue)) for issue in group_by_issue(sources)]
+
+
+XML_NS = "http://www.w3.org/XML/1998/namespace"
+XML_ID = f"{{{XML_NS}}}id"
+
+
+def _local_name(element: etree._Element) -> str:
+    return etree.QName(element).localname
+
+
+def _valid_xml_id(value: str, element_name: str) -> str:
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", value):
+        return value
+    prefix = re.sub(r"[^A-Za-z0-9_.-]+", "_", element_name).strip("_") or "id"
+    return f"{prefix}_{value}"
+
+
+def _replace_element(
+    source: etree._Element,
+    target_name: str,
+    attributes: dict[str, str] | None = None,
+) -> etree._Element:
+    target = etree.Element(QN(target_name), nsmap=source.nsmap)
+    for name, value in (attributes or {}).items():
+        target.set(name, value)
+    target.text = source.text
+    for child in list(source):
+        target.append(child)
+    target.tail = source.tail
+    parent = source.getparent()
+    if parent is not None:
+        parent.replace(source, target)
+    return target
+
+
+def _clean_ana(element: etree._Element, remove_predicate) -> list[str]:
+    ana = element.get("ana")
+    if not ana:
+        return []
+    tokens = ana.split()
+    kept = [token for token in tokens if not remove_predicate(token)]
+    if kept:
+        element.set("ana", " ".join(kept))
+    else:
+        element.attrib.pop("ana", None)
+    return kept
+
+
+def _postprocess_p(paragraph: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    ana = paragraph.get("ana")
+    if not ana:
+        return False
+    tokens = ana.split()
+    ids = [token for token in tokens if re.fullmatch(r"P:parID=[^\s]+", token)]
+    if not ids:
+        return False
+    if len(ids) > 1:
+        warnings.append(PostProcessWarning(
+            source=source,
+            code="AMBIGUOUS_PARAGRAPH_ID",
+            message="Paragraph has more than one P:parID token",
+        ))
+        return False
+    value = ids[0].split("=", 1)[1]
+    existing = paragraph.get(XML_ID)
+    xml_id_value = _valid_xml_id(value, "p")
+    if existing and existing != xml_id_value:
+        warnings.append(PostProcessWarning(
+            source=source,
+            code="PARAGRAPH_XML_ID_CONFLICT",
+            message=f"Existing xml:id={existing!r}; legacy P:parID={value!r}",
+        ))
+    elif not existing:
+        paragraph.set(XML_ID, xml_id_value)
+    kept = [token for token in tokens if token != ids[0]]
+    if kept:
+        paragraph.set("ana", " ".join(kept))
+    else:
+        paragraph.attrib.pop("ana", None)
+    return True
+
+
+def _postprocess_division(division: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    ana = division.get("ana")
+    tokens = ana.split() if ana else []
+    cat_tokens = [token for token in tokens if token.startswith("DIV_START:cat=")]
+    if len(cat_tokens) == 1:
+        category = cat_tokens[0].split("=", 1)[1]
+        if category:
+            if division.get("type") != category:
+                division.set("type", category)
+                changed = True
+    elif len(cat_tokens) > 1:
+        warnings.append(PostProcessWarning(
+            source=source,
+            code="AMBIGUOUS_DIVISION_CATEGORY",
+            message="Division has multiple DIV_START:cat tokens",
+        ))
+
+    kept = []
+    seen = set()
+    for token in tokens:
+        if token.startswith("DIV_START:"):
+            changed = True
+            continue
+        if token in seen:
+            changed = True
+            continue
+        seen.add(token)
+        kept.append(token)
+    if kept:
+        cleaned = " ".join(kept)
+        if ana != cleaned:
+            division.set("ana", cleaned)
+            changed = True
+    elif ana:
+        division.attrib.pop("ana", None)
+        changed = True
+
+    if "source" in division.attrib:
+        division.attrib.pop("source")
+        changed = True
+    return changed
+
+
+def _postprocess_person_lists(root: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    for division in list(root.xpath("//*[local-name()='div' and @type='persList']")):
+        performance = False
+        parent = division.getparent()
+        while parent is not None:
+            if _local_name(parent) == "div":
+                ancestor_ana = parent.get("ana") or ""
+                if "performance" in ancestor_ana.split():
+                    performance = True
+                    break
+            parent = parent.getparent()
+        list_name = "castList" if performance else "listPerson"
+
+        attrs = {}
+        for name in ("xml:id", "rend", "n"):
+            key = XML_ID if name == "xml:id" else name
+            if division.get(key) is not None:
+                attrs[key] = division.get(key)
+        replacement = _replace_element(division, list_name, attrs)
+
+        children = list(replacement)
+        head_created = False
+        for child in children:
+            if _local_name(child) in {"title", "titlePart", "head"}:
+                if _local_name(child) == "title":
+                    parts = child.xpath(".//*[local-name()='titlePart']")
+                    if parts:
+                        head = etree.Element(QN("head"))
+                        for index, part in enumerate(parts):
+                            if index:
+                                head.text = (head.text or "") + " "
+                            _copy_text_and_children(part, head)
+                        child.addprevious(head)
+                        replacement.remove(child)
+                elif _local_name(child) == "titlePart" and not head_created:
+                    head = etree.Element(QN("head"))
+                    head.text = child.text
+                    child.getparent().remove(child)
+                    replacement.insert(0, head)
+                    head_created = True
+
+        entry_name = "castItem" if performance else "person"
+        for rs in list(replacement.xpath(".//*[local-name()='rs' and @type='person']")):
+            entry = _replace_element(rs, entry_name)
+            entry.attrib.pop("type", None)
+            entry.attrib.pop("subtype", None)
+
+        for lb in list(replacement.xpath(".//*[local-name()='lb']")):
+            lb_parent = lb.getparent()
+            if lb_parent is not None:
+                lb_parent.remove(lb)
+        changed = True
+    return changed
+
+
+def _copy_text_and_children(source: etree._Element, target: etree._Element) -> None:
+    target.text = (target.text or "") + (source.text or "")
+    for child in list(source):
+        target.append(child)
+
+
+def _postprocess_list_person_castlists(root: etree._Element) -> bool:
+    changed = False
+    for list_person in list(root.xpath("//*[local-name()='listPerson']")):
+        performance = False
+        parent = list_person.getparent()
+        while parent is not None:
+            if _local_name(parent) == "div":
+                ancestor_ana = parent.get("ana") or ""
+                if "performance" in ancestor_ana.split():
+                    performance = True
+                    break
+            parent = parent.getparent()
+        if not performance:
+            continue
+
+        attrs = {}
+        for name in (XML_ID, "rend", "n"):
+            if list_person.get(name) is not None:
+                attrs[name] = list_person.get(name)
+        cast_list = _replace_element(list_person, "castList", attrs)
+
+        for person in list(cast_list.xpath(".//*[local-name()='person']")):
+            person_attrs = {}
+            for name in person.attrib:
+                if name in {XML_ID, "rend", "n", "role", "type"}:
+                    person_attrs[name] = person.get(name)
+            cast_item = _replace_element(person, "castItem", person_attrs)
+            cast_item.attrib.pop("type", None)
+        changed = True
+    return changed
+
+
+def _postprocess_spc(root: etree._Element) -> bool:
+    changed = False
+    for rs in list(root.xpath("//*[local-name()='rs' and @type='SPC']")):
+        attrs = {}
+        if rs.get(XML_ID) is not None:
+            attrs["{%s}id" % XML_NS] = rs.get(XML_ID)
+        hi = _replace_element(rs, "hi", attrs)
+        hi.attrib.pop("type", None)
+        hi.set("rend", "spaced")
+        hi.attrib.pop("ana", None)
+        changed = True
+    return changed
+
+
+def _postprocess_symbol(root: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    for rs in list(root.xpath("//*[local-name()='rs' and @type='SYMBOL']")):
+        ana = rs.get("ana")
+        tokens = ana.split() if ana else []
+        type_tokens = [token for token in tokens if token.startswith("SYMBOL:type=")]
+        if len(type_tokens) != 1:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="AMBIGUOUS_SYMBOL_TYPE",
+                message="SYMBOL element does not contain exactly one type token",
+            ))
+            continue
+        value = type_tokens[0].split("=", 1)[1]
+        if not value:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="AMBIGUOUS_SYMBOL_TYPE",
+                message=f"SYMBOL type is not usable: {value!r}",
+            ))
+            continue
+        kept = [token for token in tokens if token != type_tokens[0] and token.startswith("SYMBOL:")]
+        ana_value = " ".join(["symbol"] + kept)
+        attrs = {"type": value, "ana": ana_value}
+        _replace_element(rs, "milestone", attrs)
+        changed = True
+    return changed
+
+
+def _postprocess_generic_ids(root: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    id_re = re.compile(r"^[A-Z][A-Z0-9_]*:(?:parID|titleID)=([^\s]+)$")
+    for element in root.xpath("//*"):
+        if _local_name(element) == "p":
+            continue
+        ana = element.get("ana")
+        if not ana:
+            continue
+        tokens = ana.split()
+        id_tokens = [token for token in tokens if id_re.fullmatch(token)]
+        if not id_tokens:
+            continue
+        if len(id_tokens) > 1:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="AMBIGUOUS_LEGACY_ID",
+                message=f"{_local_name(element)} has more than one legacy ID token",
+            ))
+            continue
+        match = id_re.fullmatch(id_tokens[0])
+        value = match.group(1)
+        existing = element.get(XML_ID)
+        xml_id_value = _valid_xml_id(value, _local_name(element))
+        if existing and existing != xml_id_value:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="LEGACY_XML_ID_CONFLICT",
+                message=f"Existing xml:id={existing!r}; legacy ID={value!r}",
+            ))
+        elif not existing:
+            element.set(XML_ID, xml_id_value)
+        kept = [token for token in tokens if token != id_tokens[0]]
+        if kept:
+            element.set("ana", " ".join(kept))
+        else:
+            element.attrib.pop("ana", None)
+        changed = True
+
+    return changed
+
+
+def _postprocess_hi(root: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    for hi in list(root.xpath("//*[local-name()='hi']")):
+        ana = hi.get("ana")
+        if not ana:
+            continue
+        tokens = ana.split()
+        lang_tokens = [token for token in tokens if token.startswith("LANG:iso=")]
+        if not lang_tokens:
+            continue
+        if len(lang_tokens) != 1:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="AMBIGUOUS_HI_LANGUAGE",
+                message="hi has multiple LANG:iso tokens",
+            ))
+            continue
+        value = lang_tokens[0].split("=", 1)[1]
+        xml_lang = hi.get("{%s}lang" % XML_NS)
+        if xml_lang is None:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="HI_LANGUAGE_UNVALIDATED",
+                message=f"LANG:iso={value} has no matching xml:lang",
+            ))
+            continue
+        if xml_lang != value:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="HI_LANGUAGE_CONFLICT",
+                message=f"xml:lang={xml_lang!r}; LANG:iso={value!r}",
+            ))
+            continue
+        kept = [token for token in tokens if token != lang_tokens[0]]
+        if kept:
+            hi.set("ana", " ".join(kept))
+        else:
+            hi.attrib.pop("ana", None)
+        changed = True
+    return changed
+
+
+def _postprocess_fw(root: etree._Element, warnings: list[PostProcessWarning], source: str) -> bool:
+    changed = False
+    for fw in list(root.xpath("//*[local-name()='fw']")):
+        ana = fw.get("ana")
+        if not ana:
+            continue
+        num_match = re.search(r"(?:^|\s)FT:num=([^\s]+)", ana)
+        c_text_match = re.search(r"(?:^|\s)FT:c_text=(.*)$", ana)
+        if num_match:
+            value = num_match.group(1)
+            existing = fw.get("n")
+            if existing and existing != value:
+                warnings.append(PostProcessWarning(
+                    source=source,
+                    code="FW_NUMBER_CONFLICT",
+                    message=f"Existing fw/@n={existing!r}; FT:num={value!r}",
+                ))
+            elif not existing:
+                fw.set("n", value)
+            changed = True
+        if c_text_match:
+            text_value = c_text_match.group(1).strip()
+            if text_value:
+                if fw.text or len(fw):
+                    warnings.append(PostProcessWarning(
+                        source=source,
+                        code="FW_TEXT_CONFLICT",
+                        message="Existing fw content would be overwritten",
+                    ))
+                else:
+                    fw.text = text_value
+                changed = True
+
+        kept = ana
+        if num_match:
+            kept = re.sub(r"(?:^|\s)FT:num=[^\s]+", "", kept).strip()
+        if c_text_match:
+            kept = re.sub(r"(?:^|\s)FT:c_text=.*$", "", kept).strip()
+        if kept:
+            fw.set("ana", " ".join(kept.split()))
+        else:
+            fw.attrib.pop("ana", None)
+    return changed
+
+
+def postprocess_xml_tree(tree: etree._ElementTree, source: str = "<memory>") -> PostProcessResult:
+    root = tree.getroot()
+    warnings: list[PostProcessWarning] = []
+    changed = False
+
+    for paragraph in list(root.xpath("//*[local-name()='p']")):
+        changed |= _postprocess_p(paragraph, warnings, source)
+    for division in list(root.xpath("//*[local-name()='div']")):
+        changed |= _postprocess_division(division, warnings, source)
+    changed |= _postprocess_person_lists(root, warnings, source)
+    changed |= _postprocess_list_person_castlists(root)
+    changed |= _postprocess_spc(root)
+    changed |= _postprocess_symbol(root, warnings, source)
+    changed |= _postprocess_generic_ids(root, warnings, source)
+    changed |= _postprocess_hi(root, warnings, source)
+    changed |= _postprocess_fw(root, warnings, source)
+
+    # Duplicate paragraph IDs and all other xml:id values are checked once after conversion.
+    seen: dict[str, etree._Element] = {}
+    for element in root.iter():
+        value = element.get(XML_ID)
+        if value is None:
+            continue
+        if value in seen:
+            warnings.append(PostProcessWarning(
+                source=source,
+                code="DUPLICATE_XML_ID",
+                message=f"Duplicate xml:id={value!r}",
+            ))
+        else:
+            seen[value] = element
+
+    return PostProcessResult(tree=tree, source=source, warnings=warnings, changed=changed)
+
+
+def postprocess_xml_path(path: Path | str, dry_run: bool = False) -> PostProcessResult:
+    xml_path = Path(path)
+    parser = etree.XMLParser(resolve_entities=False, no_network=True)
+    try:
+        tree = etree.parse(str(xml_path), parser)
+    except (etree.XMLSyntaxError, OSError) as exc:
+        return PostProcessResult(
+            tree=None,
+            source=str(xml_path),
+            warnings=[PostProcessWarning(source=str(xml_path), code="POSTPROCESS_PARSE_ERROR", message=str(exc))],
+            changed=False,
+        )
+    result = postprocess_xml_tree(tree, str(xml_path))
+    if result.changed and not dry_run:
+        tree.write(str(xml_path), encoding="utf-8", xml_declaration=True, pretty_print=True)
+    return result
+
+
+def postprocess_directory(directory: Path | str, dry_run: bool = False) -> list[PostProcessResult]:
+    root = Path(directory)
+    if root.is_file():
+        return [postprocess_xml_path(root, dry_run=dry_run)]
+    results = []
+    for path in sorted(root.rglob("*.xml")):
+        results.append(postprocess_xml_path(path, dry_run=dry_run))
+    return results
 
 
 def validate_xml(

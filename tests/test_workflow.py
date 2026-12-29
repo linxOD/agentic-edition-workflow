@@ -185,3 +185,96 @@ def test_create_tei_document_is_valid_against_custom_schema():
     validation = validate_xml(tree)
 
     assert validation.valid, validation.errors[:5]
+
+
+def test_postprocess_paragraph_table_title_and_hi(tmp_path: Path):
+    from ai_schema_txtannotation_workflow.workflow import postprocess_xml_path
+    from lxml import etree
+
+    path = tmp_path / "post.xml"
+    path.write_text(
+        '<?xml version="1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<p ana="P:parID=04439 prose">Text</p>'
+        '<table ana="TABLE:parID=06119"><row><cell>A</cell></row></table>'
+        '<title ana="TITLE:titleID=tiID_2434_00277">Title</title>'
+        '<hi xml:lang="fr" ana="LANG:iso=fr">bonjour</hi>'
+        '</body></text></TEI>',
+        encoding="utf-8",
+    )
+
+    result = postprocess_xml_path(path)
+    assert result.changed
+    root = etree.parse(str(path)).getroot()
+    ns = {"tei": TEI_NS}
+
+    p = root.xpath("//tei:p", namespaces=ns)[0]
+    assert p.get("{%s}id" % "http://www.w3.org/XML/1998/namespace") == "p_04439"
+    assert p.get("ana") == "prose"
+    table = root.xpath("//tei:table", namespaces=ns)[0]
+    assert table.get("{%s}id" % "http://www.w3.org/XML/1998/namespace") == "table_06119"
+    title = root.xpath("//tei:title", namespaces=ns)[0]
+    assert title.get("{%s}id" % "http://www.w3.org/XML/1998/namespace") == "tiID_2434_00277"
+    hi = root.xpath("//tei:hi", namespaces=ns)[0]
+    assert hi.get("ana") is None
+
+
+def test_postprocess_existing_list_person_under_performance(tmp_path: Path):
+    from ai_schema_txtannotation_workflow.workflow import postprocess_xml_path
+    from lxml import etree
+
+    path = tmp_path / "list.xml"
+    path.write_text(
+        '<?xml version="1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<div type="chapter" ana="performance"><listPerson xml:id="persons">'
+        '<head>Persons</head><person>Actor One</person><person>Actor Two</person>'
+        '</listPerson></div></body></text></TEI>',
+        encoding="utf-8",
+    )
+
+    result = postprocess_xml_path(path)
+    assert result.changed
+    root = etree.parse(str(path)).getroot()
+    ns = {"tei": TEI_NS}
+    assert len(root.xpath("//tei:castList", namespaces=ns)) == 1
+    assert len(root.xpath("//tei:castItem", namespaces=ns)) == 2
+    assert not root.xpath("//tei:listPerson", namespaces=ns)
+
+
+def test_postprocess_divisions_lists_symbol_spc_fw(tmp_path: Path):
+    from ai_schema_txtannotation_workflow.workflow import postprocess_xml_path
+    from lxml import etree
+
+    path = tmp_path / "post.xml"
+    path.write_text(
+        '<?xml version="1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<div type="chapter" ana="prose DIV_START:cat=speech DIV_START:type=prose" source="legacy"><p>Hi</p></div>'
+        '<div type="chapter" ana="performance"><div type="persList" ana="mixed">'
+        '<rs type="person">Actor One.</rs><lb/><rs type="person">Actor Two.</rs></div></div>'
+        '<p><rs type="SPC">spaced</rs><rs type="SYMBOL" ana="SYMBOL:num=2 SYMBOL:type=3dots"/> '
+        '<rs type="SYMBOL" ana="SYMBOL:num=2 SYMBOL:type=undefined"/></p>'
+        '<fw type="pn" ana="FT:num=562 FT:c_text=— 562 —"/>'
+        '</body></text></TEI>',
+        encoding="utf-8",
+    )
+
+    result = postprocess_xml_path(path)
+    assert result.changed
+    root = etree.parse(str(path)).getroot()
+    ns = {"tei": TEI_NS}
+
+    divisions = root.xpath("//tei:div", namespaces=ns)
+    assert divisions[0].get("type") == "speech"
+    assert divisions[0].get("ana") == "prose"
+    assert divisions[0].get("source") is None
+    assert len(root.xpath("//tei:castList", namespaces=ns)) == 1
+    assert len(root.xpath("//tei:castItem", namespaces=ns)) == 2
+    assert len(root.xpath("//tei:hi[@rend='spaced']", namespaces=ns)) == 1
+    milestones = root.xpath("//tei:milestone", namespaces=ns)
+    assert milestones[0].get("type") == "3dots"
+    assert milestones[0].get("ana") == "symbol SYMBOL:num=2"
+    assert milestones[1].get("type") == "undefined"
+    assert milestones[1].get("ana") == "symbol SYMBOL:num=2"
+    fw = root.xpath("//tei:fw", namespaces=ns)[0]
+    assert fw.get("n") == "562"
+    assert fw.text == "— 562 —"
+    assert fw.get("ana") is None

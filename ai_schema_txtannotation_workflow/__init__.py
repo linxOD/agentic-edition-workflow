@@ -9,6 +9,13 @@ from .workflow import (
     merge_issue,
     merge_all_issues,
     validate_xml,
+    PostProcessWarning,
+    PostProcessResult,
+    postprocess_xml_tree,
+    postprocess_xml_path,
+    postprocess_directory,
+    postprocess_xml_tree as postprocess_xml,
+    postprocess_xml_path as postprocess_file,
 )
 
 __all__ = [
@@ -22,4 +29,11 @@ __all__ = [
     "merge_issue",
     "merge_all_issues",
     "validate_xml",
+    "PostProcessWarning",
+    "PostProcessResult",
+    "postprocess_xml_tree",
+    "postprocess_xml_path",
+    "postprocess_directory",
+    "postprocess_xml",
+    "postprocess_file",
 ]
