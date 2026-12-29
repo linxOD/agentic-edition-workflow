@@ -997,7 +997,7 @@ def validate_xml(
         tree = xml
 
     if schema is None:
-        schema = Path(__file__).resolve().parent.parent / "schema" / "Insel-custom.rng"
+        schema = Path(__file__).resolve().parent.parent / "schema" / "Insel.rng"
     relaxng_document = etree.parse(str(schema), etree.XMLParser(resolve_entities=False, no_network=True))
     relaxng = etree.RelaxNG(relaxng_document)
     valid = relaxng.validate(tree)

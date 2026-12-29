@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<grammar xmlns="http://relaxng.org/ns/structure/1.0" ns="http://www.tei-c.org/ns/1.0">
-  <start><element name="TEI"><ref name="teiHeader"/><ref name="text"/></element></start>
-  <define name="teiHeader"><element name="teiHeader"><ref name="loose"/></element></define>
-  <define name="text"><element name="text"><ref name="loose"/></element></define>
-  <define name="loose"><zeroOrMore><choice><text/><element><anyName/><zeroOrMore><attribute><anyName/></attribute></zeroOrMore><ref name="loose"/></element></choice></zeroOrMore></define>
-</grammar>

@@ -178,7 +178,7 @@ def test_batch_output_is_grouped_by_magazine(tmp_path: Path):
     assert (output_dir / "WR-03-02" / "WR-03-02-14.xml").is_file()
 
 
-def test_create_tei_document_is_valid_against_custom_schema():
+def test_create_tei_document_is_valid_against_insel_schema():
     from ai_schema_txtannotation_workflow.workflow import AnnotationRequest, create_tei_document
 
     tree = create_tei_document(AnnotationRequest(text="OCR paragraph", title="Example"))

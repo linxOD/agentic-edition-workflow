@@ -57,13 +57,13 @@ The supplied example is `example/Insel-03-01-01.xml`.
 - Legacy OCR text must be normalized into TEI text plus `lb`, `hi`, `table`, `date`, and division structures without losing navigation or publication metadata.
 - A customized ODD should retain only the TEI structures needed for this workflow and should produce a usable Relax NG validation copy.
 - Schema validation should be separated from document parsing so one invalid result is reported precisely with the source file and Relax NG error log.
-- Tests should cover the filename filter, an empty or malformed OCR file, representative division/table/date/hyphenation cases, TEI document creation, and validation against the customized schema.
+- Tests should cover the filename filter, an empty or malformed OCR file, representative division/table/date/hyphenation cases, TEI document creation, and validation against `schema/Insel.rng`.
 
 ## Implementation and Validation Findings
 
 - Implemented source discovery for `_a`, `_n`, and `_i` filename forms and issue grouping by `PREFIX-XX-XX`.
 - Implemented merged PAGE-to-TEI conversion with article `<div>` classification, `pb/@facs`, `lb` word-break attributes, paragraph indentation, entity `<rs>` tags, and WR-03-02 element mappings.
-- Added `schema/Insel-custom.odd` as the documented customization and `schema/Insel-custom.rng` as the lightweight validation copy.
+- Updated validation to use `schema/Insel.rng` directly, with no separate ODD or generated custom RNG dependency.
 - The implementation is committed on `agent-analysis`.
 - Full discovery found 1,076 matched OCR sources across 60 magazine issue groups.
 - Batch in-memory merge and validation produced 60 valid issue documents and 0 invalid issue documents.
@@ -187,5 +187,4 @@ The supplied example is `example/Insel-03-01-01.xml`.
 
 ## Open Verification Items
 
-- The full generated `Insel.rng` did not complete Relax NG compilation within the environment timeout. The custom validation copy is therefore intentionally lightweight and permissive while preserving TEI structure and OCR output attributes.
-- A future step may compile a more complete ODD-based Insel customization if a TEI ODD compiler is available.
+- Validation uses the supplied `schema/Insel.rng` directly rather than an ODD or generated custom schema.

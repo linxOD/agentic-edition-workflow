@@ -52,7 +52,7 @@ tei = create_tei_document(AnnotationRequest(text="OCR paragraph", title="Example
 print(validate_xml(tei))
 ```
 
-The customization is documented in `schema/Insel-custom.odd`; `schema/Insel-custom.rng` is the validation copy used by the workflow.
+Validation uses the project TEI schema directly: `schema/Insel.rng`. No separate ODD or generated custom schema is required.
 
 ## Tests
 

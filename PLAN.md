@@ -120,28 +120,15 @@ Create a small, explicit model layer for:
 
 Models should validate path values and constrain enums where the controlled vocabulary is known, while preserving unknown legacy values as warnings rather than rejecting valid OCR documents.
 
-## 5. ODD Customization
+## 5. TEI Schema
 
-1. Create `schema/Insel-custom.odd` as the TEI customization source.
-2. Base the customization on TEI P5 and restrict it to the elements and attributes exercised by the workflow:
-   - Core document structure: `TEI`, `teiHeader`, `fileDesc`, `titleStmt`, `publicationStmt`, `sourceDesc`, `text`, `front`, `body`, `div`, `p`, `lb`, `pb`, `hi`, `rs`, `table`, `row`, `cell`, `date`, `title`, `head`.
-   - Permit `rs/@type` entity categories including `person`, `place`, `org`, `bibl`, `work`, `event`, and `object`; permit the custom profile to add other evidenced categories without making them free-form unvalidated article metadata.
-   - Permit generic `rs/@type` values for unmapped OCR tag names, including observed inline/layout tags such as `SPC`, `AQ`, `LANG`, and `PERS`, in addition to the semantic entity categories; add only the tag names actually exercised rather than arbitrary generated values.
-   - Permit `rs/@subtype` roles such as `author`, `editor`, `translator`, `publisher`, `character`, `country`, `city`, and `region`, plus preserved source roles only when explicitly evidenced.
-   - Permit `rs/@type="person"` and `rs/@subtype="author"` or a preserved `AUCTOR/@type` value such as `editor`.
-   - Permit article `div/@type` values from the base Insel enum plus workflow classifications observed in OCR, such as `speech`, `epigraph`, `persList`, `form`, and `titlepage`, only if represented explicitly in the ODD.
-   - Preserve `div/@ana` using `mixed`, `performance`, `prose`, or `verse`, matching the base schema.
-   - Permit `lb/@break="no"` and `lb/@type="s"` or `lb/@type="d"` for line-final word breaks, matching `schema/Insel.rng`.
-   - Permit `p/@rend="indent"` for paragraphs beginning with OCR `<TAB/>`; do not permit the misspelled `ident` value.
-   - Metadata elements required for source identity and publication data.
-   - Attributes for page identity, source file reference, content type, date normalization, text rendering, and division classification.
-3. Keep a separate generated validation copy at `schema/Insel-custom.rng`.
-4. If tools for TEI ODD compilation are unavailable, generate and document the Relax NG baseline from the existing `Insel.rng` and keep the ODD as the canonical human-readable customization; do not claim a compiled customization until compilation succeeds.
-5. Version the customization and validation copy together.
+1. Use `schema/Insel.rng` as the only project validation schema; do not depend on an ODD or generated custom RNG copy.
+2. Preserve the base Insel element and attribute restrictions, including `lb/@break`, `lb/@type`, `p/@rend`, `div/@type`, and `div/@ana`.
+3. Preserve unknown or workflow-specific legacy values as conversion warnings unless they are already accepted by `Insel.rng`; do not silently discard them.
 
 ## 6. Validation
 
-1. Compile `Insel-custom.rng` once before a batch run.
+1. Load `Insel.rng` once before a batch run.
 2. Validate every generated TEI document with `lxml.etree.RelaxNG`.
 3. Return a structured validation result containing success, source file, and ordered Relax NG errors.
 4. If batch validation encounters a single invalid document, continue processing remaining sources and collect the invalid result.
@@ -202,10 +189,10 @@ Models should validate path values and constrain enums where the controlled voca
 5. Add validation tests for:
    - a valid generated document;
    - a known invalid document;
-   - a missing customized schema;
-   - articles missing `div/@type` or using a category not declared by the custom ODD;
+   - a missing `Insel.rng` schema;
+   - articles missing `div/@type` or using a category not declared by `Insel.rng`;
    - missing or incorrect `<pb facs>` page filenames in a merged issue;
-   - undeclared `rs/@type` or `rs/@subtype` values rejected by the custom ODD;
+   - undeclared `rs/@type` or `rs/@subtype` values rejected by `Insel.rng`;
    - each `WR-03-02`-specific mapping and lossless source attribute-value preservation;
    - unmapped OCR elements producing `<rs type="TAGNAME">` while preserving nested text and formatting;
    - nested and top-level `DIV_START`/`DIV_END` tests inside tables and paragraphs, asserting `<div>` wrappers and no delimiter `<rs>` elements;
@@ -231,7 +218,7 @@ Before implementation is considered complete:
 9. Verify representative unmapped OCR elements are preserved as `<rs type="TAGNAME">` and that fallback mappings do not discard text or nesting.
 10. Verify representative line breaks have `break="no"` and `type="s"` or `type="d"` only for detected word breaks; ordinary line breaks remain attribute-free.
 11. Verify paragraphs beginning with `<TAB/>` use `p rend="indent"` and that no `<TAB/>` remains as visible TEI text.
-12. Validate generated XML against `Insel-custom.rng` and report invalid or warning counts separately.
+12. Validate generated XML against `schema/Insel.rng` and report invalid or warning counts separately.
 13. Confirm no OCR source files are added to Git; `data/` remains ignored.
 
 ## 10. Division Analysis Attribute Post-Processing
